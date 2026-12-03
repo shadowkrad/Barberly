@@ -1,5 +1,21 @@
 ﻿# 💈 Barberly — Release Notes
 
+## Novità della Versione 1.2.0 (Minor)
+
+### 📈 Visite della Vetrina Online con Grafico (7 / 30 giorni)
+- **Contatore e grafico interattivo delle visite** nella sezione Marketing: vedi quante persone aprono il tuo sito e la pagina prenotazioni (oggi, ieri, ultimi 7 e 30 giorni, bot esclusi) per misurare subito il risultato delle tue promozioni.
+
+### 📣 Nuova Cabina Marketing, Compleanni & Premi 1-Click
+- **Compleanni in arrivo**: vedi subito chi compie gli anni oggi e nei prossimi 7, 30 o 60 giorni, crei con un clic il Buono Compleanno dedicato e invii gli auguri personalizzati su WhatsApp o Email con il link del regalo già allegato.
+- **Clienti quasi a premio & inattivi**: scopri chi è vicino a un premio fedeltà (per mandargli la tessera punti) e chi manca dalla barberia da oltre 45 giorni per invitarlo a prenotare.
+- **Inviti VIP & controllo rubrica**: invii inviti mirati ai clienti abituali e vedi subito a quante schede manca ancora la data di nascita.
+
+### 🎨 Studio Grafico AI per le tue promozioni
+- **Volantino completo da una tua frase**: descrivi con parole tue la promo (taglio + barba, giornata calma, prodotti styling) e l'intelligenza artificiale prepara titoli, sigillo prezzo, stile, colori, foto di sfondo su misura e didascalia WhatsApp pronta.
+- **Scarica o stampa subito**: esporta l'immagine HD per Storie, Post social e WhatsApp, oppure stampa il volantino A4 con logo e QR prenotazioni.
+
+---
+
 ## Novità della Versione 1.1.7 (Hotfix / Patch di sicurezza)
 
 ### 🔒 Aggiornamento di Sicurezza
