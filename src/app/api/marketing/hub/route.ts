@@ -6,6 +6,12 @@ import { assicuraTokenTessera, leggiRegole } from "@/lib/fidelity";
 import { emettiBuono, TipoValore } from "@/lib/buoni";
 import { numeroPerWhatsApp, puoRicevereMessaggi } from "@/lib/phone";
 
+// Caricare punti in cassa o per un appuntamento/ordine conta come visita: i giorni di assenza
+// partono dal piu' recente tra l'ultima visita e l'ultimo carico punti.
+const ORIGINI_VISITA = ["SPESA", "APPUNTAMENTO", "MANUALE"];
+const piuRecente = (a: Date | null | undefined, b: Date | null | undefined): Date | null =>
+  !a ? b ?? null : !b ? a : new Date(a).getTime() >= new Date(b).getTime() ? a : b;
+
 export const dynamic = "force-dynamic";
 
 const MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
@@ -35,6 +41,7 @@ export async function GET(req: NextRequest) {
       where: { NOT: { phone: { startsWith: "CANCELLATO" } } },
       include: {
         appointments: { select: { date: true }, orderBy: { date: "desc" } },
+        pointsMovements: { where: { tipo: "ACCREDITO", origine: { in: ORIGINI_VISITA } }, select: { createdAt: true }, orderBy: { createdAt: "desc" }, take: 1 },
       },
       orderBy: { firstName: "asc" },
     }),
@@ -64,7 +71,7 @@ export async function GET(req: NextRequest) {
     const okWa = puoRicevereMessaggi(c.phone);
     const waNumero = okWa ? numeroPerWhatsApp(c.phone) : "";
     const visite = c.appointments.length;
-    const ultimaData = c.appointments[0]?.date ?? null;
+    const ultimaData = piuRecente(c.appointments[0]?.date, c.pointsMovements[0]?.createdAt);
     const isVip = visite >= 6 || c.loyaltyPoints >= 100;
 
     if (okWa) conCellulare++;
