@@ -9,6 +9,7 @@
 - **Compleanni in arrivo**: vedi subito chi compie gli anni oggi e nei prossimi 7, 30 o 60 giorni, crei con un clic il Buono Compleanno dedicato e invii gli auguri personalizzati su WhatsApp o Email con il link del regalo già allegato.
 - **Clienti quasi a premio & inattivi**: scopri chi è vicino a un premio fedeltà (per mandargli la tessera punti) e chi manca dalla barberia da oltre 45 giorni per invitarlo a prenotare.
 - **Inviti VIP & controllo rubrica**: invii inviti mirati ai clienti abituali e vedi subito a quante schede manca ancora la data di nascita.
+- **Giorni di assenza sempre aggiornati**: anche il carico dei punti in cassa (spesa o punti extra) conta come visita e azzera i giorni di assenza, insieme agli appuntamenti.
 
 ### 🎨 Studio Grafico AI per le tue promozioni
 - **Volantino completo da una tua frase**: descrivi con parole tue la promo (taglio + barba, giornata calma, prodotti styling) e l'intelligenza artificiale prepara titoli, sigillo prezzo, stile, colori, foto di sfondo su misura e didascalia WhatsApp pronta.
