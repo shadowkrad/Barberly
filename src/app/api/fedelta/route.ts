@@ -17,11 +17,18 @@ export async function GET() {
   try {
     const inizioMese = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
+    // Gli accrediti stornati non contano tra i movimenti del mese
+    const stornatiMese = await prisma.movimentoPunti.findMany({
+      where: { tipo: "RETTIFICA", origine: { startsWith: "STORNO:" }, createdAt: { gte: inizioMese } },
+      select: { origine: true },
+    });
+    const idStornati = stornatiMese.map((s) => (s.origine ?? "").slice(7)).filter(Boolean);
+
     const [tessereAttive, puntiAggregati, premiRiscattati, movimentiMese, clienti, ultimiMovimenti] = await Promise.all([
       prisma.client.count({ where: { loyaltyPoints: { gt: 0 } } }),
       prisma.client.aggregate({ _sum: { loyaltyPoints: true } }),
       prisma.movimentoPunti.count({ where: { tipo: "RISCATTO", origine: "PREMIO" } }),
-      prisma.movimentoPunti.count({ where: { tipo: "ACCREDITO", createdAt: { gte: inizioMese } } }),
+      prisma.movimentoPunti.count({ where: { tipo: "ACCREDITO", createdAt: { gte: inizioMese }, id: { notIn: idStornati } } }),
       prisma.client.findMany({
         where: { phone: { not: "CANCELLATO" } },
         select: {
