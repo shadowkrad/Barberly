@@ -3,6 +3,7 @@
 ## Novità della Versione 1.2.2 (Patch) — in sviluppo
 
 ### 🔒 Sicurezza: accesso amministratore firmato
+- Le impostazioni dell'attività, la vetrina e le email di prova ora richiedono di essere collegati: prima chiunque conoscesse l'indirizzo poteva modificarle.
 - Il "biglietto" di accesso dell'amministratore non è più un testo fisso: contiene una scadenza e una firma calcolata con la chiave segreta del gestionale. Un biglietto inventato non vale più.
 - Chi è già collegato dovrà rientrare una volta dopo l'aggiornamento.
 
