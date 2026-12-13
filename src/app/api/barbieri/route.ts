@@ -1,3 +1,4 @@
+import { puoOperare } from "@/lib/accesso";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma, ensureDatabase } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
@@ -12,16 +13,18 @@ export async function GET() {
       orderBy: { name: "asc" },
     });
 
+    // il sito di prenotazione usa questo elenco: a chi non ha fatto l'accesso solo nome e colore
+    const staff = await puoOperare();
     const formatted = barbers.map((b) => ({
       id: b.id,
       nome: b.name,
       soprannome: b.nickname || "",
-      telefono: b.phone || "",
-      email: b.email || "",
+      telefono: staff ? b.phone || "" : "",
+      email: staff ? b.email || "" : "",
       colore: b.color || "#d97706",
       attivo: b.isActive,
       avatarUrl: b.avatarUrl || null,
-      totaleAppuntamenti: b._count.appointments,
+      totaleAppuntamenti: staff ? b._count.appointments : 0,
     }));
 
     return NextResponse.json({ barbieri: formatted, operatori: formatted });

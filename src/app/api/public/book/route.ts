@@ -1,3 +1,4 @@
+import { senzaTag } from "@/lib/testo-pubblico";
 import { risolviStatoGiornoBarberly } from "@/lib/festivita-italiane";
 import { normalizePhone } from "@/lib/phone";
 import { cercaClientePerTelefono } from "@/lib/clienti-telefono";
@@ -8,7 +9,7 @@ import { sendNotificationMail } from "@/lib/taaaac-mailer";
 export async function POST(req: Request) {
   try {
     await ensureDatabase();
-    const body = await req.json();
+    const body = senzaTag(await req.json());
     const {
       serviceId,
       barberId,
