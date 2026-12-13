@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { isAdminAuthenticated } from "@/lib/auth";
 import { StatsOverview } from "@/components/dashboard/StatsOverview";
 import { AppointmentTimeline } from "@/components/dashboard/AppointmentTimeline";
 import { QuickBookingModal } from "@/components/dashboard/QuickBookingModal";
@@ -10,6 +12,8 @@ import { getProssimeFestivitaBarberly, PreavvisoFestivita } from "@/lib/festivit
 export const dynamic = "force-dynamic";
 
 export default async function DashboardMainPage() {
+  // il controllo va fatto anche qui: quello del layout da solo non ferma la lettura dei dati
+  if (!(await isAdminAuthenticated())) redirect("/login");
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const tomorrow = new Date(today);
