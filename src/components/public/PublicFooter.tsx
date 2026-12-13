@@ -1,3 +1,4 @@
+import LinkTessera from "@/components/LinkTessera";
 import React from "react";
 import Link from "next/link";
 import { Scissors, MapPin, Phone, Clock, Lock, Sparkles, Mail } from "lucide-react";
@@ -129,6 +130,7 @@ export async function PublicFooter({ config }: PublicFooterProps) {
           </div>
         </div>
       </div>
+      <LinkTessera />
     </footer>
   );
 }
