@@ -24,6 +24,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import EmailSettingsCard from "@/components/dashboard/EmailSettingsCard";
+import CollaboratoriCard from "@/components/dashboard/CollaboratoriCard";
 import RegisteredDevicesCard from "@/components/dashboard/RegisteredDevicesCard";
 import ShowcaseVisualStudio from "@/components/dashboard/showcase/ShowcaseVisualStudio";
 import TelegramHubCard, { TelegramHubData } from "@/components/dashboard/TelegramHubCard";
@@ -727,6 +728,7 @@ export default function BarberlyImpostazioniPage() {
       {inGruppo("dispositivi") && titoloSezione("dispositivi")}
       {inGruppo("dispositivi") && (
         <div className="space-y-6">
+          <CollaboratoriCard />
           <RegisteredDevicesCard />
         </div>
       )}

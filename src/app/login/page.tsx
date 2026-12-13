@@ -1,5 +1,6 @@
 "use client";
 
+import AccessoCollaboratore from "@/components/AccessoCollaboratore";
 import { startAuthentication } from "@simplewebauthn/browser";
 
 import React, { useState, useEffect } from "react";
@@ -18,7 +19,6 @@ import {
   ArrowLeft,
   KeyRound,
   ShieldCheck,
-  Delete,
   ExternalLink,
 } from "lucide-react";
 
@@ -35,8 +35,6 @@ export default function LoginPage() {
   const [richiediCodice, setRichiediCodice] = useState(false);
   const [codice, setCodice] = useState("");
 
-  // Credenziali Staff (PIN touch)
-  const [pin, setPin] = useState("");
 
   const [brandName, setBrandName] = useState("Gentleman Barber Club");
   const [loading, setLoading] = useState(false);
@@ -88,17 +86,6 @@ export default function LoginPage() {
     }
   }, [lockoutRemaining]);
 
-  const handlePinDigit = (digit: string) => {
-    if (pin.length < 6) {
-      setPin((prev) => prev + digit);
-      setErrorMsg(null);
-    }
-  };
-
-  const handlePinDelete = () => {
-    setPin((prev) => prev.slice(0, -1));
-  };
-
   /** Il titolare ha solo la passkey: la conferma avviene con il dispositivo (anche dal telefono). */
   async function accediConPasskey() {
     const optRes = await fetch("/api/auth/device/login-options", { method: "POST" });
@@ -119,29 +106,18 @@ export default function LoginPage() {
     if (e) e.preventDefault();
     setErrorMsg(null);
 
-    if (loginMode === "titolare") {
-      if (!email.trim() || !password) {
-        setErrorMsg("Inserisci l'indirizzo email e la password dell'account.");
-        return;
-      }
-    } else {
-      if (!pin || pin.length < 4) {
-        setErrorMsg("Inserisci il PIN di almeno 4 cifre per accedere.");
-        return;
-      }
+    if (!email.trim() || !password) {
+      setErrorMsg("Inserisci l'indirizzo email e la password dell'account.");
+      return;
     }
 
     setLoading(true);
 
     try {
       const payload: any = { botField };
-      if (loginMode === "titolare") {
-        payload.email = email.trim();
-        payload.password = password;
-        if (richiediCodice) payload.codice = codice.trim();
-      } else {
-        payload.pin = pin;
-      }
+      payload.email = email.trim();
+      payload.password = password;
+      if (richiediCodice) payload.codice = codice.trim();
 
       const res = await fetch("/api/admin/auth", {
         method: "POST",
@@ -174,7 +150,6 @@ export default function LoginPage() {
       router.push("/admin");
     } catch (err: any) {
       setErrorMsg(err.message || "Errore durante il login.");
-      if (loginMode === "pin") setPin("");
     } finally {
       setLoading(false);
     }
@@ -294,7 +269,7 @@ export default function LoginPage() {
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
-              Staff (PIN)
+              Collaboratore
             </button>
           </div>
 
@@ -393,73 +368,8 @@ export default function LoginPage() {
               </div>
             </form>
           ) : (
-            /* FORM 2: STAFF SALONE CON TASTIERINO PIN RAPIDO */
-            <div className="space-y-4">
-              <div className="text-center">
-                <p className="text-xs text-slate-400 mb-2">
-                  Inserisci il tuo PIN rapido a 4 cifre per accedere alla cassa o ai tablet del salone
-                </p>
-
-                {/* Pallini Cifre Mascherate */}
-                <div className="flex items-center justify-center gap-3 py-3">
-                  {[0, 1, 2, 3].map((idx) => (
-                    <div
-                      key={idx}
-                      className={`w-4 h-4 rounded-full border transition-all ${
-                        pin.length > idx
-                          ? "bg-amber-500 border-amber-500 scale-110 shadow-sm shadow-amber-500/50"
-                          : "border-slate-700 bg-slate-950"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Tastierino Touch */}
-              <div className="grid grid-cols-3 gap-2 pt-2">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
-                  <button
-                    key={digit}
-                    type="button"
-                    onClick={() => handlePinDigit(digit)}
-                    className="h-12 bg-slate-800/80 hover:bg-slate-750 active:bg-slate-700 border border-slate-700/60 rounded-xl text-base font-bold text-white transition flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
-                  >
-                    {digit}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setPin("")}
-                  className="h-12 bg-slate-900 hover:bg-slate-850 active:bg-slate-800 border border-slate-800 rounded-xl text-xs font-semibold text-slate-400 transition flex items-center justify-center cursor-pointer"
-                >
-                  Cancella
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handlePinDigit("0")}
-                  className="h-12 bg-slate-800/80 hover:bg-slate-750 active:bg-slate-700 border border-slate-700/60 rounded-xl text-base font-bold text-white transition flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
-                >
-                  0
-                </button>
-                <button
-                  type="button"
-                  onClick={handlePinDelete}
-                  className="h-12 bg-slate-900 hover:bg-slate-850 active:bg-slate-800 border border-slate-800 rounded-xl text-slate-400 transition flex items-center justify-center cursor-pointer"
-                >
-                  <Delete className="w-4 h-4" />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleSubmit()}
-                disabled={loading || pin.length < 4}
-                className="w-full mt-2 bg-amber-500 hover:bg-amber-600 active:scale-98 text-slate-950 font-bold py-3.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-amber-500/10"
-              >
-                {loading ? "Verifica PIN..." : "Sblocca Postazione"}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+            /* accesso personale del collaboratore */
+            <AccessoCollaboratore />
           )}
         </div>
 

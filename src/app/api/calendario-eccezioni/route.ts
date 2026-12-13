@@ -1,3 +1,4 @@
+import { puoOperare } from "@/lib/accesso";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma, ensureDatabase } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
@@ -6,7 +7,7 @@ import { getElencoFestivitaAnno } from "@/lib/festivita-italiane";
 export async function GET(req: NextRequest) {
   try {
     await ensureDatabase();
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
     }
