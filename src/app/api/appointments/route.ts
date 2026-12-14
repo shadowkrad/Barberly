@@ -1,12 +1,12 @@
+import { puoOperare } from "@/lib/accesso";
 import { NextRequest, NextResponse } from "next/server";
 import { normalizePhone } from "@/lib/phone";
 import { cercaClientePerTelefono } from "@/lib/clienti-telefono";
 import { prisma, ensureDatabase } from "@/lib/db";
-import { isAdminAuthenticated } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
   try {
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json(
         { error: "Accesso non autorizzato. PIN richiesto." },
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json(
         { error: "Accesso non autorizzato. PIN richiesto." },

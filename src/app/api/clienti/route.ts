@@ -1,3 +1,4 @@
+import { puoOperare } from "@/lib/accesso";
 import { NextRequest, NextResponse } from "next/server";
 import { cercaClientePerTelefono } from "@/lib/clienti-telefono";
 import { prisma, ensureDatabase } from "@/lib/db";
@@ -6,7 +7,7 @@ import { normalizePhone, getPhoneSearchConditions, parseDataNascita } from "@/li
 
 export async function GET(req: NextRequest) {
   try {
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
     }

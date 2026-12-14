@@ -3,12 +3,16 @@ import { creaCookieFirmato, verificaCookieFirmato } from "./firma-sessione";
 
 export const ADMIN_COOKIE_NAME = "barberly_admin_session";
 export const MAINTENANCE_COOKIE_NAME = "barberly_maintenance_session";
+// Sessione LIMITATA (30 minuti): password giusta ma secondo fattore non ancora configurato. Apre solo la configurazione.
+export const CONFIG_COOKIE_NAME = "barberly_config_session";
 
 /**
  * Rileva in modo blindato se l'ambiente corrente è una demo (Vercel o branch demo).
  * In produzione sui VPS (es. bfestetica o domini cliente), restituisce sempre false.
  */
 export function isDemoEnvironment(host?: string | null): boolean {
+  // sui server dei clienti IS_DEMO=false: nessun nome di sito può attivare la modalità demo
+  if (process.env.IS_DEMO === "false") return false;
   if (process.env.IS_DEMO === "true" || process.env.NEXT_PUBLIC_IS_DEMO === "true") {
     return true;
   }
@@ -66,7 +70,7 @@ export interface MaintenanceSessionData {
 export async function isAdminAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
   const session = cookieStore.get(ADMIN_COOKIE_NAME);
-  return verificaCookieFirmato("barberly-admin", session?.value);
+  return verificaCookieFirmato("barberly-admin-v2", session?.value);
 }
 
 /**
@@ -81,7 +85,8 @@ export function verifyAdminPin(inputPin: any): boolean {
  */
 export async function setAdminSession(): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.set(ADMIN_COOKIE_NAME, await creaCookieFirmato("barberly-admin", 7), {
+  cookieStore.delete(CONFIG_COOKIE_NAME);
+  cookieStore.set(ADMIN_COOKIE_NAME, await creaCookieFirmato("barberly-admin-v2", 7), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -93,9 +98,36 @@ export async function setAdminSession(): Promise<void> {
 /**
  * Rimuove il cookie di sessione amministratore (Logout)
  */
+export async function setConfigSession(): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.set(CONFIG_COOKIE_NAME, await creaCookieFirmato("barberly-config", 1 / 48), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 30,
+    path: "/",
+  });
+}
+
+export async function haSessioneConfigurazione(): Promise<boolean> {
+  const cookieStore = await cookies();
+  return verificaCookieFirmato("barberly-config", cookieStore.get(CONFIG_COOKIE_NAME)?.value);
+}
+
+/** Chi può configurare il secondo fattore: il titolare collegato, oppure chi ha la sessione limitata e non ne ha ancora nessuno. */
+export async function puoConfigurareSicurezza(): Promise<boolean> {
+  if (await isAdminAuthenticated()) return true;
+  if (!(await haSessioneConfigurazione())) return false;
+  const { statoSecondoFattore } = await import("./secondo-fattore");
+  const s = await statoSecondoFattore();
+  return !s.codice && !s.passkey;
+}
+
 export async function clearAdminSession(): Promise<void> {
   const cookieStore = await cookies();
+  cookieStore.delete(CONFIG_COOKIE_NAME);
   cookieStore.delete(ADMIN_COOKIE_NAME);
+  cookieStore.delete("barberly_collab_session");
   cookieStore.delete(MAINTENANCE_COOKIE_NAME);
 }
 

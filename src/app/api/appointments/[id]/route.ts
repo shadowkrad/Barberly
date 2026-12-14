@@ -1,3 +1,4 @@
+import { puoOperare } from "@/lib/accesso";
 import { NextRequest, NextResponse } from "next/server";
 import { gestisciPuntiAppuntamento } from "@/lib/fidelity";
 import { prisma, ensureDatabase } from "@/lib/db";
@@ -9,7 +10,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
     }
@@ -41,7 +42,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const isAuth = await isAdminAuthenticated();
+    const isAuth = await puoOperare();
     if (!isAuth) {
       return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
     }
