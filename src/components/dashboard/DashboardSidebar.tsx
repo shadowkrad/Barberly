@@ -24,6 +24,8 @@ import {
   ExternalLink,
   LogOut,
   ChevronRight,
+  Palette,
+  Images,
 } from "lucide-react";
 import SidebarPwaInstall from "@/components/dashboard/SidebarPwaInstall";
 
@@ -73,14 +75,14 @@ const addonNavLinks = [
     addonId: TAAAAC_ADDONS.GIFT_CARDS,
     href: "/dashboard/grafica-carte",
     label: "Grafica carte",
-    icon: "🎨",
+    icon: Palette,
     badge: "Stile",
   },
   {
     addonId: TAAAAC_ADDONS.GIFT_CARDS,
     href: "/dashboard/galleria-ai",
     label: "Galleria AI",
-    icon: "🖼️",
+    icon: Images,
     badge: "AI",
   },
   {
