@@ -128,6 +128,15 @@ export async function POST(req: Request) {
       },
     });
 
+    // Link personale per annullare o chiedere di spostare l'appuntamento
+    let linkGestione: string | null = null;
+    try {
+      const { linkAppuntamento } = await import("@/lib/link-appuntamento");
+      linkGestione = await linkAppuntamento(appointment.id, appointment.date);
+    } catch (e) {
+      console.error("Link appuntamento non creato:", e);
+    }
+
     // Invio notifica email automatica (se email presente)
     if (client.email) {
       const formattedDate = appointment.date.toLocaleDateString("it-IT", {
@@ -150,6 +159,7 @@ export async function POST(req: Request) {
               <p style="margin: 4px 0; color: #78350f;"><strong>Data:</strong> ${formattedDate}</p>
               <p style="margin: 4px 0; color: #78350f;"><strong>Orario:</strong> dalle ${appointment.startTime} alle ${appointment.endTime}</p>
             </div>
+            ${linkGestione ? `<p style="text-align:center;margin:18px 0"><a href="${linkGestione}" style="background:#0f172a;color:#ffffff;padding:11px 22px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:14px;display:inline-block">Annulla o chiedi di spostare</a></p>` : ""}
             <p style="color: #64748b; font-size: 13px;">Per qualsiasi modifica o necessità, puoi contattare direttamente il salone rispondendo a questa email.</p>
           </div>
         `,
@@ -185,6 +195,7 @@ export async function POST(req: Request) {
         price: appointment.service.price,
         clientName: `${appointment.client.firstName} ${appointment.client.lastName}`,
       },
+      linkGestione,
     });
   } catch (error) {
     console.error("POST /api/public/book error:", error);

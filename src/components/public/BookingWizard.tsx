@@ -135,7 +135,7 @@ export function BookingWizard({
         throw new Error(data.error || "Errore durante la prenotazione");
       }
 
-      setBookingSuccess(data.appointment);
+      setBookingSuccess({ ...data.appointment, linkGestione: data.linkGestione || null });
       setStep(5);
     } catch (err: any) {
       setErrorMsg(err.message || "Errore di connessione. Riprova.");
@@ -581,6 +581,16 @@ export function BookingWizard({
               </span>
             </div>
           </div>
+
+          {bookingSuccess.linkGestione && (
+            <div className="max-w-md mx-auto text-xs text-slate-500">
+              Se cambi idea puoi{" "}
+              <a href={bookingSuccess.linkGestione} className="font-bold text-slate-900 underline">
+                annullare o chiedere di spostare l&apos;appuntamento
+              </a>
+              . Salva questo link: è personale.
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             {phone && (
