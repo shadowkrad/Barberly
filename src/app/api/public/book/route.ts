@@ -76,6 +76,13 @@ export async function POST(req: Request) {
       );
     }
 
+    // Blocchi orario (pause, commissioni...): in quella fascia non si prenota
+    const { trovaBlocco, messaggioBlocco } = await import("@/lib/blocchi-orario");
+    const bloccoOrario = await trovaBlocco(dateStr, startH * 60 + startM, totalMinutes, targetBarberId);
+    if (bloccoOrario) {
+      return NextResponse.json({ error: messaggioBlocco(bloccoOrario) }, { status: 409 });
+    }
+
     // Parsing data
     const appointmentDate = date ? new Date(date) : new Date();
     appointmentDate.setHours(0, 0, 0, 0);

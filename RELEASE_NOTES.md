@@ -9,6 +9,7 @@
 - **Avvisi Telegram allo staff**: nuove prenotazioni, disdette e buoni/premi usati in cassa. Nelle Impostazioni, sezione Telegram, scegli quali ricevere.
 - **Riepilogo compleanni su Telegram**: ogni giorno, all'orario di apertura (rispettando ferie, festività e aperture speciali), arriva l'elenco dei clienti che compiono gli anni oggi o nei prossimi 7 giorni.
 - **Festività da configurare**: quando sta arrivando una festività (entro 7 giorni) e non hai ancora scelto se restare aperto o chiuso, compare nella campanella (scheda «🗓️ Festività») e arriva un avviso su Telegram, una volta sola per festività. Nelle Impostazioni, sezione Telegram, c'è l'interruttore per sceglierlo.
+- **Blocca orario**: dal calendario puoi chiudere una fascia oraria o un'intera giornata (pausa, commissione, imprevisto), anche solo per un barbiere. Nella prenotazione online gli orari bloccati non si possono scegliere. Non è un appuntamento: niente statistiche né promemoria. Appare nel calendario come riquadro a righe grigie.
 
 ---
 

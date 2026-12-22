@@ -5,6 +5,7 @@ import NuovoAppuntamentoModal from "@/components/dashboard/NuovoAppuntamentoModa
 import GestioneModificaModal from "@/components/dashboard/GestioneModificaModal";
 import ModalStampaSettimanaleA4 from "@/components/dashboard/ModalStampaSettimanaleA4";
 import { Printer } from "lucide-react";
+import BlocchiOrario, { BlocchiSovrapposti, BlocchiDelGiorno, useBlocchiVisibili } from "@/components/dashboard/BlocchiOrario";
 import {
   format,
   startOfWeek,
@@ -401,6 +402,7 @@ export default function BarberlyCalendarioPage() {
   const [appuntamenti, setAppuntamenti] = useState<Appuntamento[]>([]);
   const [barbieri, setBarbieri] = useState<Barber[]>([]);
   const [selectedBarberId, setSelectedBarberId] = useState<string>("TUTTI");
+  const [blocchiOrario, ricaricaBlocchi] = useBlocchiVisibili();
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<Appuntamento | null>(null);
   const [modificaModalAppt, setModificaModalAppt] = useState<any | null>(null);
@@ -835,6 +837,11 @@ export default function BarberlyCalendarioPage() {
             </div>
           )}
 
+          <BlocchiOrario
+            operatori={barbieri.map((b) => ({ id: b.id, nome: b.nome }))}
+            onCambiato={ricaricaBlocchi}
+          />
+
           {/* Selettore Vista */}
           <div className="bg-slate-100 p-0.5 rounded-xl flex items-center gap-0.5 text-xs font-semibold">
             {(["settimana", "giorno", "mese"] as ViewMode[]).map((mode) => (
@@ -1020,6 +1027,16 @@ export default function BarberlyCalendarioPage() {
                           );
                         })}
 
+                        {/* Fasce bloccate dal titolare (pause, commissioni...) */}
+                        <BlocchiSovrapposti
+                          blocchi={blocchiOrario}
+                          giorno={giorno}
+                          startHour={START_HOUR}
+                          endHour={END_HOUR}
+                          hourHeight={HOUR_HEIGHT}
+                          operatoreId={selectedBarberId !== "TUTTI" ? selectedBarberId : undefined}
+                        />
+
                         {/* Linea orario corrente in tempo reale per "Oggi" */}
                         {oggi && isCurrentTimeInGrid && (
                           <div
@@ -1169,6 +1186,7 @@ export default function BarberlyCalendarioPage() {
           {/* ──────────────── 2. VISTA GIORNALIERA ──────────────── */}
           {viewMode === "giorno" && (
             <div className="space-y-4">
+              <BlocchiDelGiorno blocchi={blocchiOrario} giorno={currentDate} />
               {/* Banner Buchi & Spazi Disponibili del giorno */}
               <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
