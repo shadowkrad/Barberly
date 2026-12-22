@@ -6,14 +6,17 @@ import {
   Bell,
   Check,
   Scissors,
+  Cake,
+  CalendarDays,
   Calendar,
   X,
   RotateCw,
 } from "lucide-react";
+import { BannerAvvisiDispositivo, useAvvisiDispositivo } from "@/components/dashboard/avvisi-dispositivo";
 
 interface NotificaItem {
   id: string;
-  tipo: "IN_ATTESA" | "CONFERMATO" | "CANCELLATO" | "INFO";
+  tipo: "IN_ATTESA" | "CONFERMATO" | "CANCELLATO" | "INFO" | "COMPLEANNO" | "FESTIVITA";
   titolo: string;
   descrizione: string;
   timestamp: string;
@@ -66,35 +69,44 @@ function formatRelativeTime(dateString: string): string {
 
 export default function NotificationBell({ placement = "sidebar" }: Props) {
   const [open, setOpen] = useState(false);
-  const [notifiche, setNotifiche] = useState<NotificaItem[]>([
-    {
-      id: "n1",
-      tipo: "CONFERMATO",
-      titolo: "Nuovo Taglio Prenotato",
-      descrizione: "Alessandro B. per oggi alle 16:15 (Poltrona 1)",
-      timestamp: new Date().toISOString(),
-      isUnread: true,
-      link: "/dashboard/appuntamenti",
-    },
-    {
-      id: "n2",
-      tipo: "INFO",
-      titolo: "Sincronizzazione Taaaac",
-      descrizione: "Canali e orari salone aggiornati con successo",
-      timestamp: new Date(Date.now() - 3600000).toISOString(),
-      isUnread: false,
-    },
-  ]);
-  const [unreadCount, setUnreadCount] = useState(1);
-  const [filter, setFilter] = useState<"ALL" | "CONFERMATO" | "INFO">("ALL");
+  const [notifiche, setNotifiche] = useState<NotificaItem[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [filter, setFilter] = useState<"ALL" | "COMPLEANNO" | "FESTIVITA">("ALL");
   const popoverRef = useRef<HTMLDivElement>(null);
 
+  const avvisiDispositivo = useAvvisiDispositivo("barberly");
+  const avvisaDispositivo = avvisiDispositivo.avvisa;
+
+  // Notifiche vere dal gestionale (compleanni di oggi e dei prossimi 7 giorni), ogni 30 secondi e al ritorno sulla pagina
+  const fetchNotifiche = useCallback(async () => {
+    try {
+      const res = await fetch("/api/notifiche");
+      if (!res.ok) return;
+      const data = await res.json();
+      const lette = new Set(getLocalReadIds());
+      const aggiornate: NotificaItem[] = (data.notifiche || []).map((n: NotificaItem) => ({
+        ...n,
+        isUnread: n.isUnread && !lette.has(n.id),
+      }));
+      setNotifiche(aggiornate);
+      avvisaDispositivo(
+        aggiornate.map((n) => ({ id: n.id, titolo: n.titolo, descrizione: n.descrizione, link: n.link, isUnread: n.isUnread })),
+      );
+    } catch {
+      // ignora: si riprova al prossimo giro
+    }
+  }, [avvisaDispositivo]);
+
   useEffect(() => {
-    const readIds = new Set(getLocalReadIds());
-    setNotifiche((prev) =>
-      prev.map((n) => ({ ...n, isUnread: !readIds.has(n.id) && n.isUnread }))
-    );
-  }, []);
+    fetchNotifiche();
+    const timer = setInterval(fetchNotifiche, 30000);
+    const alRitorno = () => fetchNotifiche();
+    window.addEventListener("focus", alRitorno);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", alRitorno);
+    };
+  }, [fetchNotifiche]);
 
   useEffect(() => {
     setUnreadCount(notifiche.filter((n) => n.isUnread).length);
@@ -216,12 +228,14 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
               </div>
             </div>
 
+            <BannerAvvisiDispositivo {...avvisiDispositivo} />
+
             {/* Filtri Notifiche */}
             <div className="px-3 py-2 bg-slate-50/70 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
               {[
                 { key: "ALL", label: "Tutte" },
-                { key: "CONFERMATO", label: "✂️ Tagli & Barba" },
-                { key: "INFO", label: "ℹ️ Sistema" },
+                { key: "COMPLEANNO", label: "🎂 Compleanni" },
+                { key: "FESTIVITA", label: "🗓️ Festività" },
               ].map((t) => (
                 <button
                   key={t.key}
@@ -256,7 +270,13 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                   >
                     <div className="flex items-start gap-3">
                       <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center shrink-0 text-sm mt-0.5 shadow-2xs">
-                        <Scissors className="w-4 h-4 text-amber-800" />
+                        {item.tipo === "COMPLEANNO" ? (
+                          <Cake className="w-4 h-4 text-pink-600" />
+                        ) : item.tipo === "FESTIVITA" ? (
+                          <CalendarDays className="w-4 h-4 text-sky-700" />
+                        ) : (
+                          <Scissors className="w-4 h-4 text-amber-800" />
+                        )}
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-0.5">
@@ -279,7 +299,7 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                             onClick={() => setOpen(false)}
                             className="inline-block mt-1 text-[11px] font-bold text-amber-800 hover:underline"
                           >
-                            Vedi appuntamenti →
+                            {item.tipo === "COMPLEANNO" ? "Apri la scheda cliente →" : item.tipo === "FESTIVITA" ? "Configura gli orari →" : "Vedi appuntamenti →"}
                           </Link>
                         )}
                       </div>
