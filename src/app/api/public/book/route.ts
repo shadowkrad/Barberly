@@ -150,6 +150,22 @@ export async function POST(req: Request) {
       }).catch((mailErr) => console.error("Errore invio notifica email Barberly:", mailErr));
     }
 
+    // Avviso allo staff su Telegram (1.3.3)
+    const { notifyStaffEvento } = await import("@/lib/telegram-staff");
+    notifyStaffEvento({
+      tipo: "prenotazioni",
+      icona: "✂️",
+      titolo: "NUOVA PRENOTAZIONE",
+      righe: [
+        { icona: "👤", etichetta: "Cliente", valore: `${appointment.client.firstName} ${appointment.client.lastName}`.trim() },
+        { icona: "📞", etichetta: "Telefono", valore: appointment.client.phone },
+        { icona: "💈", etichetta: "Servizio", valore: appointment.service.name },
+        { icona: "🧔", etichetta: "Barbiere", valore: appointment.barber.name },
+        { icona: "🗓️", etichetta: "Quando", valore: `${appointment.date.toLocaleDateString("it-IT", { timeZone: "Europe/Rome", weekday: "short", day: "numeric", month: "long" })} dalle ${appointment.startTime} alle ${appointment.endTime}` },
+        { icona: "📝", etichetta: "Note", valore: appointment.notes },
+      ],
+    }).catch(() => null);
+
     return NextResponse.json({
       success: true,
       appointment: {

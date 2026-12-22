@@ -86,6 +86,22 @@ export async function PUT(
       });
     }
 
+    // Avviso allo staff su Telegram quando l'appuntamento viene annullato (1.3.3)
+    if (status === "CANCELLED" && precedente && precedente.status !== "CANCELLED") {
+      const { notifyStaffEvento } = await import("@/lib/telegram-staff");
+      notifyStaffEvento({
+        tipo: "cancellazioni",
+        icona: "❌",
+        titolo: "APPUNTAMENTO ANNULLATO",
+        righe: [
+          { icona: "👤", etichetta: "Cliente", valore: `${updated.client?.firstName ?? ""} ${updated.client?.lastName ?? ""}`.trim() },
+          { icona: "📞", etichetta: "Telefono", valore: updated.client?.phone },
+          { icona: "💈", etichetta: "Servizio", valore: updated.service?.name },
+          { icona: "🗓️", etichetta: "Era il", valore: `${updated.date.toLocaleDateString("it-IT", { timeZone: "Europe/Rome", weekday: "short", day: "numeric", month: "long" })} alle ${updated.startTime}` },
+        ],
+      }).catch(() => null);
+    }
+
     if (status === "COMPLETED" && updated.client?.email) {
       triggerGoogleReviewBooster({
         clientEmail: updated.client.email,
