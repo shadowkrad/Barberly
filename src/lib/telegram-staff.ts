@@ -20,6 +20,11 @@ export const EVENTI_TELEGRAM = [
     "desc": "Avvisa quando un appuntamento viene annullato."
   },
   {
+    "key": "modifiche",
+    "titolo": "Richieste di cambio orario",
+    "desc": "Avvisa quando un cliente chiede di spostare un appuntamento."
+  },
+  {
     "key": "compleanni",
     "titolo": "Compleanni prossimi (7 giorni)",
     "desc": "Riepilogo automatico all'apertura dei clienti che compiono gli anni oggi o entro 7 giorni."
