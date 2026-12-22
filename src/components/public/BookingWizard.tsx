@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Scissors,
   User,
@@ -68,6 +68,33 @@ export function BookingWizard({
     new Date().toISOString().split("T")[0]
   );
   const [selectedTime, setSelectedTime] = useState<string>("10:15");
+  // Fasce bloccate dal titolare per il giorno scelto (pause, commissioni...): quegli orari non si possono scegliere
+  const [fasceBloccate, setFasceBloccate] = useState<Array<{ oraInizio: string | null; oraFine: string | null; operatoreId: string | null }>>([]);
+  useEffect(() => {
+    let attivo = true;
+    fetch(`/api/public/blocchi?data=${selectedDate}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { blocchi: [] }))
+      .then((d) => {
+        if (attivo) setFasceBloccate(d.blocchi || []);
+      })
+      .catch(() => {
+        if (attivo) setFasceBloccate([]);
+      });
+    return () => {
+      attivo = false;
+    };
+  }, [selectedDate]);
+  const slotBloccato = (slot: string): boolean => {
+    const [h, m] = slot.split(":").map(Number);
+    const ini = h * 60 + m;
+    const fin = ini + (selectedService?.durationMinutes || 30);
+    return fasceBloccate.some((b) => {
+      if (b.operatoreId && selectedBarberId !== "ANY" && b.operatoreId !== selectedBarberId) return false;
+      const bi = b.oraInizio ? Number(b.oraInizio.split(":")[0]) * 60 + Number(b.oraInizio.split(":")[1]) : 0;
+      const bf = b.oraFine ? Number(b.oraFine.split(":")[0]) * 60 + Number(b.oraFine.split(":")[1]) : 24 * 60;
+      return ini < bf && fin > bi;
+    });
+  };
   const [customerName, setCustomerName] = useState<string>("");
   const [customerPhone, setCustomerPhone] = useState<string>("");
   const [customerEmail, setCustomerEmail] = useState<string>("");
@@ -350,15 +377,19 @@ export function BookingWizard({
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {AVAILABLE_SLOTS.map((slot) => {
                   const isSelected = selectedTime === slot;
+                  const bloccato = slotBloccato(slot);
                   return (
                     <button
                       key={slot}
                       type="button"
+                      disabled={bloccato}
                       onClick={() => setSelectedTime(slot)}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer ${
-                        isSelected
-                          ? "bg-slate-900 text-amber-400 shadow-xs ring-2 ring-amber-500"
-                          : "bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100"
+                      className={`py-2 px-3 rounded-xl text-xs font-bold font-mono transition-all ${
+                        bloccato
+                          ? "bg-slate-100 border border-slate-200 text-slate-300 line-through cursor-not-allowed"
+                          : isSelected
+                          ? "bg-slate-900 text-amber-400 shadow-xs ring-2 ring-amber-500 cursor-pointer"
+                          : "bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
                       }`}
                     >
                       {slot}
