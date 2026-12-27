@@ -4,6 +4,31 @@ import { gestisciPuntiAppuntamento } from "@/lib/fidelity";
 import { prisma, ensureDatabase } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { triggerGoogleReviewBooster } from "@/lib/omnichannel-client";
+import { sendNotificationMail } from "@/lib/taaaac-mailer";
+import { templateAnnullamentoCliente } from "@/lib/email";
+import { appUrlDaRichiesta } from "@/lib/app-url";
+
+/** Email al cliente quando l'appuntamento viene annullato o non confermato dal locale (1.3.5). */
+async function avvisaClienteAnnullamento(appt: any, eraInAttesa: boolean, req?: NextRequest) {
+  try {
+    const email = appt?.client?.email;
+    if (!email || email.endsWith(".local") || email.endsWith(".invalid")) return;
+    const imp = await prisma.tenantLocalCache.findUnique({ where: { id: "singleton" } });
+    const nomeAttivita = imp?.brandName || "Il tuo salone";
+    const data = appt.date.toLocaleDateString("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const tpl = templateAnnullamentoCliente({
+      nomeCliente: `${appt.client.firstName ?? ""} ${appt.client.lastName ?? ""}`.trim() || "cliente",
+      quando: `${data} alle ${appt.startTime}`,
+      dettaglio: appt.service?.name,
+      nomeAttivita,
+      eraInAttesa,
+      linkPrenota: req ? `${appUrlDaRichiesta(req)}/prenotazione` : null,
+    });
+    await sendNotificationMail({ to: email, subject: tpl.subject, html: tpl.html, senderName: nomeAttivita });
+  } catch (err) {
+    console.error("Errore invio email di annullamento:", err);
+  }
+}
 
 export async function GET(
   _req: NextRequest,
@@ -102,6 +127,10 @@ export async function PUT(
       }).catch(() => null);
     }
 
+    if (status === "CANCELLED" && precedente && precedente.status !== "CANCELLED") {
+      await avvisaClienteAnnullamento(updated, precedente.status === "PENDING", req);
+    }
+
     if (status === "COMPLETED" && updated.client?.email) {
       triggerGoogleReviewBooster({
         clientEmail: updated.client.email,
@@ -138,10 +167,13 @@ export async function DELETE(
     const { id } = await params;
 
     // Imposta lo stato a CANCELLED
+    const prima = await prisma.appointment.findUnique({ where: { id }, select: { status: true } });
     const cancelled = await prisma.appointment.update({
       where: { id },
       data: { status: "CANCELLED" },
+      include: { client: true, service: true },
     });
+    if (prima && prima.status !== "CANCELLED") await avvisaClienteAnnullamento(cancelled, prima.status === "PENDING", _req);
 
     return NextResponse.json({ success: true, appointment: cancelled });
   } catch (error) {

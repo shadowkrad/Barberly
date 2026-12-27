@@ -98,6 +98,7 @@ export function BookingWizard({
   const [customerName, setCustomerName] = useState<string>("");
   const [customerPhone, setCustomerPhone] = useState<string>("");
   const [customerEmail, setCustomerEmail] = useState<string>("");
+  const [customerBirthDate, setCustomerBirthDate] = useState<string>("");
   const [notes, setNotes] = useState<string>("");
 
   const [loading, setLoading] = useState<boolean>(false);
@@ -126,6 +127,7 @@ export function BookingWizard({
           customerName,
           customerPhone,
           customerEmail,
+          customerBirthDate: customerBirthDate || undefined,
           notes,
         }),
       });
@@ -477,6 +479,20 @@ export function BookingWizard({
                 onChange={(e) => setCustomerEmail(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Data di nascita <span className="font-normal text-slate-400">(facoltativa, ma consigliata)</span>
+              </label>
+              <input
+                type="date"
+                max={new Date().toISOString().slice(0, 10)}
+                value={customerBirthDate}
+                onChange={(e) => setCustomerBirthDate(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+              <p className="text-[11px] text-slate-500 mt-1">Così possiamo farti gli auguri e riservarti una sorpresa per il tuo compleanno 🎂</p>
             </div>
 
             <div className="sm:col-span-2">
