@@ -1,6 +1,6 @@
 import { senzaTag } from "@/lib/testo-pubblico";
 import { risolviStatoGiornoBarberly } from "@/lib/festivita-italiane";
-import { normalizePhone } from "@/lib/phone";
+import { normalizePhone, parseDataNascita } from "@/lib/phone";
 import { cercaClientePerTelefono } from "@/lib/clienti-telefono";
 import { NextResponse } from "next/server";
 import { prisma, ensureDatabase } from "@/lib/db";
@@ -18,6 +18,7 @@ export async function POST(req: Request) {
       customerName,
       customerPhone,
       customerEmail,
+      customerBirthDate,
       notes,
     } = body;
 
@@ -104,8 +105,13 @@ export async function POST(req: Request) {
           lastName,
           phone: normalizePhone(cleanPhone) || cleanPhone,
           email: customerEmail?.trim() || null,
+          birthDate: parseDataNascita(customerBirthDate),
         },
       });
+    } else if (!client.birthDate) {
+      // La data di nascita si salva solo se mancava: non si sovrascrive quella inserita dallo staff
+      const nascita = parseDataNascita(customerBirthDate);
+      if (nascita) client = await prisma.client.update({ where: { id: client.id }, data: { birthDate: nascita } });
     }
 
     // Creazione Appuntamento
