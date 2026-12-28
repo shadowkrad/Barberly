@@ -50,7 +50,7 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
 
   return (
     <div className="space-y-4">
-      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+      <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
         Questi dati vengono presi da <strong>Impostazioni</strong> e restano sempre aggiornati. Se vuoi un testo diverso
         solo su biglietti e buoni, premi <strong>&quot;Modifica solo qui&quot;</strong>: potrai tornare ai dati di Impostazioni quando vuoi.
       </div>
@@ -60,12 +60,12 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
         return (
           <div key={chiave} className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-[11px] font-bold text-slate-700">{etichetta}</label>
+              <label className="text-[11px] font-bold text-slate-300">{etichetta}</label>
               {modificato ? (
                 <button
                   type="button"
                   onClick={() => imposta(chiave, undefined)}
-                  className="text-[10px] font-bold text-indigo-600 hover:underline cursor-pointer"
+                  className="text-[10px] font-bold text-indigo-400 hover:underline cursor-pointer"
                 >
                   Ripristina da Impostazioni
                 </button>
@@ -73,7 +73,7 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
                 <button
                   type="button"
                   onClick={() => imposta(chiave, String(ereditata[chiave] || ""))}
-                  className="text-[10px] font-bold text-slate-600 hover:underline cursor-pointer"
+                  className="text-[10px] font-bold text-slate-300 hover:underline cursor-pointer"
                 >
                   Modifica solo qui
                 </button>
@@ -85,10 +85,10 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
                 value={personalizzati[chiave] ?? ""}
                 onChange={(e) => imposta(chiave, e.target.value)}
                 placeholder={placeholder}
-                className="w-full text-xs px-3 py-2 rounded-xl border border-indigo-300 bg-white"
+                className="w-full text-xs px-3 py-2 rounded-xl border border-indigo-500/30 bg-slate-900"
               />
             ) : (
-              <div className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 min-h-[34px]">
+              <div className="w-full text-xs px-3 py-2 rounded-xl border border-slate-800 bg-slate-800 text-slate-500 min-h-[34px]">
                 {String(ereditata[chiave] || "") || <span className="italic text-slate-400">non impostato</span>}
                 <span className="ml-2 text-[10px] text-slate-400">(da Impostazioni)</span>
               </div>
@@ -97,9 +97,9 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
         );
       })}
 
-      <div className="space-y-1.5 pt-1 border-t border-slate-100">
+      <div className="space-y-1.5 pt-1 border-t border-slate-800">
         <div className="flex items-center justify-between gap-2 pt-2">
-          <label className="text-[11px] font-bold text-slate-700">Orari</label>
+          <label className="text-[11px] font-bold text-slate-300">Orari</label>
           {orariPers ? (
             <button
               type="button"
@@ -108,7 +108,7 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
                 delete next.orari;
                 onChange(next);
               }}
-              className="text-[10px] font-bold text-indigo-600 hover:underline cursor-pointer"
+              className="text-[10px] font-bold text-indigo-400 hover:underline cursor-pointer"
             >
               Ripristina da Impostazioni
             </button>
@@ -116,7 +116,7 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
             <button
               type="button"
               onClick={() => onChange({ ...personalizzati, orari: orariEreditati() })}
-              className="text-[10px] font-bold text-slate-600 hover:underline cursor-pointer"
+              className="text-[10px] font-bold text-slate-300 hover:underline cursor-pointer"
             >
               Modifica solo qui
             </button>
@@ -135,10 +135,10 @@ export default function CampiPersonalizzabili({ ereditata, personalizzati, onCha
                     onChange({ ...personalizzati, orari: righe });
                   }}
                   placeholder="Es. 09:00 - 13:00 / 15:00 - 19:00 oppure CHIUSO"
-                  className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white"
+                  className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-indigo-500/30 bg-slate-900"
                 />
               ) : (
-                <span className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-500 border border-slate-200">
+                <span className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-500 border border-slate-800">
                   {r.orario}
                 </span>
               )}

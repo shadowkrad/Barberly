@@ -142,9 +142,9 @@ export default async function DashboardMainPage() {
 
       {/* Da gestire */}
       {(appuntamentiInAttesa > 0 || modificheRichieste > 0) && (
-        <div className="relative overflow-hidden rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 shadow-xs">
+        <div className="relative overflow-hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-950 bg-amber-200/90 px-2.5 py-1 rounded-lg">
+            <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-200 bg-amber-500/20 px-2.5 py-1 rounded-lg">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-600"></span>
@@ -154,21 +154,21 @@ export default async function DashboardMainPage() {
             {appuntamentiInAttesa > 0 && (
               <Link
                 href="/dashboard/appuntamenti?stato=PENDING"
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100/80 hover:bg-amber-200 text-amber-900 border border-amber-300/80 rounded-xl text-xs font-bold transition shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold transition shadow-xs"
               >
                 <span>⏳</span>
                 <span>{appuntamentiInAttesa} {appuntamentiInAttesa === 1 ? "richiesta dal web da confermare" : "richieste dal web da confermare"}</span>
-                <span className="text-amber-700 font-extrabold">→</span>
+                <span className="text-amber-300 font-extrabold">→</span>
               </Link>
             )}
             {modificheRichieste > 0 && (
               <Link
                 href="/dashboard/appuntamenti?stato=CHANGE_REQUESTED"
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-100/90 hover:bg-sky-200 text-sky-900 border border-sky-300 rounded-xl text-xs font-bold transition shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 rounded-xl text-xs font-bold transition shadow-xs"
               >
                 <span>🔄</span>
                 <span>{modificheRichieste} {modificheRichieste === 1 ? "cliente chiede modifica orario" : "clienti chiedono modifica orario"}</span>
-                <span className="text-sky-700 font-extrabold">→</span>
+                <span className="text-sky-300 font-extrabold">→</span>
               </Link>
             )}
           </div>

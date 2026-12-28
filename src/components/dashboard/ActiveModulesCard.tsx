@@ -45,10 +45,10 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
   ];
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xs">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Moduli Add-On Taaaac Abilitati
           </h2>
@@ -56,7 +56,7 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
             Funzionalità verticali sincronizzate con la console centrale Taaaac Core
           </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-800">
           {enabledModules.length} attivi
         </span>
       </div>
@@ -71,21 +71,21 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
               key={mod.key}
               className={`p-3.5 rounded-xl border transition-all ${
                 isEnabled
-                  ? "bg-slate-50/70 border-slate-200/90 text-slate-800"
-                  : "bg-slate-50/30 border-dashed border-slate-200 text-slate-400 opacity-60"
+                  ? "bg-slate-950/60 border-slate-800 text-slate-300"
+                  : "bg-slate-950/60 border-dashed border-slate-800 text-slate-400 opacity-60"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
                     className={`p-2 rounded-lg ${
-                      isEnabled ? "bg-white shadow-xs text-amber-600" : "bg-slate-100 text-slate-400"
+                      isEnabled ? "bg-slate-900 shadow-xs text-amber-400" : "bg-slate-800 text-slate-400"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 leading-snug">
+                    <h3 className="text-xs font-bold text-white leading-snug">
                       {mod.title}
                     </h3>
                     <span className="text-[10px] font-mono text-slate-500">
@@ -95,7 +95,7 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
                 </div>
 
                 {isEnabled ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/30">
                     <CheckCircle2 className="w-3 h-3" />
                     Attivo
                   </span>
@@ -106,7 +106,7 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-600 mt-2 line-clamp-2">
+              <p className="text-xs text-slate-300 mt-2 line-clamp-2">
                 {mod.description}
               </p>
             </div>

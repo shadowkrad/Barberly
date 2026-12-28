@@ -180,12 +180,12 @@ export default function FedeltaPage() {
 
   const getLivello = (punti: number) => {
     if (punti >= 250) {
-      return { nome: "Gold VIP", badge: "bg-amber-100 text-amber-400 border-amber-300", icon: "🥇" };
+      return { nome: "Gold VIP", badge: "bg-amber-500/20 text-amber-400 border-amber-500/30", icon: "🥇" };
     }
     if (punti >= 100) {
       return { nome: "Silver", badge: "bg-slate-800 text-slate-100 border-slate-700", icon: "🥈" };
     }
-    return { nome: "Bronze", badge: "bg-orange-50 text-orange-800 border-orange-200", icon: "🥉" };
+    return { nome: "Bronze", badge: "bg-orange-500/10 text-orange-300 border-orange-500/30", icon: "🥉" };
   };
 
   const clientiFiltrati = clienti.filter((c) => {
@@ -263,7 +263,7 @@ export default function FedeltaPage() {
             <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.tessereAttive}
             </p>
-            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">
+            <p className="hidden sm:block text-xs text-emerald-400 font-medium mt-1">
               Clienti con punti accumulati
             </p>
           </div>
@@ -294,7 +294,7 @@ export default function FedeltaPage() {
             <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.movimentiMese}
             </p>
-            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">
+            <p className="hidden sm:block text-xs text-emerald-400 font-medium mt-1">
               Attività recente in cassa
             </p>
           </div>
@@ -411,7 +411,7 @@ export default function FedeltaPage() {
                               disabled={c.puntiFedelta < 100}
                               className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition border ${
                                 c.puntiFedelta >= 100
-                                  ? "bg--500/10 text-emerald-400 hover:bg-emerald-100 border-emerald-500/30"
+                                  ? "bg--500/10 text-emerald-400 hover:bg-emerald-500/10 border-emerald-500/30"
                                   : "bg-slate-950 text-slate-300 border-slate-700 cursor-not-allowed"
                               }`}
                             >
@@ -503,7 +503,7 @@ export default function FedeltaPage() {
                     <span
                       className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                         mov.tipo === "ACCREDITO"
-                          ? "bg-emerald-100 text-emerald-400"
+                          ? "bg-emerald-500/20 text-emerald-400"
                           : "bg-amber-500/15 text-amber-400"
                       }`}
                     >
@@ -519,7 +519,7 @@ export default function FedeltaPage() {
                   <div className="text-right">
                     <span
                       className={`text-sm font-bold font-mono ${
-                        mov.tipo === "ACCREDITO" ? "text-emerald-600" : "text-amber-400"
+                        mov.tipo === "ACCREDITO" ? "text-emerald-400" : "text-amber-400"
                       }`}
                     >
                       {mov.tipo === "ACCREDITO" ? `+${mov.punti}` : `-${mov.punti}`} pt

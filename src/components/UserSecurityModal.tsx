@@ -238,34 +238,34 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
 
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150 overflow-y-auto">
-      <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header Modale */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div className="px-6 py-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Sicurezza & Autenticazione</h3>
+              <h3 className="text-base font-bold text-white">Sicurezza & Autenticazione</h3>
               <p className="text-xs text-slate-500 font-medium">Gestisci MFA, dispositivi autorizzati e log di accesso</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab di Navigazione Interni */}
-        <div className="flex items-center gap-2 px-6 pt-3 border-b border-slate-100 bg-white">
+        <div className="flex items-center gap-2 px-6 pt-3 border-b border-slate-800 bg-slate-900">
           <button
             onClick={() => setActiveTab("mfa")}
             className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "mfa"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-blue-600 text-blue-400"
+                : "border-transparent text-slate-500 hover:text-white"
             }`}
           >
             <KeyRound className="w-3.5 h-3.5" />
@@ -281,8 +281,8 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
             onClick={() => setActiveTab("devices")}
             className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "devices"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-blue-600 text-blue-400"
+                : "border-transparent text-slate-500 hover:text-white"
             }`}
           >
             <Laptop className="w-3.5 h-3.5" />
@@ -293,8 +293,8 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
             onClick={() => setActiveTab("logs")}
             className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "logs"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-blue-600 text-blue-400"
+                : "border-transparent text-slate-500 hover:text-white"
             }`}
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -307,14 +307,14 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
           <div
             className={`mx-6 mt-4 p-3.5 rounded-2xl text-xs font-medium flex items-center gap-2 ${
               message.type === "success"
-                ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
-                : "bg-rose-50 border border-rose-200 text-rose-800"
+                ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+                : "bg-rose-500/10 border border-rose-500/30 text-rose-300"
             }`}
           >
             {message.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
             )}
             <span>{message.text}</span>
           </div>
@@ -324,7 +324,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
           {loading ? (
             <div className="py-12 text-center text-xs text-slate-400 flex flex-col items-center gap-2">
-              <RefreshCw className="w-5 h-5 animate-spin text-blue-600" />
+              <RefreshCw className="w-5 h-5 animate-spin text-blue-400" />
               <span>Caricamento impostazioni di sicurezza...</span>
             </div>
           ) : (
@@ -333,25 +333,25 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
               {activeTab === "mfa" && (
                 <div className="space-y-6">
                   {/* Stato Attuale */}
-                  <div className="p-5 rounded-2xl border border-slate-200/80 bg-slate-50/60 flex items-center justify-between gap-4">
+                  <div className="p-5 rounded-2xl border border-slate-800 bg-slate-950/60 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
                       <div
                         className={`w-11 h-11 rounded-2xl flex items-center justify-center ${
                           mfaEnabled
-                            ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
-                            : "bg-slate-200/80 text-slate-600"
+                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                            : "bg-slate-700/80 text-slate-300"
                         }`}
                       >
                         {mfaEnabled ? <ShieldCheck className="w-6 h-6" /> : <ShieldAlert className="w-6 h-6" />}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-sm font-bold text-slate-900">Autenticazione a Due Fattori (TOTP)</h4>
+                          <h4 className="text-sm font-bold text-white">Autenticazione a Due Fattori (TOTP)</h4>
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               mfaEnabled
-                                ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20"
-                                : "bg-slate-200 text-slate-600"
+                                ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/20"
+                                : "bg-slate-700 text-slate-300"
                             }`}
                           >
                             {mfaEnabled ? "Attiva e Protetta" : "Disattivata"}
@@ -379,7 +379,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                       !showDisableConfirm && (
                         <button
                           onClick={() => setShowDisableConfirm(true)}
-                          className="px-3.5 py-1.5 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 font-semibold text-xs transition-colors shrink-0 cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 font-semibold text-xs transition-colors shrink-0 cursor-pointer"
                         >
                           Disattiva
                         </button>
@@ -389,22 +389,22 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
 
                   {/* Wizard di Attivazione 2FA */}
                   {setupStep === "qr" && (
-                    <div className="p-6 rounded-3xl border border-blue-200 bg-blue-50/40 space-y-6 animate-in fade-in duration-200">
+                    <div className="p-6 rounded-3xl border border-blue-500/30 bg-blue-500/10 space-y-6 animate-in fade-in duration-200">
                       <div className="flex items-start justify-between">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700 font-mono">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-blue-300 font-mono">
                             STEP 1 DI 2 • SCANSIONA IL QR CODE
                           </span>
-                          <h4 className="text-base font-bold text-slate-900 mt-1">
+                          <h4 className="text-base font-bold text-white mt-1">
                             Inquadra con la tua App di Autenticazione
                           </h4>
-                          <p className="text-xs text-slate-600 mt-0.5">
+                          <p className="text-xs text-slate-300 mt-0.5">
                             Apri Google Authenticator, Apple Portachiavi o Authy e inquadra il codice sottostante.
                           </p>
                         </div>
                         <button
                           onClick={resetSetup}
-                          className="text-xs text-slate-400 hover:text-slate-700 underline cursor-pointer"
+                          className="text-xs text-slate-400 hover:text-white underline cursor-pointer"
                         >
                           Annulla
                         </button>
@@ -412,7 +412,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
                         {/* Immagine QR Code */}
-                        <div className="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                        <div className="flex flex-col items-center justify-center p-4 bg-slate-900 rounded-2xl border border-slate-800 shadow-sm">
                           {qrCodeDataUrl ? (
                             <img
                               src={qrCodeDataUrl}
@@ -432,19 +432,19 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                         {/* Chiave Manuale & Istruzioni */}
                         <div className="space-y-4 text-xs">
                           <div>
-                            <span className="font-semibold text-slate-700 block mb-1">
+                            <span className="font-semibold text-slate-300 block mb-1">
                               Non puoi inquadrare? Inserisci la chiave:
                             </span>
                             <div className="flex items-center gap-2">
-                              <code className="p-2.5 rounded-xl bg-white border border-slate-200 font-mono text-slate-900 text-xs tracking-wider flex-1 select-all truncate">
+                              <code className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-white text-xs tracking-wider flex-1 select-all truncate">
                                 {secret}
                               </code>
                               <button
                                 onClick={() => copyToClipboard(secret)}
-                                className="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors shrink-0"
+                                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 transition-colors shrink-0"
                                 title="Copia Chiave"
                               >
-                                {copiedSecret ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                                {copiedSecret ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                               </button>
                             </div>
                           </div>
@@ -452,18 +452,18 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                           {/* 8 Codici di Recupero (Backup Codes) */}
                           <div>
                             <div className="flex items-center justify-between mb-1.5">
-                              <span className="font-semibold text-slate-700">
+                              <span className="font-semibold text-slate-300">
                                 🔑 Codici di Emergenza (Salvali ora):
                               </span>
                               <button
                                 onClick={() => copyToClipboard(backupCodes.join("\n"), true)}
-                                className="text-blue-600 hover:text-blue-800 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                                className="text-blue-400 hover:text-blue-800 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
                               >
-                                {copiedBackupCodes ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                                {copiedBackupCodes ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                                 <span>{copiedBackupCodes ? "Copiati!" : "Copia tutti"}</span>
                               </button>
                             </div>
-                            <div className="grid grid-cols-2 gap-1.5 p-3 rounded-xl bg-white border border-slate-200 font-mono text-[11px] text-slate-800">
+                            <div className="grid grid-cols-2 gap-1.5 p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-300">
                               {backupCodes.map((code, idx) => (
                                 <div key={idx} className="tracking-wider">
                                   {code}
@@ -478,8 +478,8 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                       </div>
 
                       {/* STEP 2: Inserisci il primo codice di verifica */}
-                      <div className="pt-4 border-t border-blue-200/80">
-                        <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                      <div className="pt-4 border-t border-blue-500/30">
+                        <label className="block text-xs font-bold text-slate-300 mb-1.5">
                           Inserisci il codice a 6 cifre mostrato sull'App per confermare l'attivazione:
                         </label>
                         <div className="flex items-center gap-3">
@@ -489,7 +489,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                             placeholder="123456"
                             value={verifyCode}
                             onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-                            className="w-40 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-center font-mono text-base tracking-widest text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                            className="w-40 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-center font-mono text-base tracking-widest text-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
                           />
                           <button
                             onClick={confirmMfaEnable}
@@ -505,12 +505,12 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
 
                   {/* Form Disattivazione con Password */}
                   {showDisableConfirm && (
-                    <div className="p-5 rounded-2xl border border-rose-200 bg-rose-50/50 space-y-4">
+                    <div className="p-5 rounded-2xl border border-rose-500/30 bg-rose-500/10 space-y-4">
                       <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-rose-800">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-rose-300">
                           Conferma Disattivazione 2FA
                         </h4>
-                        <p className="text-xs text-rose-700 mt-0.5">
+                        <p className="text-xs text-rose-300 mt-0.5">
                           Inserisci la tua password attuale per confermare la rimozione della protezione a due fattori:
                         </p>
                       </div>
@@ -520,7 +520,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                           placeholder="La tua password"
                           value={disablePassword}
                           onChange={(e) => setDisablePassword(e.target.value)}
-                          className="bg-white border border-rose-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 flex-1 max-w-xs focus:outline-none focus:border-rose-600"
+                          className="bg-slate-900 border border-rose-500/30 rounded-xl px-3.5 py-2 text-xs text-white flex-1 max-w-xs focus:outline-none focus:border-rose-600"
                         />
                         <button
                           onClick={handleDisableMfa}
@@ -534,7 +534,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                             setShowDisableConfirm(false);
                             setDisablePassword("");
                           }}
-                          className="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                          className="text-xs text-slate-500 hover:text-white underline cursor-pointer"
                         >
                           Annulla
                         </button>
@@ -549,7 +549,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">Dispositivi Autorizzati</h4>
+                      <h4 className="text-sm font-bold text-white">Dispositivi Autorizzati</h4>
                       <p className="text-xs text-slate-500">
                         Dispositivi e browser che possono accedere senza far scattare l'allarme email.
                       </p>
@@ -558,7 +558,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                     <button
                       onClick={revokeAllSessions}
                       disabled={actionLoading}
-                      className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/10 border border-rose-500/30 text-rose-300 font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Disconnetti Tutte le Altre Sessioni</span>
@@ -572,10 +572,10 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                       devices.map((d) => (
                         <div
                           key={d.id}
-                          className="p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 flex items-center justify-between gap-4 transition-all"
+                          className="p-4 rounded-2xl border border-slate-800 bg-slate-900 hover:border-slate-300 flex items-center justify-between gap-4 transition-all"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center shrink-0">
                               {d.deviceName.toLowerCase().includes("smartphone") ||
                               d.deviceName.toLowerCase().includes("iphone") ? (
                                 <Smartphone className="w-4 h-4" />
@@ -586,7 +586,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                               )}
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-slate-900">{d.deviceName}</p>
+                              <p className="text-xs font-bold text-white">{d.deviceName}</p>
                               <p className="text-[11px] text-slate-500 font-mono mt-0.5">
                                 IP: {d.ipAddress || "Sconosciuto"} • Ultimo accesso:{" "}
                                 {new Date(d.lastSeenAt).toLocaleString("it-IT", {
@@ -602,7 +602,7 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                           <button
                             onClick={() => revokeDevice(d.id)}
                             title="Rimuovi dispositivo"
-                            className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -618,33 +618,33 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">Registro Ultimi Accessi</h4>
+                      <h4 className="text-sm font-bold text-white">Registro Ultimi Accessi</h4>
                       <p className="text-xs text-slate-500">Storico dei tentativi di login riusciti o respinti.</p>
                     </div>
                     <button
                       onClick={loadSecurityStatus}
-                      className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-blue-400 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Aggiorna</span>
                     </button>
                   </div>
 
-                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white text-xs">
-                    <div className="grid grid-cols-12 gap-2 p-3 bg-slate-50 font-bold text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                  <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-900 text-xs">
+                    <div className="grid grid-cols-12 gap-2 p-3 bg-slate-950/60 font-bold text-slate-300 border-b border-slate-800 text-[11px] uppercase tracking-wider">
                       <div className="col-span-3">Data e Ora</div>
                       <div className="col-span-3">Esito</div>
                       <div className="col-span-3">Indirizzo IP</div>
                       <div className="col-span-3">Dispositivo</div>
                     </div>
 
-                    <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                    <div className="divide-y divide-slate-800 max-h-80 overflow-y-auto">
                       {logs.length === 0 ? (
                         <div className="p-6 text-center text-slate-400">Nessun log recente registrato.</div>
                       ) : (
                         logs.map((log) => (
-                          <div key={log.id} className="grid grid-cols-12 gap-2 p-3 items-center hover:bg-slate-50/70">
-                            <div className="col-span-3 font-mono text-[11px] text-slate-600">
+                          <div key={log.id} className="grid grid-cols-12 gap-2 p-3 items-center hover:bg-slate-800">
+                            <div className="col-span-3 font-mono text-[11px] text-slate-300">
                               {new Date(log.createdAt).toLocaleString("it-IT", {
                                 day: "2-digit",
                                 month: "2-digit",
@@ -655,23 +655,23 @@ export default function UserSecurityModal({ isOpen, onClose, userEmail }: UserSe
                             </div>
                             <div className="col-span-3">
                               {log.esito === "SUCCESS" ? (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                                  <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                                   <span>Riuscito {log.mfaUsed ? "(2FA)" : ""}</span>
                                 </span>
                               ) : log.esito === "BLOCKED_BRUTE_FORCE" ? (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
-                                  <AlertTriangle className="w-3 h-3 text-purple-600" />
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                                  <AlertTriangle className="w-3 h-3 text-purple-400" />
                                   <span>Bloccato Bot</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                                  <XCircle className="w-3 h-3 text-rose-600" />
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30">
+                                  <XCircle className="w-3 h-3 text-rose-400" />
                                   <span>{log.esito === "FAILED_MFA" ? "MFA Errata" : "Pass Errata"}</span>
                                 </span>
                               )}
                             </div>
-                            <div className="col-span-3 font-mono text-slate-800">{log.ipAddress}</div>
+                            <div className="col-span-3 font-mono text-slate-300">{log.ipAddress}</div>
                             <div className="col-span-3 text-slate-500 truncate" title={log.userAgent || ""}>
                               {log.deviceType}
                             </div>

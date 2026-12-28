@@ -673,12 +673,12 @@ export default function BuoniPage() {
           <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">In scadenza (30 gg)</p>
             <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : stats.inScadenza}</p>
-            <p className="hidden sm:block text-xs text-amber-600 font-medium mt-1">Da ricordare ai clienti</p>
+            <p className="hidden sm:block text-xs text-amber-400 font-medium mt-1">Da ricordare ai clienti</p>
           </div>
           <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Regali venduti (mese)</p>
             <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : euro(stats.incassoMese)}</p>
-            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">Incassati in anticipo</p>
+            <p className="hidden sm:block text-xs text-emerald-400 font-medium mt-1">Incassati in anticipo</p>
           </div>
         </div>
 
@@ -813,7 +813,7 @@ export default function BuoniPage() {
                                     </span>
                                   );
                                 return classificaTelefono(tel) === "CELLULARE" ? (
-                                  <button onClick={() => apriWhatsApp(b, tel)} className="px-3 py-1.5 rounded-lg border border-emerald-300 text-xs font-semibold text-emerald-400 hover:bg--500/10 bg-slate-950">
+                                  <button onClick={() => apriWhatsApp(b, tel)} className="px-3 py-1.5 rounded-lg border border-emerald-500/30 text-xs font-semibold text-emerald-400 hover:bg--500/10 bg-slate-950">
                                     WhatsApp
                                   </button>
                                 ) : (

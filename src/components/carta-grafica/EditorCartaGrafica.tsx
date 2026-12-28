@@ -130,7 +130,7 @@ export default function EditorCartaGrafica() {
 
   if (loading || !config || !ereditata) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+      <div className="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-500">
         Caricamento Editor Visivo Buoni & Biglietti da Visita…
       </div>
     );
@@ -158,11 +158,11 @@ export default function EditorCartaGrafica() {
   return (
     <div className="space-y-6">
       {/* INTESTAZIONE CON PULSANTI AZIONE RAPIDA */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xl">🎨</span>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-white">
               Studio Grafico Buoni Regalo & Biglietti da Visita
             </h2>
           </div>
@@ -176,7 +176,7 @@ export default function EditorCartaGrafica() {
             type="button"
             onClick={() => salva("a4")}
             disabled={saving}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold transition cursor-pointer"
           >
             🖨️ Stampa Biglietti A4 ({config.formatoBiglietto === "SOLO_FRONTE" ? "10 Fronti" : "10 Fronte/Retro"})
           </button>
@@ -184,7 +184,7 @@ export default function EditorCartaGrafica() {
             type="button"
             onClick={() => salva("buono_cartaceo")}
             disabled={saving}
-            className="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold transition cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/10 text-amber-950 text-xs font-bold transition cursor-pointer"
           >
             ✍️ Stampa Buoni Cartacei A4 (2 per foglio)
           </button>
@@ -192,7 +192,7 @@ export default function EditorCartaGrafica() {
             type="button"
             onClick={() => salva("singolo")}
             disabled={saving}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold transition cursor-pointer"
           >
             🖼️ PDF 1:1 Tipografia
           </button>
@@ -211,8 +211,8 @@ export default function EditorCartaGrafica() {
         <div
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-between ${
             feedback.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-rose-500/10 border-rose-500/30 text-rose-300"
           }`}
         >
           <span>{feedback.text}</span>
@@ -229,9 +229,9 @@ export default function EditorCartaGrafica() {
       {/* GRIGLIA A 2 COLONNE: CONTROLLI A SINISTRA + EDITOR VISIVO LIVE A DESTRA */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* COLONNA SINISTRA: PANNELLO CONTROLLI (5/12) */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div className="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 shadow-2xs overflow-hidden">
           {/* Tab di navigazione controlli */}
-          <div className="grid grid-cols-5 border-b border-slate-200 bg-slate-50 text-xs font-bold">
+          <div className="grid grid-cols-5 border-b border-slate-800 bg-slate-950/60 text-xs font-bold">
             {(
               [
                 ["stile", "1. Stile & Colori"],
@@ -247,8 +247,8 @@ export default function EditorCartaGrafica() {
                 onClick={() => setSezioneAttiva(id)}
                 className={`py-3 px-2 text-center border-b-2 transition cursor-pointer ${
                   sezioneAttiva === id
-                    ? "border-slate-900 text-slate-900 bg-white"
-                    : "border-transparent text-slate-500 hover:text-slate-800"
+                    ? "border-slate-900 text-white bg-slate-900"
+                    : "border-transparent text-slate-500 hover:text-white"
                 }`}
               >
                 {label}
@@ -270,7 +270,7 @@ export default function EditorCartaGrafica() {
             {sezioneAttiva === "stile" && (
               <div className="space-y-5">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                     Preset Grafico del Tema
                   </label>
                   <div className="space-y-2">
@@ -282,10 +282,10 @@ export default function EditorCartaGrafica() {
                         className={`w-full text-left p-3 rounded-xl border transition cursor-pointer ${
                           config.preset === p.id
                             ? "border-slate-900 bg-slate-900/5 ring-1 ring-slate-900"
-                            : "border-slate-200 hover:border-slate-300"
+                            : "border-slate-800 hover:border-slate-300"
                         }`}
                       >
-                        <div className="text-xs font-bold text-slate-900">{p.nome}</div>
+                        <div className="text-xs font-bold text-white">{p.nome}</div>
                         <div className="text-[11px] text-slate-500 mt-0.5">{p.descrizione}</div>
                       </button>
                     ))}
@@ -293,7 +293,7 @@ export default function EditorCartaGrafica() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                     Combinazione Fondo Fronte / Retro
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -312,7 +312,7 @@ export default function EditorCartaGrafica() {
                         className={`p-2.5 rounded-xl border text-xs font-semibold text-left transition cursor-pointer ${
                           config.combinazioneColori === id
                             ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                            : "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
                         }`}
                       >
                         {testo}
@@ -321,9 +321,9 @@ export default function EditorCartaGrafica() {
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-2 border-t border-slate-100">
+                <div className="space-y-3 pt-2 border-t border-slate-800">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                       Tavolozza Colori
                     </span>
                     <button
@@ -333,7 +333,7 @@ export default function EditorCartaGrafica() {
                         aggiorna("coloreChiaro", "#EAE0D0");
                         aggiorna("coloreDettaglio", "#C9A86A");
                       }}
-                      className="text-[11px] font-semibold text-slate-600 underline hover:text-slate-900 cursor-pointer"
+                      className="text-[11px] font-semibold text-slate-300 underline hover:text-white cursor-pointer"
                     >
                       Ripristina da tema attività
                     </button>
@@ -341,10 +341,10 @@ export default function EditorCartaGrafica() {
 
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Fondo Intenso
                       </label>
-                      <div className="flex items-center gap-1.5 border border-slate-200 rounded-xl p-1.5">
+                      <div className="flex items-center gap-1.5 border border-slate-800 rounded-xl p-1.5">
                         <input
                           type="color"
                           value={config.coloreScuro}
@@ -361,10 +361,10 @@ export default function EditorCartaGrafica() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Fondo Crema/Chiaro
                       </label>
-                      <div className="flex items-center gap-1.5 border border-slate-200 rounded-xl p-1.5">
+                      <div className="flex items-center gap-1.5 border border-slate-800 rounded-xl p-1.5">
                         <input
                           type="color"
                           value={config.coloreChiaro}
@@ -381,10 +381,10 @@ export default function EditorCartaGrafica() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Dettagli / Oro ✦
                       </label>
-                      <div className="flex items-center gap-1.5 border border-slate-200 rounded-xl p-1.5">
+                      <div className="flex items-center gap-1.5 border border-slate-800 rounded-xl p-1.5">
                         <input
                           type="color"
                           value={config.coloreDettaglio}
@@ -407,21 +407,21 @@ export default function EditorCartaGrafica() {
             {/* TAB 2: CARICAMENTO SFONDO PERSONALIZZATO */}
             {sezioneAttiva === "sfondi" && (
               <div className="space-y-5">
-                <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900">
+                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300">
                   Puoi caricare una tua texture (es. carta lino, marmo, illustrazione botanica) oppure un biglietto già disegnato. Usa il cursore <strong>Velo di contrasto</strong> per rendere le scritte sempre leggibili.
                 </div>
 
                 {/* Upload Sfondo Fronte */}
-                <div className="space-y-2 border border-slate-200 rounded-xl p-3.5">
+                <div className="space-y-2 border border-slate-800 rounded-xl p-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-slate-300">
                       Sfondo Personalizzato — FRONTE
                     </span>
                     {config.sfondoFronteUrl && (
                       <button
                         type="button"
                         onClick={() => aggiorna("sfondoFronteUrl", null)}
-                        className="text-[11px] text-rose-600 font-semibold hover:underline cursor-pointer"
+                        className="text-[11px] text-rose-400 font-semibold hover:underline cursor-pointer"
                       >
                         Rimuovi sfondo
                       </button>
@@ -442,7 +442,7 @@ export default function EditorCartaGrafica() {
                   <button
                     type="button"
                     onClick={() => inputSfondoFronteRef.current?.click()}
-                    className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:border-slate-500 text-xs font-semibold text-slate-700 bg-slate-50/60 transition cursor-pointer"
+                    className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-800 hover:border-slate-500 text-xs font-semibold text-slate-300 bg-slate-950/60 transition cursor-pointer"
                   >
                     {config.sfondoFronteUrl
                       ? "🔄 Cambia immagine di sfondo Fronte"
@@ -452,7 +452,7 @@ export default function EditorCartaGrafica() {
 
                   {config.sfondoFronteUrl && (
                     <div className="space-y-2 pt-2">
-                      <div className="flex items-center justify-between text-[11px] text-slate-600">
+                      <div className="flex items-center justify-between text-[11px] text-slate-300">
                         <span>Velo di contrasto sul Fronte</span>
                         <span className="font-mono font-bold">{config.veloOpacitaFronte}%</span>
                       </div>
@@ -464,7 +464,7 @@ export default function EditorCartaGrafica() {
                         onChange={(e) => aggiorna("veloOpacitaFronte", Number(e.target.value))}
                         className="w-full"
                       />
-                      <label className="flex items-center gap-2 text-xs text-slate-700 pt-1">
+                      <label className="flex items-center gap-2 text-xs text-slate-300 pt-1">
                         <input
                           type="checkbox"
                           checked={config.nascondiTestiFronte}
@@ -478,16 +478,16 @@ export default function EditorCartaGrafica() {
 
                 {/* Upload Sfondo Retro */}
                 {config.formatoBiglietto === "FRONTE_RETRO" && (
-                  <div className="space-y-2 border border-slate-200 rounded-xl p-3.5">
+                  <div className="space-y-2 border border-slate-800 rounded-xl p-3.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-800">
+                      <span className="text-xs font-bold text-slate-300">
                         Sfondo Personalizzato — RETRO
                       </span>
                       {config.sfondoRetroUrl && (
                         <button
                           type="button"
                           onClick={() => aggiorna("sfondoRetroUrl", null)}
-                          className="text-[11px] text-rose-600 font-semibold hover:underline cursor-pointer"
+                          className="text-[11px] text-rose-400 font-semibold hover:underline cursor-pointer"
                         >
                           Rimuovi sfondo
                         </button>
@@ -508,7 +508,7 @@ export default function EditorCartaGrafica() {
                     <button
                       type="button"
                       onClick={() => inputSfondoRetroRef.current?.click()}
-                      className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:border-slate-500 text-xs font-semibold text-slate-700 bg-slate-50/60 transition cursor-pointer"
+                      className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-800 hover:border-slate-500 text-xs font-semibold text-slate-300 bg-slate-950/60 transition cursor-pointer"
                     >
                       {config.sfondoRetroUrl
                         ? "🔄 Cambia immagine di sfondo Retro"
@@ -518,7 +518,7 @@ export default function EditorCartaGrafica() {
 
                     {config.sfondoRetroUrl && (
                       <div className="space-y-2 pt-2">
-                        <div className="flex items-center justify-between text-[11px] text-slate-600">
+                        <div className="flex items-center justify-between text-[11px] text-slate-300">
                           <span>Velo di contrasto sul Retro</span>
                           <span className="font-mono font-bold">{config.veloOpacitaRetro}%</span>
                         </div>
@@ -530,7 +530,7 @@ export default function EditorCartaGrafica() {
                           onChange={(e) => aggiorna("veloOpacitaRetro", Number(e.target.value))}
                           className="w-full"
                         />
-                        <label className="flex items-center gap-2 text-xs text-slate-700 pt-1">
+                        <label className="flex items-center gap-2 text-xs text-slate-300 pt-1">
                           <input
                             type="checkbox"
                             checked={config.nascondiTestiRetro}
@@ -545,7 +545,7 @@ export default function EditorCartaGrafica() {
 
                 {/* Modalità di adattamento immagine */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                     Adattamento Immagine di Sfondo
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -555,7 +555,7 @@ export default function EditorCartaGrafica() {
                       className={`py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
                         config.sfondoFit === "cover"
                           ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-white text-slate-700 border-slate-200"
+                          : "bg-slate-900 text-slate-300 border-slate-800"
                       }`}
                     >
                       Riempi tutto il biglietto (Cover)
@@ -566,7 +566,7 @@ export default function EditorCartaGrafica() {
                       className={`py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
                         config.sfondoFit === "contain"
                           ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-white text-slate-700 border-slate-200"
+                          : "bg-slate-900 text-slate-300 border-slate-800"
                       }`}
                     >
                       Adatta intero (Contain)
@@ -581,7 +581,7 @@ export default function EditorCartaGrafica() {
               <div className="space-y-4">
                 {/* Scelta formato Solo Fronte vs Fronte + Retro */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                     Formato Biglietto da Visita
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -591,7 +591,7 @@ export default function EditorCartaGrafica() {
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         config.formatoBiglietto === "FRONTE_RETRO"
                           ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                          : "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
                       }`}
                     >
                       <div className="text-xs font-bold">Fronte + Retro</div>
@@ -605,7 +605,7 @@ export default function EditorCartaGrafica() {
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         config.formatoBiglietto === "SOLO_FRONTE"
                           ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                          : "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
                       }`}
                     >
                       <div className="text-xs font-bold">Solo Fronte</div>
@@ -617,13 +617,13 @@ export default function EditorCartaGrafica() {
                 </div>
 
                 {/* Campi personalizzabili del Fronte */}
-                <div className="space-y-3 pt-2 border-t border-slate-100">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                <div className="space-y-3 pt-2 border-t border-slate-800">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Testi sul Fronte
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Categoria sotto al logo
                       </label>
                       <input
@@ -631,11 +631,11 @@ export default function EditorCartaGrafica() {
                         value={config.sottotitoloBrand}
                         onChange={(e) => aggiorna("sottotitoloBrand", e.target.value)}
                         placeholder="Es. ESTETICA"
-                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200"
+                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-800"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Firma / Titolare
                       </label>
                       <input
@@ -643,11 +643,11 @@ export default function EditorCartaGrafica() {
                         value={config.firmaBrand}
                         onChange={(e) => aggiorna("firmaBrand", e.target.value)}
                         placeholder="Es. di Maria Rossi"
-                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200"
+                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-800"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Sovratitolo sede (corsivo)
                       </label>
                       <input
@@ -655,11 +655,11 @@ export default function EditorCartaGrafica() {
                         value={config.sovratitoloSede}
                         onChange={(e) => aggiorna("sovratitoloSede", e.target.value)}
                         placeholder="Es. Presso (o lascia vuoto)"
-                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200"
+                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-800"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-300 mb-1">
                         Titolo sede destra
                       </label>
                       <input
@@ -667,13 +667,13 @@ export default function EditorCartaGrafica() {
                         value={config.nomeSedeOspite}
                         onChange={(e) => aggiorna("nomeSedeOspite", e.target.value)}
                         placeholder={attivita.nome || "Es. Centro Benessere Aurora"}
-                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200"
+                        className="w-full text-xs px-3 py-2 rounded-xl border border-slate-800"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={config.mostraOrariCompattiFronte}
@@ -681,7 +681,7 @@ export default function EditorCartaGrafica() {
                       />
                       Mostra riga orari compatta direttamente sul Fronte
                     </label>
-                    <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={config.mostraQrFronte}
@@ -694,8 +694,8 @@ export default function EditorCartaGrafica() {
 
                 {/* Opzioni del Retro (visibili se Fronte + Retro) */}
                 {config.formatoBiglietto === "FRONTE_RETRO" && (
-                  <div className="space-y-3 pt-3 border-t border-slate-100">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <div className="space-y-3 pt-3 border-t border-slate-800">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                       Contenuto del Retro
                     </div>
                     <div className="grid grid-cols-1 gap-2">
@@ -712,8 +712,8 @@ export default function EditorCartaGrafica() {
                           onClick={() => aggiorna("contenutoRetro", id)}
                           className={`p-2.5 rounded-xl border text-xs font-semibold text-left transition cursor-pointer ${
                             config.contenutoRetro === id
-                              ? "border-slate-900 bg-slate-900/5 text-slate-900 ring-1 ring-slate-900"
-                              : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                              ? "border-slate-900 bg-slate-900/5 text-white ring-1 ring-slate-900"
+                              : "border-slate-800 text-slate-300 hover:bg-slate-800"
                           }`}
                         >
                           {label}
@@ -730,7 +730,7 @@ export default function EditorCartaGrafica() {
                             className={`py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
                               config.modalitaOrariRetro === "GIORNALIERO"
                                 ? "bg-slate-900 text-white border-slate-900"
-                                : "bg-white text-slate-700 border-slate-200"
+                                : "bg-slate-900 text-slate-300 border-slate-800"
                             }`}
                           >
                             Giornaliero (Lun..Sab)
@@ -741,7 +741,7 @@ export default function EditorCartaGrafica() {
                             className={`py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
                               config.modalitaOrariRetro === "RAGGRUPPATO"
                                 ? "bg-slate-900 text-white border-slate-900"
-                                : "bg-white text-slate-700 border-slate-200"
+                                : "bg-slate-900 text-slate-300 border-slate-800"
                             }`}
                           >
                             Giorni Raggruppati
@@ -749,7 +749,7 @@ export default function EditorCartaGrafica() {
                         </div>
 
                         {config.modalitaOrariRetro === "GIORNALIERO" && (
-                          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                          <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={config.includiDomenica}
@@ -764,8 +764,8 @@ export default function EditorCartaGrafica() {
                 )}
 
                 {/* Box informativo sincronizzazione automatica */}
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-                  <div className="font-bold text-slate-800">
+                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                  <div className="font-bold text-slate-300">
                     🔗 Dati sincronizzati automaticamente dall&apos;attività:
                   </div>
                   <div>
@@ -785,16 +785,16 @@ export default function EditorCartaGrafica() {
             {/* TAB 4: OPZIONI BUONI REGALO (CARTACEO E DIGITALE) */}
             {sezioneAttiva === "buono" && (
               <div className="space-y-4">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 space-y-1.5">
                   <div>
                     I <strong>Buoni Regalo</strong> (sia <strong>Cartacei da stampare al cliente</strong> che <strong>Digitali</strong>) ereditano automaticamente il <strong>Preset</strong>, i <strong>Colori</strong> e il <strong>Medaglione/Logo</strong> dell&apos;attività.
                   </div>
-                  <div className="text-[11px] text-slate-600">
+                  <div className="text-[11px] text-slate-300">
                     Ogni buono include sempre il riquadro <strong>CODICE IDENTIFICATIVO PER SCARICARE IL BUONO</strong> per scalare il credito in cassa.
                   </div>
                 </div>
 
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={config.usaSfondoFronteSuBuono}
@@ -803,16 +803,16 @@ export default function EditorCartaGrafica() {
                   Usa lo sfondo personalizzato del Fronte anche sui Buoni Regalo
                 </label>
 
-                <div className="space-y-2 border border-slate-200 rounded-xl p-3.5">
+                <div className="space-y-2 border border-slate-800 rounded-xl p-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-slate-300">
                       Sfondo Dedicato solo per i Buoni (opzionale)
                     </span>
                     {config.sfondoBuonoUrl && (
                       <button
                         type="button"
                         onClick={() => aggiorna("sfondoBuonoUrl", null)}
-                        className="text-[11px] text-rose-600 font-semibold hover:underline cursor-pointer"
+                        className="text-[11px] text-rose-400 font-semibold hover:underline cursor-pointer"
                       >
                         Rimuovi
                       </button>
@@ -833,7 +833,7 @@ export default function EditorCartaGrafica() {
                   <button
                     type="button"
                     onClick={() => inputSfondoBuonoRef.current?.click()}
-                    className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:border-slate-500 text-xs font-semibold text-slate-700 bg-slate-50/60 transition cursor-pointer"
+                    className="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-800 hover:border-slate-500 text-xs font-semibold text-slate-300 bg-slate-950/60 transition cursor-pointer"
                   >
                     {config.sfondoBuonoUrl
                       ? "🔄 Cambia sfondo dedicato dei Buoni"
@@ -842,22 +842,22 @@ export default function EditorCartaGrafica() {
                   <ScegliDaGalleriaAi onScelta={(f) => comprimiImmagineSfondo(f, (url) => aggiorna("sfondoBuonoUrl", url))} />
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                <div className="space-y-2 pt-2 border-t border-slate-800">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Anteprima & Stampa Rapida Buoni
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setVistaAnteprima("buono_cartaceo")}
-                      className="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold transition cursor-pointer"
+                      className="py-2.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/10 border border-amber-500/30 text-amber-950 text-xs font-bold transition cursor-pointer"
                     >
                       ✍️ Vedi Buono Cartaceo (da compilare)
                     </button>
                     <button
                       type="button"
                       onClick={() => setVistaAnteprima("buono_cartoncino")}
-                      className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
+                      className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition cursor-pointer"
                     >
                       🎁 Vedi Buono Precompilato
                     </button>
@@ -874,7 +874,7 @@ export default function EditorCartaGrafica() {
                     <button
                       type="button"
                       onClick={() => salva("buono_precompilato")}
-                      className="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer"
+                      className="w-full py-2.5 px-3 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold transition cursor-pointer"
                     >
                       🖨️ Compila al volo e Stampa Buono Regalo con Codice & QR →
                     </button>
@@ -895,7 +895,7 @@ export default function EditorCartaGrafica() {
                 onClick={() => setVistaAnteprima("biglietto")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   vistaAnteprima === "biglietto"
-                    ? "bg-white text-slate-900 shadow-2xs"
+                    ? "bg-slate-900 text-white shadow-2xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -906,7 +906,7 @@ export default function EditorCartaGrafica() {
                 onClick={() => setVistaAnteprima("buono_cartoncino")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   vistaAnteprima === "buono_cartoncino"
-                    ? "bg-white text-slate-900 shadow-2xs"
+                    ? "bg-slate-900 text-white shadow-2xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -917,7 +917,7 @@ export default function EditorCartaGrafica() {
                 onClick={() => setVistaAnteprima("buono_cartaceo")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   vistaAnteprima === "buono_cartaceo"
-                    ? "bg-white text-slate-900 shadow-2xs"
+                    ? "bg-slate-900 text-white shadow-2xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -928,7 +928,7 @@ export default function EditorCartaGrafica() {
                 onClick={() => setVistaAnteprima("buono_web")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   vistaAnteprima === "buono_web"
-                    ? "bg-white text-slate-900 shadow-2xs"
+                    ? "bg-slate-900 text-white shadow-2xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -974,7 +974,7 @@ export default function EditorCartaGrafica() {
               >
                 {/* FRONTE */}
                 <div className="w-full space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-700 px-1">
+                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 px-1">
                     <span>Fronte Biglietto (85 × 55 mm)</span>
                     <span>
                       {config.formatoBiglietto === "SOLO_FRONTE"
@@ -994,7 +994,7 @@ export default function EditorCartaGrafica() {
                 {/* RETRO (mostrato solo se scelto FRONTE_RETRO) */}
                 {config.formatoBiglietto === "FRONTE_RETRO" ? (
                   <div className="w-full space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-700 px-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 px-1">
                       <span>Retro Biglietto — Orari Ufficiali (85 × 55 mm)</span>
                       <span>Lato 2 di 2</span>
                     </div>
@@ -1007,7 +1007,7 @@ export default function EditorCartaGrafica() {
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full rounded-xl bg-white/60 border border-slate-400/40 px-4 py-3 text-center text-xs text-slate-700">
+                  <div className="w-full rounded-xl bg-slate-900 border border-slate-400/40 px-4 py-3 text-center text-xs text-slate-300">
                     Hai selezionato il formato <strong>Solo Fronte</strong>: in stampa verrà generata una sola pagina A4 con 10 fronti (senza retro).
                   </div>
                 )}
@@ -1016,7 +1016,7 @@ export default function EditorCartaGrafica() {
 
             {vistaAnteprima === "buono_cartoncino" && (
               <div className="w-full max-w-[640px] space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-700 px-1">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 px-1">
                   <span>Cartoncino Buono Regalo con Codice Identificativo & QR (210 × 99 mm)</span>
                   <span>Anteprima Live</span>
                 </div>
@@ -1031,7 +1031,7 @@ export default function EditorCartaGrafica() {
 
             {vistaAnteprima === "buono_cartaceo" && (
               <div className="w-full max-w-[640px] space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-700 px-1">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 px-1">
                   <span>Buono Regalo Cartaceo da compilare a mano (con Codice Identificativo)</span>
                   <span>Stampa A4</span>
                 </div>
@@ -1049,7 +1049,7 @@ export default function EditorCartaGrafica() {
 
             {vistaAnteprima === "buono_web" && (
               <div className="w-full max-w-[440px] space-y-2">
-                <div className="text-center text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                <div className="text-center text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   Pagina Pubblica /buono/[token] su Smartphone (con Codice Identificativo)
                 </div>
                 <BuonoRegaloCard

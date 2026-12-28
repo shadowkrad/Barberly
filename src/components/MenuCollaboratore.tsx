@@ -19,7 +19,7 @@ export default function MenuCollaboratore() {
           <Link
             key={v.href}
             href={v.href}
-            className={`whitespace-nowrap px-3 py-2.5 rounded-xl text-sm font-semibold ${percorso === v.href ? "bg-white text-slate-900" : "text-slate-200 hover:bg-slate-800"}`}
+            className={`whitespace-nowrap px-3 py-2.5 rounded-xl text-sm font-semibold ${percorso === v.href ? "bg-slate-900 text-white" : "text-slate-200 hover:bg-slate-800"}`}
           >
             {v.label}
           </Link>

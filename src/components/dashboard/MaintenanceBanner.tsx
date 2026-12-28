@@ -84,7 +84,7 @@ export default function MaintenanceBanner({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="text-xs font-black uppercase tracking-wider bg-white/20 text-white px-2 py-0.5 rounded-full border border-white/20">
+            <span className="text-xs font-black uppercase tracking-wider bg-slate-900 text-white px-2 py-0.5 rounded-full border border-white/20">
               🔧 Manutenzione attiva
             </span>
             <span className="text-[11px] font-medium text-amber-100 flex items-center gap-1">
@@ -100,7 +100,7 @@ export default function MaintenanceBanner({
           <button
             onClick={handleExit}
             disabled={exiting}
-            className="self-end md:self-center shrink-0 text-xs font-black bg-white hover:bg-amber-50 text-amber-900 px-3 py-1.5 rounded-xl shadow-md transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="self-end md:self-center shrink-0 text-xs font-black bg-slate-900 hover:bg-amber-500/10 text-amber-300 px-3 py-1.5 rounded-xl shadow-md transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {exiting ? (
               <>

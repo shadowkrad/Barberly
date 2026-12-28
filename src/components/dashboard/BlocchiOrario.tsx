@@ -117,53 +117,53 @@ export default function BlocchiOrario({
       {aperto && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50" onClick={() => setAperto(false)}>
           <div
-            className="w-full max-w-lg max-h-[92dvh] overflow-y-auto overflow-x-hidden bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 shadow-2xl"
+            className="w-full max-w-lg max-h-[92dvh] overflow-y-auto overflow-x-hidden bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-800 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-slate-100">
+            <div className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-slate-800">
               <div>
-                <h3 className="text-base font-bold text-slate-900">{etichetta}</h3>
+                <h3 className="text-base font-bold text-white">{etichetta}</h3>
                 <p className="text-xs text-slate-500 mt-0.5">{spiegazione}</p>
               </div>
-              <button type="button" onClick={() => setAperto(false)} className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Chiudi">
+              <button type="button" onClick={() => setAperto(false)} className="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer" aria-label="Chiudi">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-4 sm:p-5 space-y-3 sm:space-y-4">
-              <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+              <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 cursor-pointer">
                 <input type="checkbox" checked={tuttoGiorno} onChange={(e) => setTuttoGiorno(e.target.checked)} className="w-4 h-4 accent-slate-800" />
                 Blocca tutta la giornata
               </label>
 
               <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 sm:gap-3">
-                <label className="block min-w-0 text-xs font-semibold text-slate-700 space-y-1">
+                <label className="block min-w-0 text-xs font-semibold text-slate-300 space-y-1">
                   <span>Dal giorno</span>
-                  <input type="date" value={dataInizio} onChange={(e) => { const v = e.target.value; setDataInizio(v); if (!dataFine || dataFine < v || dataFine === dataInizio) setDataFine(v); }} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
+                  <input type="date" value={dataInizio} onChange={(e) => { const v = e.target.value; setDataInizio(v); if (!dataFine || dataFine < v || dataFine === dataInizio) setDataFine(v); }} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
                 </label>
-                <label className="block min-w-0 text-xs font-semibold text-slate-700 space-y-1">
+                <label className="block min-w-0 text-xs font-semibold text-slate-300 space-y-1">
                   <span>Al giorno</span>
-                  <input type="date" value={dataFine} min={dataInizio} onChange={(e) => setDataFine(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
+                  <input type="date" value={dataFine} min={dataInizio} onChange={(e) => setDataFine(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
                 </label>
               </div>
 
               {!tuttoGiorno && (
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 sm:gap-3">
-                  <label className="block min-w-0 text-xs font-semibold text-slate-700 space-y-1">
+                  <label className="block min-w-0 text-xs font-semibold text-slate-300 space-y-1">
                     <span>Dalle</span>
-                    <input type="time" value={oraInizio} onChange={(e) => setOraInizio(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
+                    <input type="time" value={oraInizio} onChange={(e) => setOraInizio(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
                   </label>
-                  <label className="block min-w-0 text-xs font-semibold text-slate-700 space-y-1">
+                  <label className="block min-w-0 text-xs font-semibold text-slate-300 space-y-1">
                     <span>Alle</span>
-                    <input type="time" value={oraFine} onChange={(e) => setOraFine(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
+                    <input type="time" value={oraFine} onChange={(e) => setOraFine(e.target.value)} className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
                   </label>
                 </div>
               )}
 
               {operatori && operatori.length > 1 && (
-                <label className="block block min-w-0 text-xs font-semibold text-slate-700 space-y-1">
+                <label className="block block min-w-0 text-xs font-semibold text-slate-300 space-y-1">
                   <span>Per chi</span>
-                  <select value={operatoreId} onChange={(e) => setOperatoreId(e.target.value)} className="block w-full min-w-0 max-w-full box-border h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm bg-white">
+                  <select value={operatoreId} onChange={(e) => setOperatoreId(e.target.value)} className="block w-full min-w-0 max-w-full box-border h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm bg-slate-900">
                     <option value="">Per tutti</option>
                     {operatori.map((o) => (
                       <option key={o.id} value={o.id}>
@@ -175,23 +175,23 @@ export default function BlocchiOrario({
               )}
 
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-slate-700">Motivo (resta solo per te)</span>
+                <span className="text-xs font-semibold text-slate-300">Motivo (resta solo per te)</span>
                 <div className="flex flex-wrap gap-1.5">
                   {MOTIVI_RAPIDI.map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setMotivo(m)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${motivo === m ? "bg-slate-800 text-white border-slate-800" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${motivo === m ? "bg-slate-800 text-white border-slate-800" : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"}`}
                     >
                       {m}
                     </button>
                   ))}
                 </div>
-                <input type="text" value={motivo} maxLength={120} onChange={(e) => setMotivo(e.target.value)} placeholder="Scrivi un motivo" className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
+                <input type="text" value={motivo} maxLength={120} onChange={(e) => setMotivo(e.target.value)} placeholder="Scrivi un motivo" className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 sm:h-10 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-base sm:text-sm" />
               </div>
 
-              {errore && <p className="text-xs font-semibold text-red-700">{errore}</p>}
+              {errore && <p className="text-xs font-semibold text-red-300">{errore}</p>}
 
               <button
                 type="button"
@@ -203,22 +203,22 @@ export default function BlocchiOrario({
               </button>
             </div>
 
-            <div className="p-4 sm:p-5 border-t border-slate-100 space-y-2">
+            <div className="p-4 sm:p-5 border-t border-slate-800 space-y-2">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Blocchi in arrivo</p>
               {blocchi.length === 0 ? (
                 <p className="text-xs text-slate-400">Nessun blocco nei prossimi 60 giorni.</p>
               ) : (
                 blocchi.map((b) => (
-                  <div key={b.id} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div key={b.id} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
                     <div className="min-w-0 text-xs">
-                      <p className="font-bold text-slate-900">
+                      <p className="font-bold text-white">
                         {formattaData(b.data)} · {b.oraInizio && b.oraFine ? `${b.oraInizio}–${b.oraFine}` : "tutto il giorno"}
                       </p>
                       <p className="text-slate-500 truncate">
                         {[b.motivo, nomeOperatore(b.operatoreId)].filter(Boolean).join(" · ") || "Senza motivo"}
                       </p>
                     </div>
-                    <button type="button" onClick={() => elimina(b.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer" aria-label="Togli il blocco" title="Togli il blocco">
+                    <button type="button" onClick={() => elimina(b.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-500/10 cursor-pointer" aria-label="Togli il blocco" title="Togli il blocco">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -317,7 +317,7 @@ export function BlocchiDelGiorno({ blocchi, giorno }: { blocchi: Blocco[]; giorn
   return (
     <div className="flex flex-wrap gap-2">
       {del.map((b) => (
-        <span key={b.id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700">
+        <span key={b.id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-800 text-[11px] font-bold text-slate-300">
           ⛔ {b.oraInizio && b.oraFine ? `${b.oraInizio}–${b.oraFine}` : "Tutto il giorno"}
           {b.motivo ? ` · ${b.motivo}` : ""}
         </span>

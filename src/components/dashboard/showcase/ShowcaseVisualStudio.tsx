@@ -1421,7 +1421,7 @@ export default function ShowcaseVisualStudio() {
                     <Clock className="w-3 h-3 text-amber-400" />
                     <span>{config.contactInfo?.hoursWeekday || "Mar - Ven: 09:00 - 19:30"} • {config.contactInfo?.hoursWeekend || "Sab: 08:30 - 19:00"}</span>
                   </div>
-                  <p className="text-[9px] text-slate-600 pt-2 border-t border-slate-900">
+                  <p className="text-[9px] text-slate-300 pt-2 border-t border-slate-900">
                     Powered by Taaaac Suite • Barberly Grooming
                   </p>
                 </footer>
