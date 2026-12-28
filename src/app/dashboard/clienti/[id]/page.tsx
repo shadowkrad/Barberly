@@ -2,6 +2,7 @@
 
 import { useState, useEffect, use, useCallback } from "react";
 import Link from "next/link";
+import { differenceInCalendarDays } from "date-fns";
 import { useRouter } from "next/navigation";
 import {
   Users,
@@ -21,6 +22,18 @@ import {
 import { generaLinkWhatsApp } from "@/lib/whatsapp";
 import { classificaTelefono, ETICHETTA_TELEFONO, puoRicevereMessaggi } from "@/lib/phone";
 import ClienteFedeltaPanel from "@/components/dashboard/ClienteFedeltaPanel";
+
+/** Giorni al prossimo compleanno (0 = oggi), oppure null se la data di nascita non c'è. */
+function giorniAlCompleanno(dataNascita?: string | null): number | null {
+  if (!dataNascita) return null;
+  const n = new Date(dataNascita);
+  if (isNaN(n.getTime())) return null;
+  const oggi = new Date();
+  const base = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
+  let prossimo = new Date(base.getFullYear(), n.getUTCMonth(), n.getUTCDate());
+  if (prossimo < base) prossimo = new Date(base.getFullYear() + 1, n.getUTCMonth(), n.getUTCDate());
+  return differenceInCalendarDays(prossimo, base);
+}
 
 export default function BarberlyClienteDetailPage({
   params,
@@ -116,24 +129,31 @@ export default function BarberlyClienteDetailPage({
     );
   }
 
+  const tipoTel = classificaTelefono(cliente.telefono);
+  const riceveMessaggi = puoRicevereMessaggi(cliente.telefono);
+  const giorniCompleanno = giorniAlCompleanno(cliente.dataNascita);
+  const eta = cliente.dataNascita
+    ? Math.floor((Date.now() - new Date(cliente.dataNascita).getTime()) / (365.25 * 24 * 3600 * 1000))
+    : null;
+
+  const campoBase = "block w-full min-w-0 max-w-full box-border border border-slate-800 rounded-lg px-3 text-base sm:text-sm mt-1 bg-slate-950 text-white focus:outline-none focus:border-amber-500";
+  const campo = `${campoBase} appearance-none [-webkit-appearance:none] h-11 sm:h-10`;
+  const campoArea = `${campoBase} py-2`;
+  const etichetta = "text-xs font-semibold text-slate-400";
+
   return (
-    <div className="p-1 sm:p-4 max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-40 sm:pb-4 min-w-0">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-4">
-        <Link
-          href="/dashboard/clienti"
-          className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-bold"
-        >
+    <div className="p-1 sm:p-4 max-w-4xl mx-auto space-y-3 sm:space-y-6 pb-40 sm:pb-6 min-w-0">
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/dashboard/clienti" className="inline-flex items-center gap-1.5 text-xs text-amber-400 font-semibold hover:underline">
           <ArrowLeft className="w-4 h-4" />
-          Torna all&apos;elenco clienti
+          Torna alla lista clienti
         </Link>
         <button
           onClick={handleGdprDelete}
           type="button"
-          className="inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 font-medium px-3 py-1.5 border border-rose-500/30 rounded-xl hover:bg-rose-500/10 transition cursor-pointer"
+          className="text-xs text-rose-400 hover:text-rose-300 font-medium px-3 py-1 border border-rose-500/30 rounded-lg hover:bg-rose-500/10 cursor-pointer"
         >
-          <Trash2 className="w-3.5 h-3.5" />
-          <span className="sm:hidden">Cancella dati</span><span className="hidden sm:inline">Cancella i dati del cliente</span>
+          Anonimizza
         </button>
       </div>
 
@@ -155,210 +175,167 @@ export default function BarberlyClienteDetailPage({
         </div>
       )}
 
-      {/* Scheda Dati Cliente */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 text-amber-400 font-black text-lg flex items-center justify-center">
-              {cliente.nome?.charAt(0)}{cliente.cognome?.charAt(0)}
+      {/* Intestazione scheda */}
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <h1 className="text-xl font-bold text-white">
+              {cliente.nome} {cliente.cognome}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
+              <span
+                className={`px-2.5 py-1 rounded-full font-semibold border ${
+                  riceveMessaggi
+                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                    : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                }`}
+              >
+                📞 {ETICHETTA_TELEFONO[tipoTel]}
+              </span>
+              {eta !== null && eta >= 0 && (
+                <span className="px-2.5 py-1 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  {eta} anni
+                </span>
+              )}
+              {giorniCompleanno !== null && giorniCompleanno <= 30 && (
+                <span className="px-2.5 py-1 rounded-full font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                  🎂 {giorniCompleanno === 0 ? "Compleanno oggi" : `Compleanno tra ${giorniCompleanno} giorni`}
+                </span>
+              )}
             </div>
-            <div>
-              <h1 className="text-xl font-bold text-white tracking-tight">
-                {cliente.nome} {cliente.cognome}
-              </h1>
-              <p className="text-xs text-slate-400">
-                Cliente registrato • {cliente.appuntamenti?.length || 0} visite in archivio
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px]">
-                <span
-                  className={`px-2 py-0.5 rounded-full font-semibold border ${
-                    puoRicevereMessaggi(cliente.telefono)
-                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                      : "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                  }`}
+            <div className="grid grid-cols-2 sm:flex gap-2 mt-3">
+              <a href={`tel:${cliente.telefono}`} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold transition">
+                <Phone className="w-3.5 h-3.5 text-amber-400" />
+                Chiama
+              </a>
+              {riceveMessaggi && (
+                <a
+                  href={generaLinkWhatsApp(cliente.telefono, `Ciao ${cliente.nome}! Ti contattiamo da Barberly.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-semibold transition"
                 >
-                  📞 {ETICHETTA_TELEFONO[classificaTelefono(cliente.telefono)]}
-                </span>
-                {cliente.dataNascita && (
-                  <span className="px-2 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                    🎂 {new Date(cliente.dataNascita).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" })}
-                  </span>
-                )}
-                <span className="px-2 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                  {cliente.puntiFedelta ?? 0} punti
-                </span>
-              </div>
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp
+                </a>
+              )}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex items-center gap-2">
-            <a
-              href={`tel:${cliente.telefono}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold transition"
-            >
-              <Phone className="w-3.5 h-3.5 text-amber-400" />
-              Chiama
-            </a>
-            {puoRicevereMessaggi(cliente.telefono) && (
-              <a
-                href={generaLinkWhatsApp(
-                  cliente.telefono,
-                  `Ciao ${cliente.nome}! Ti contattiamo da Barberly.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-semibold transition"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp
-              </a>
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 text-center sm:min-w-[220px]">
+            <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-2 sm:p-3">
+              <div className="text-xl sm:text-2xl font-extrabold text-amber-400">{cliente.puntiFedelta ?? 0}</div>
+              <div className="text-[11px] font-semibold text-slate-400 uppercase">Punti fedeltà</div>
+            </div>
+            <div className="rounded-xl bg-slate-800 border border-slate-700 p-2 sm:p-3">
+              <div className="text-xl sm:text-2xl font-extrabold text-white">{cliente.appuntamenti?.length ?? 0}</div>
+              <div className="text-[11px] font-semibold text-slate-400 uppercase">Visite recenti</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Anagrafica */}
+      <form onSubmit={handleUpdate} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+        <h2 className="text-base font-bold text-white">Dati del cliente</h2>
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <div>
+            <label className={etichetta}>Nome</label>
+            <input type="text" required value={cliente.nome || ""} onChange={(e) => setCliente({ ...cliente, nome: e.target.value })} className={campo} />
+          </div>
+          <div>
+            <label className={etichetta}>Cognome</label>
+            <input type="text" required value={cliente.cognome || ""} onChange={(e) => setCliente({ ...cliente, cognome: e.target.value })} className={campo} />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={etichetta}>Telefono</label>
+            <input type="tel" required value={cliente.telefono || ""} onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })} className={campo} />
+            {tipoTel === "FISSO" && (
+              <p className="text-[11px] text-amber-400 mt-1">
+                Telefono fisso: non può ricevere WhatsApp o messaggi. Per i buoni e gli avvisi si usa l&apos;email, se presente, oppure si avvisa a voce.
+              </p>
             )}
+            {tipoTel === "NON_VALIDO" && (
+              <p className="text-[11px] text-amber-400 mt-1">Numero da verificare: sembra incompleto.</p>
+            )}
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={etichetta}>Email <span className="font-normal text-slate-500">(facoltativa)</span></label>
+            <input
+              type="email"
+              value={cliente.email || ""}
+              placeholder="Serve per inviare buoni e comunicazioni"
+              onChange={(e) => setCliente({ ...cliente, email: e.target.value })}
+              className={campo}
+            />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={etichetta}>Data di nascita <span className="font-normal text-slate-500">(facoltativa)</span></label>
+            <input
+              type="date"
+              max={new Date().toISOString().slice(0, 10)}
+              value={cliente.dataNascita ? String(cliente.dataNascita).slice(0, 10) : ""}
+              onChange={(e) => setCliente({ ...cliente, dataNascita: e.target.value || null })}
+              className={campo}
+            />
+            <p className="text-[11px] text-slate-500 mt-1">Serve per il buono compleanno.</p>
           </div>
         </div>
 
-        <form onSubmit={handleUpdate} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Nome
-              </label>
-              <input
-                type="text"
-                required
-                value={cliente.nome || ""}
-                onChange={(e) => setCliente({ ...cliente, nome: e.target.value })}
-                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
-              />
-            </div>
-            <div>
-              <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Cognome
-              </label>
-              <input
-                type="text"
-                required
-                value={cliente.cognome || ""}
-                onChange={(e) => setCliente({ ...cliente, cognome: e.target.value })}
-                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
+        <div>
+          <label className={etichetta}>Note e preferenze</label>
+          <textarea
+            rows={3}
+            value={cliente.note || ""}
+            onChange={(e) => setCliente({ ...cliente, note: e.target.value })}
+            className={campoArea}
+            placeholder="Taglio, barba, preferenze, prodotti usati..."
+          />
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Telefono (Cellulare)
-              </label>
-              <input
-                type="tel"
-                required
-                value={cliente.telefono || ""}
-                onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })}
-                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white font-mono focus:outline-none focus:border-amber-500"
-              />
-            </div>
-            <div>
-              <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Email (opzionale per conferme automatiche)
-              </label>
-              <input
-                type="email"
-                value={cliente.email || ""}
-                placeholder="Nessuna email registrata"
-                onChange={(e) => setCliente({ ...cliente, email: e.target.value })}
-                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:gap-4">
-            <div className="min-w-0">
-              <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Data di nascita (facoltativa)
-              </label>
-              <input
-                type="date"
-                max={new Date().toISOString().slice(0, 10)}
-                value={cliente.dataNascita ? String(cliente.dataNascita).slice(0, 10) : ""}
-                onChange={(e) => setCliente({ ...cliente, dataNascita: e.target.value })}
-                className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-3 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
-              />
-            </div>
-            <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold text-white">Consenso promozionale</p>
-                <p className="text-[10px] text-slate-400">Per ricevere il buono compleanno via email</p>
-              </div>
-              <input
-                type="checkbox"
-                checked={cliente.consensoMarketing || false}
-                onChange={(e) => setCliente({ ...cliente, consensoMarketing: e.target.checked })}
-                className="w-4 h-4 accent-amber-500 rounded cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-              Note Tecniche & Preferenze di Stile (Taglio, Barba, Massaggio)
+        <details className="group rounded-xl border border-slate-800 bg-slate-950/50">
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-2 px-3 py-3 text-sm font-semibold text-slate-200 [&::-webkit-details-marker]:hidden">
+            <span>Consensi</span>
+            <span className="text-[11px] font-medium text-slate-400">
+              Privacy {cliente.consensoPrivacy ? "✓" : "✗"} · Promozioni {cliente.consensoMarketing ? "✓" : "✗"} <span className="ml-1 text-slate-500">▾</span>
+            </span>
+          </summary>
+          <div className="px-3 pb-3 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" checked={cliente.consensoPrivacy || false} onChange={(e) => setCliente({ ...cliente, consensoPrivacy: e.target.checked })} className="accent-amber-500 mt-0.5" />
+              <span className="text-xs text-slate-400">
+                <span className="block font-semibold text-slate-200">Privacy (GDPR)</span>
+                {cliente.consensoPrivacy ? "Consenso rilasciato." : "Consenso non ancora esplicitato."}
+              </span>
             </label>
-            <textarea
-              rows={3}
-              value={cliente.note || ""}
-              onChange={(e) => setCliente({ ...cliente, note: e.target.value })}
-              className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
-              placeholder="Es. Sfumatura a pelle sui lati con misura 1 sopra a forbice. Barba squadrata definita, olio profumato tabacco."
-            />
+            <label className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" checked={cliente.consensoMarketing || false} onChange={(e) => setCliente({ ...cliente, consensoMarketing: e.target.checked })} className="accent-amber-500 mt-0.5" />
+              <span className="text-xs text-slate-400">
+                <span className="block font-semibold text-slate-200">Comunicazioni e promozioni</span>
+                {cliente.consensoMarketing ? "Accetta offerte e buoni." : "Non ha dato il consenso."}
+              </span>
+            </label>
           </div>
+        </details>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-amber-500" />
-                  Punti Fedeltà Barberly
-                </p>
-                <p className="text-[10px] text-slate-400">
-                  I punti si gestiscono dalla{" "}
-                  <Link href="/dashboard/fedelta" className="text-amber-400 underline">
-                    pagina Fedeltà
-                  </Link>
-                </p>
-              </div>
-              <span className="w-20 text-center text-sm text-amber-400 font-black font-mono">{cliente.puntiFedelta || 0}</span>
-            </div>
-
-            <div className="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Consenso Privacy GDPR
-                </p>
-                <p className="text-[10px] text-slate-400">Trattamento dati e comunicazioni</p>
-              </div>
-              <input
-                type="checkbox"
-                checked={cliente.consensoPrivacy || false}
-                onChange={(e) =>
-                  setCliente({ ...cliente, consensoPrivacy: e.target.checked })
-                }
-                className="w-4 h-4 accent-amber-500 rounded cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div className="fixed sm:static inset-x-0 z-[45] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] p-2.5 sm:p-0 bg-slate-950/95 sm:bg-transparent border-t border-slate-800 sm:border-0 sm:pt-2 flex justify-end">
-            <button
-              type="submit"
-              disabled={saving}
-              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 h-11 sm:h-auto sm:py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 text-slate-950 font-bold rounded-xl text-xs shadow-md transition disabled:opacity-50 cursor-pointer"
-            >
-              <Save className="w-4 h-4" />
-              {saving ? "Salvataggio..." : "Salva Modifiche"}
-            </button>
-          </div>
-        </form>
-      </div>
+        <button
+          type="submit"
+          disabled={saving}
+          className="hidden sm:inline-block px-5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 rounded-xl text-sm font-bold transition cursor-pointer"
+        >
+          {saving ? "Salvataggio..." : "Salva Modifiche"}
+        </button>
+        <div className="sm:hidden fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] inset-x-3 z-[45]">
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full min-h-[48px] bg-amber-500 active:scale-[0.98] disabled:opacity-60 text-slate-950 font-bold text-base rounded-2xl shadow-lg"
+          >
+            {saving ? "Salvo..." : "💾 Salva modifiche"}
+          </button>
+        </div>
+      </form>
 
       {/* Fedeltà, punti e invio tessera */}
       <ClienteFedeltaPanel
@@ -410,7 +387,7 @@ export default function BarberlyClienteDetailPage({
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4">
         <h2 className="text-base font-bold text-white flex items-center gap-2">
           <Calendar className="w-5 h-5 text-amber-500" />
-          Storico Visite & Appuntamenti ({cliente.appuntamenti?.length || 0})
+          Storico appuntamenti ({cliente.appuntamenti?.length || 0})
         </h2>
 
         {(!cliente.appuntamenti || cliente.appuntamenti.length === 0) ? (
@@ -444,15 +421,26 @@ export default function BarberlyClienteDetailPage({
                     € {Number(a.prezzo || 0).toFixed(2)}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       a.stato === "COMPLETED"
-                        ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                         : a.stato === "CANCELLED"
-                        ? "bg-rose-500/10 text-rose-400 border border-rose-500/30 line-through"
-                        : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                        ? "bg-rose-500/10 text-rose-400 border-rose-500/30 line-through"
+                        : a.stato === "CHANGE_REQUESTED"
+                        ? "bg-sky-500/10 text-sky-300 border-sky-500/30"
+                        : a.stato === "CONFIRMED"
+                        ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                        : "bg-amber-500/10 text-amber-400 border-amber-500/30"
                     }`}
                   >
-                    {a.stato}
+                    {a.stato === "PENDING" ? "⏳ In attesa"
+                      : a.stato === "CONFIRMED" ? "✅ Confermato"
+                      : a.stato === "COMPLETED" ? "✨ Completato"
+                      : a.stato === "CHANGE_REQUESTED" ? "🔄 Modifica"
+                      : a.stato === "CANCELLED" ? "❌ Annullato"
+                      : a.stato === "NO_SHOW" ? "🚫 No-show"
+                      : a.stato === "IN_PROGRESS" ? "💈 In poltrona"
+                      : a.stato}
                   </span>
                 </div>
               </div>
