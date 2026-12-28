@@ -151,7 +151,7 @@ export default function RegisteredDevicesCard() {
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <Smartphone className="w-5 h-5 text-amber-600" />
-            Dispositivi Mobili PWA & Accesso Sicuro
+            Telefoni collegati e accesso sicuro
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Configura l'avvio rapido con <strong>FaceID, TouchID o PIN</strong> del dispositivo. Puoi scollegare qualsiasi telefono o tablet da remoto in caso di smarrimento.
@@ -237,7 +237,7 @@ export default function RegisteredDevicesCard() {
           <div className="p-6 text-center border-2 border-dashed border-slate-200 rounded-xl">
             <p className="text-xs sm:text-sm text-slate-500">Nessun dispositivo biometrico registrato.</p>
             <p className="text-xs text-slate-400 mt-1">
-              Registra lo smartphone o tablet con il pulsante sopra per abilitare l'avvio rapido PWA con PIN o impronta.
+              Registra lo smartphone o tablet con il pulsante sopra per abilitare l'accesso rapido con PIN o impronta.
             </p>
           </div>
         ) : (

@@ -136,26 +136,26 @@ export default function ModalStampaSettimanaleA4({
   const isCompatto30 = passoOrario === 30;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
       {/* Contenitore Modal non stampabile */}
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[94dvh] flex flex-col overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
         
         {/* Intestazione Barra Superiore */}
-        <div className="px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+        <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+            <div className="hidden sm:flex w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 items-center justify-center font-bold">
               <Scissors className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-slate-900">
-                  Stampa Settimana su Singolo Foglio A4
+                  <span className="sm:hidden">Stampa foglio A4</span><span className="hidden sm:inline">Stampa Settimana su Singolo Foglio A4</span>
                 </h3>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-full">
+                <span className="hidden sm:inline px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-full">
                   100% Adattato A4 Landscape
                 </span>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="hidden sm:block text-xs text-slate-500">
                 Impaginazione calibrata per far entrare l'intera settimana del barbershop su 1 unica pagina cartacea A4.
               </p>
             </div>
@@ -179,17 +179,17 @@ export default function ModalStampaSettimanaleA4({
         </div>
 
         {/* Toolbar Opzioni di Configurazione Foglio */}
-        <div className="px-6 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs flex-shrink-0">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs flex-shrink-0 overflow-y-auto max-h-[46dvh] sm:max-h-none">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             
             {/* Range Giorni */}
             <div className="flex items-center gap-1.5">
               <span className="font-semibold text-slate-600">Giorni:</span>
               <div className="inline-flex bg-slate-100 p-0.5 rounded-lg">
                 {[
-                  { id: "6gg", label: "6gg (Lun-Sab)" },
-                  { id: "5gg", label: "5gg (Lun-Ven)" },
-                  { id: "7gg", label: "7gg (Lun-Dom)" },
+                  { id: "6gg", label: "Lun-Sab" },
+                  { id: "5gg", label: "Lun-Ven" },
+                  { id: "7gg", label: "Tutti" },
                 ].map((item) => (
                   <button
                     key={item.id}

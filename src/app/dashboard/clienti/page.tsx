@@ -336,8 +336,8 @@ export default function BarberlyClientiPage() {
 
       {/* Modal Nuovo Cliente */}
       {showModal && (
-        <div className="fixed inset-0 z-[60] !mt-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-[60] !mt-0 bg-slate-950/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <Users className="w-5 h-5 text-amber-500" />
@@ -362,7 +362,7 @@ export default function BarberlyClientiPage() {
                     required
                     value={nuovoCliente.nome}
                     onChange={(e) => setNuovoCliente({ ...nuovoCliente, nome: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
                     placeholder="Es. Mario"
                   />
                 </div>
@@ -375,7 +375,7 @@ export default function BarberlyClientiPage() {
                     required
                     value={nuovoCliente.cognome}
                     onChange={(e) => setNuovoCliente({ ...nuovoCliente, cognome: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
                     placeholder="Es. Rossi"
                   />
                 </div>
@@ -391,7 +391,7 @@ export default function BarberlyClientiPage() {
                     required
                     value={nuovoCliente.telefono}
                     onChange={(e) => setNuovoCliente({ ...nuovoCliente, telefono: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
+                    className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white font-mono focus:outline-none focus:border-amber-500"
                     placeholder="Es. +39 340 1234567"
                   />
                 </div>
@@ -403,7 +403,7 @@ export default function BarberlyClientiPage() {
                     type="email"
                     value={nuovoCliente.email}
                     onChange={(e) => setNuovoCliente({ ...nuovoCliente, email: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
                     placeholder="Es. mario.rossi@email.it"
                   />
                 </div>
@@ -411,7 +411,7 @@ export default function BarberlyClientiPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-bold uppercase text-slate-400">Data di nascita (opzionale)</label>
+                  <label className="text-[11px] font-bold uppercase text-slate-400">Data di nascita (facoltativa)</label>
                   <span className="text-[10px] text-slate-500">Per il buono compleanno</span>
                 </div>
                 <input
@@ -419,7 +419,7 @@ export default function BarberlyClientiPage() {
                   max={new Date().toISOString().slice(0, 10)}
                   value={nuovoCliente.dataNascita}
                   onChange={(e) => setNuovoCliente({ ...nuovoCliente, dataNascita: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-3 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
                 />
                 {classificaTelefono(nuovoCliente.telefono) === "FISSO" && (
                   <p className="text-[11px] text-amber-400 mt-1.5">
@@ -436,15 +436,18 @@ export default function BarberlyClientiPage() {
                   rows={3}
                   value={nuovoCliente.note}
                   onChange={(e) => setNuovoCliente({ ...nuovoCliente, note: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
                   placeholder="Es. Sfumatura bassa a pelle, panno caldo, balsamo barba wood & spice..."
                 />
               </div>
 
+              <details className="rounded-xl border border-slate-800 bg-slate-950/50">
+                <summary className="px-3 py-3 text-xs font-bold text-slate-200 cursor-pointer list-none [&::-webkit-details-marker]:hidden">Consensi del cliente ▾</summary>
+                <div className="px-3 pb-3 space-y-2">
               <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
                 <span className="text-xs text-slate-300 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Consenso Privacy GDPR
+                  Consenso privacy
                 </span>
                 <input
                   type="checkbox"
@@ -463,6 +466,9 @@ export default function BarberlyClientiPage() {
                   className="w-4 h-4 accent-amber-500 rounded"
                 />
               </div>
+
+                </div>
+              </details>
 
               {erroreModulo && (
                 <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold">

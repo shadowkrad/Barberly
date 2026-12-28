@@ -72,6 +72,7 @@ interface FestivitaNazionale {
 }
 
 export default function BarberlyOrariPage() {
+  const [pausaVisibile, setPausaVisibile] = useState<Record<number, boolean>>({});
   const [activeTab, setActiveTab] = useState<"settimanali" | "festivita">("settimanali");
 
   // Orari settimanali
@@ -334,101 +335,63 @@ export default function BarberlyOrariPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
-      {/* Header Pagina */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Clock className="w-6 h-6 text-amber-500" />
-            Orari & Calendario Speciale
+    <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto pb-40 sm:pb-12">
+      {/* Testata */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-amber-500" />
+            Orari di apertura
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Gestisci gli orari di apertura, le festività italiane, le ferie e le aperture straordinarie natalizie.
+          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+            I clienti potranno prenotare solo negli orari che scegli qui.
           </p>
         </div>
 
         {activeTab === "settimanali" && (
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={handleCopyMondayToWeek}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              <span>Copia Lun su Mar-Sab</span>
-            </button>
-
-            <button
-              onClick={() => handleSaveAll(false)}
-              disabled={saving || syncing}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-            >
-              <Save className="w-3.5 h-3.5 text-amber-400" />
-              <span>{saving ? "Salvataggio..." : "Salva Locale"}</span>
-            </button>
-
-            <button
-              onClick={() => handleSaveAll(true)}
-              disabled={saving || syncing}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 transition flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer disabled:opacity-50"
-            >
-              {syncing ? (
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Sparkles className="w-3.5 h-3.5" />
-              )}
-              <span>{syncing ? "Sincronizzazione..." : "Salva & Sincronizza Canali"}</span>
-            </button>
-          </div>
+          <button
+            onClick={() => handleSaveAll(false)}
+            disabled={saving || syncing}
+            className="hidden sm:inline-flex shrink-0 items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 transition shadow-lg shadow-amber-500/20 cursor-pointer disabled:opacity-50"
+          >
+            <Save className="w-4 h-4" />
+            <span>{saving ? "Salvo..." : "Salva orari"}</span>
+          </button>
         )}
 
         {activeTab === "festivita" && (
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Nuova Data Speciale</span>
+            <span>Nuova data</span>
           </button>
         )}
       </div>
 
-      {/* Omnichannel Sync Hub v1.1.0 */}
-      <div className="mt-4 mb-4">
-        <OmnichannelSyncCard
-          orari={typeof orari !== "undefined" ? orari : []}
-          eccezioni={typeof eccezioni !== "undefined" ? eccezioni : []}
-          accentColor="amber"
-        />
-      </div>
-
-      {/* Tabs di navigazione */}
-      <div className="flex items-center gap-2 p-1 bg-slate-900 border border-slate-800 rounded-2xl w-fit">
+      {/* Due sole schede */}
+      <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-2xl">
         <button
           type="button"
           onClick={() => setActiveTab("settimanali")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-            activeTab === "settimanali"
-              ? "bg-slate-800 text-white shadow-xs border border-slate-700"
-              : "text-slate-400 hover:text-white"
+          className={`h-11 rounded-xl text-sm font-bold transition cursor-pointer ${
+            activeTab === "settimanali" ? "bg-slate-800 text-white border border-slate-700" : "text-slate-400 hover:text-white"
           }`}
         >
-          <Clock className="w-3.5 h-3.5 text-amber-500" />
-          <span>Orari Settimanali Standard</span>
+          Settimana
         </button>
         <button
           type="button"
           onClick={() => setActiveTab("festivita")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-            activeTab === "festivita"
-              ? "bg-slate-800 text-white shadow-xs border border-slate-700"
-              : "text-slate-400 hover:text-white"
+          className={`h-11 rounded-xl text-sm font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+            activeTab === "festivita" ? "bg-slate-800 text-white border border-slate-700" : "text-slate-400 hover:text-white"
           }`}
         >
-          <span>🎄</span>
-          <span>Festività & Date Speciali</span>
+          <span>Festività e ferie</span>
           {eccezioni.length > 0 && (
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/30">
+            <span className="px-1.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/30">
               {eccezioni.length}
             </span>
           )}
@@ -456,59 +419,14 @@ export default function BarberlyOrariPage() {
       {/* CONTENUTO TAB 1: ORARI SETTIMANALI */}
       {activeTab === "settimanali" && (
         <div className="space-y-6">
-          {/* Box Sincronizzazione Canali Omnichannel (Google Maps, Meta, WhatsApp) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
-                <Globe className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold text-white truncate">Google Maps</div>
-                <div className="text-[10px] text-slate-400 truncate flex items-center gap-1">
-                  <span className={`w-1.5 h-1.5 rounded-full ${channelStatus?.channels?.google?.enabled ? "bg-emerald-400" : "bg-amber-400"}`} />
-                  {channelStatus?.channels?.google?.enabled ? "Sincronizzato" : "Pronto (Core)"}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                <Share2 className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold text-white truncate">Facebook & IG</div>
-                <div className="text-[10px] text-slate-400 truncate flex items-center gap-1">
-                  <span className={`w-1.5 h-1.5 rounded-full ${channelStatus?.channels?.meta?.enabled ? "bg-emerald-400" : "bg-amber-400"}`} />
-                  {channelStatus?.channels?.meta?.enabled ? "Collegato" : "Pronto (Core)"}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <MessageCircle className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold text-white truncate">WhatsApp</div>
-                <div className="text-[10px] text-slate-400 truncate flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Attivo 1-Click
-                </div>
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                <Star className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold text-white truncate">Review Booster</div>
-                <div className="text-[10px] text-slate-400 truncate flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Email 5 Stelle
-                </div>
-              </div>
-            </div>
+          <div className="flex items-center justify-between gap-2">
+            <button
+              onClick={handleCopyMondayToWeek}
+              className="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              <span>Copia il lunedì sugli altri giorni</span>
+            </button>
           </div>
 
           {/* Griglia Orari Giorni */}
@@ -532,9 +450,9 @@ export default function BarberlyOrariPage() {
                       : "bg-slate-950/60 border-slate-900 opacity-60"
                   }`}
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
                     {/* Nome giorno + Toggle */}
-                    <div className="flex items-center justify-between sm:justify-start gap-4 min-w-44">
+                    <div className="flex items-center justify-between md:justify-start gap-4 md:min-w-44">
                       <span className="font-bold text-sm text-white w-24">{nome}</span>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -550,57 +468,75 @@ export default function BarberlyOrariPage() {
                       </label>
                     </div>
 
-                    {/* Orari Apertura & Pausa */}
+                    {/* Orari Apertura & Pausa (la pausa solo se serve) */}
                     {item.attivo ? (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
-                        <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                            Apertura
-                          </label>
-                          <input
-                            type="time"
-                            value={item.oraInizio}
-                            onChange={(e) => update(giorno, "oraInizio", e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white font-mono focus:border-amber-500 focus:outline-none"
-                          />
+                      <div className="flex-1 space-y-2">
+                        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 sm:gap-3">
+                          <div className="min-w-0">
+                            <label className="text-[11px] font-semibold text-slate-400 block mb-1">Apre alle</label>
+                            <input
+                              type="time"
+                              value={item.oraInizio}
+                              onChange={(e) => update(giorno, "oraInizio", e.target.value)}
+                              className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-base sm:text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <label className="text-[11px] font-semibold text-slate-400 block mb-1">Chiude alle</label>
+                            <input
+                              type="time"
+                              value={item.oraFine}
+                              onChange={(e) => update(giorno, "oraFine", e.target.value)}
+                              className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-base sm:text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                            />
+                          </div>
                         </div>
-                        <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                            Chiusura
-                          </label>
-                          <input
-                            type="time"
-                            value={item.oraFine}
-                            onChange={(e) => update(giorno, "oraFine", e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white font-mono focus:border-amber-500 focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                            Pausa Inizio
-                          </label>
-                          <input
-                            type="time"
-                            value={item.pausaInizio || ""}
-                            onChange={(e) => update(giorno, "pausaInizio", e.target.value || null)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white font-mono focus:border-amber-500 focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                            Pausa Fine
-                          </label>
-                          <input
-                            type="time"
-                            value={item.pausaFine || ""}
-                            onChange={(e) => update(giorno, "pausaFine", e.target.value || null)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white font-mono focus:border-amber-500 focus:outline-none"
-                          />
-                        </div>
+
+                        {item.pausaInizio || item.pausaFine || pausaVisibile[giorno] ? (
+                          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 sm:gap-3 items-end">
+                            <div className="min-w-0">
+                              <label className="text-[11px] font-semibold text-slate-400 block mb-1">Pausa dalle</label>
+                              <input
+                                type="time"
+                                value={item.pausaInizio || ""}
+                                onChange={(e) => update(giorno, "pausaInizio", e.target.value || null)}
+                                className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-base sm:text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <label className="text-[11px] font-semibold text-slate-400 block mb-1">alle</label>
+                              <input
+                                type="time"
+                                value={item.pausaFine || ""}
+                                onChange={(e) => update(giorno, "pausaFine", e.target.value || null)}
+                                className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-2.5 text-base sm:text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                update(giorno, "pausaInizio", null);
+                                update(giorno, "pausaFine", null);
+                                setPausaVisibile((p) => ({ ...p, [giorno]: false }));
+                              }}
+                              className="h-11 px-3 rounded-xl text-xs font-semibold text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer"
+                            >
+                              Togli
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setPausaVisibile((p) => ({ ...p, [giorno]: true }))}
+                            className="text-xs font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                          >
+                            ＋ Aggiungi una pausa
+                          </button>
+                        )}
                       </div>
                     ) : (
                       <div className="text-xs text-slate-500 italic py-1">
-                        Giorno di riposo / Salone chiuso al pubblico
+                        Giorno di riposo: la bottega è chiusa
                       </div>
                     )}
                   </div>
@@ -608,6 +544,37 @@ export default function BarberlyOrariPage() {
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* Aggiornamento di Google e social: voce chiusa */}
+      {activeTab === "settimanali" && (
+        <details className="group rounded-2xl border border-slate-800 bg-slate-900/60">
+          <summary className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none text-sm font-bold text-slate-200 [&::-webkit-details-marker]:hidden">
+            <span>🌐 Orari su Google e social</span>
+            <span className="text-xs font-semibold text-slate-400 group-open:hidden whitespace-nowrap">Apri ▾</span>
+            <span className="text-xs font-semibold text-slate-400 hidden group-open:inline whitespace-nowrap">Chiudi ▴</span>
+          </summary>
+          <div className="px-3 pb-3">
+            <OmnichannelSyncCard
+              orari={typeof orari !== "undefined" ? orari : []}
+              eccezioni={typeof eccezioni !== "undefined" ? eccezioni : []}
+              accentColor="amber"
+            />
+          </div>
+        </details>
+      )}
+
+      {/* Salva fisso sul telefono, sopra la barra in basso */}
+      {activeTab === "settimanali" && (
+        <div className="sm:hidden fixed inset-x-0 z-[45] p-2.5 bg-slate-950/95 border-t border-slate-800 bottom-[calc(4.25rem+env(safe-area-inset-bottom))]">
+          <button
+            onClick={() => handleSaveAll(false)}
+            disabled={saving || syncing}
+            className="w-full h-11 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 disabled:opacity-50 cursor-pointer"
+          >
+            {saving ? "Salvo..." : "Salva orari"}
+          </button>
         </div>
       )}
 

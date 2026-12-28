@@ -105,15 +105,15 @@ export default async function DashboardMainPage() {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       {/* Header Pagina */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
             <CalendarIcon className="w-3.5 h-3.5 text-amber-500" />
             <span className="capitalize">{formattedDate}</span>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
             Dashboard Poltrone & Cassa
           </h1>
         </div>
@@ -127,10 +127,7 @@ export default async function DashboardMainPage() {
         </div>
       </div>
 
-      {/* Banner Preavviso Festività Nazionali / Date Speciali Entro 7 Giorni */}
-      <BannerPreavvisoFestivita festivita={prossimeFestivita} />
-
-      {/* KPI Overview */}
+      {/* KPI Overview: subito sotto il saluto */}
       <StatsOverview
         totalAppointments={totalAppointments}
         completedAppointments={completedAppointments}
@@ -139,8 +136,11 @@ export default async function DashboardMainPage() {
         totalClientsCount={totalClientsCount}
       />
 
+      {/* Banner Preavviso Festività Nazionali / Date Speciali Entro 7 Giorni */}
+      <BannerPreavvisoFestivita festivita={prossimeFestivita} />
+
       {/* Layout 2 Colonne */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-6 items-start">
         {/* Timeline Poltrone Oggi */}
         <div className="lg:col-span-2">
           <AppointmentTimeline

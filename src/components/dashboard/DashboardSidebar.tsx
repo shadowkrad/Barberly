@@ -33,10 +33,10 @@ const baseNavLinks = [
   { href: "/dashboard", label: "Dashboard", icon: Scissors },
   { href: "/dashboard/calendario", label: "Calendario", icon: Calendar },
   { href: "/dashboard/appuntamenti", label: "Appuntamenti", icon: Clock },
-  { href: "/dashboard/clienti", label: "Clienti (CRM)", icon: Users },
+  { href: "/dashboard/clienti", label: "Clienti", icon: Users },
   { href: "/dashboard/barbieri", label: "Barbieri & Poltrone", icon: UserCheck },
   { href: "/dashboard/listino", label: "Listino & Combo", icon: Tag },
-  { href: "/dashboard/orari", label: "Orari & Disponibilità", icon: CalendarCheck },
+  { href: "/dashboard/orari", label: "Orari di apertura", icon: CalendarCheck },
 ];
 
 const vocePer = (href: string) => baseNavLinks.find((l) => l.href === href)!;
@@ -53,35 +53,35 @@ const addonNavLinks = [
   {
     addonId: TAAAAC_ADDONS.LOYALTY_CARD,
     href: "/dashboard/fedelta",
-    label: "Raccolta Punti",
+    label: "Fedeltà e punti",
     icon: Award,
     badge: "Fidelity",
   },
   {
     addonId: TAAAAC_ADDONS.MARKETING_1CLICK,
     href: "/dashboard/marketing",
-    label: "Marketing 1-Click",
+    label: "Promozioni",
     icon: Share2,
     badge: "Promo",
   },
   {
     addonId: TAAAAC_ADDONS.GIFT_CARDS,
     href: "/dashboard/gift-cards",
-    label: "Buoni Regalo",
+    label: "Buoni",
     icon: Gift,
     badge: "Voucher",
   },
   {
     addonId: TAAAAC_ADDONS.GRAFICA_CARTE,
     href: "/dashboard/grafica-carte",
-    label: "Grafica carte",
+    label: "Grafica carte e buoni",
     icon: Palette,
     badge: "Stile",
   },
   {
     addonId: TAAAAC_ADDONS.GRAFICA_CARTE,
     href: "/dashboard/galleria-ai",
-    label: "Galleria AI",
+    label: "Foto AI",
     icon: Images,
     badge: "AI",
   },
@@ -101,6 +101,20 @@ export default function DashboardSidebar() {
 
   const activeAddons = addonNavLinks.filter((item) => isAddonActive(item.addonId));
 
+  // Le funzioni extra stanno tutte in un solo gruppo chiuso «Promozione»: il menu resta corto
+  const menuVoci: ElementoMenu[] = [
+    ...baseNavVoci,
+    ...(activeAddons.length > 0
+      ? [{ gruppo: "Promozione", icona: "📣", voci: activeAddons.map((a) => ({ href: a.href, label: a.label, icon: a.icon })) } as ElementoMenu]
+      : []),
+  ];
+  const vociBarraBassa = [
+    { href: "/dashboard", label: "Oggi", icon: "📊" },
+    { href: "/dashboard/calendario", label: "Calendario", icon: "📅" },
+    { href: "/dashboard/appuntamenti", label: "Appuntamenti", icon: "📝" },
+    { href: "/dashboard/clienti", label: "Clienti", icon: "👥" },
+  ];
+
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
     return pathname.startsWith(href);
@@ -109,7 +123,7 @@ export default function DashboardSidebar() {
   return (
     <>
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between px-4 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
+      <div className="lg:hidden flex items-center justify-between px-4 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
 <Link href="/dashboard" className="flex items-center gap-1.5 min-w-0">
           <TaaaacLogo iconSize={24} textSize="text-base" showBadge={true} badgeText="Barberly" variant="dark" />
         </Link>
@@ -117,7 +131,7 @@ export default function DashboardSidebar() {
           <NotificationBell placement="topbar" />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-lg text-slate-300 hover:bg-slate-800"
+            className="hidden md:flex min-w-[44px] min-h-[44px] items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800"
             aria-label="Menu"
           >
             {mobileOpen ? "✕" : "☰"}
@@ -128,15 +142,15 @@ export default function DashboardSidebar() {
       {/* Drawer Overlay */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-slate-950/60 z-40 backdrop-blur-xs"
+          className="lg:hidden fixed inset-0 bg-slate-950/60 z-[46] backdrop-blur-xs"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       {/* Sidebar Desktop & Mobile */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-950 text-slate-200 border-r border-slate-800 flex flex-col h-[100dvh] max-h-[100dvh] transition-transform duration-200 ease-in-out ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-slate-950 text-slate-200 border-r border-slate-800 flex flex-col h-[100dvh] max-h-[100dvh] transition-transform duration-200 ease-in-out ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand */}
@@ -145,10 +159,10 @@ export default function DashboardSidebar() {
             <TaaaacLogo iconSize={24} textSize="text-base" showBadge={true} badgeText="Barberly" variant="dark" />
           </Link>
           <div className="flex items-center gap-1 shrink-0">
-            <NotificationBell placement="sidebar" />
+            <div className="hidden lg:block"><NotificationBell placement="sidebar" /></div>
             <button
               onClick={() => setMobileOpen(false)}
-              className="md:hidden text-slate-400 hover:text-white p-1 rounded-lg"
+              className="lg:hidden text-slate-400 hover:text-white p-2 rounded-lg"
             >
               ✕
             </button>
@@ -156,7 +170,7 @@ export default function DashboardSidebar() {
         </div>
 
         {/* User Card */}
-        <div className="px-3 py-2.5 mx-3 my-3 bg-slate-900/80 rounded-2xl border border-slate-800 flex items-center gap-3">
+        <div className="px-3 py-2 mx-3 my-2 lg:my-3 bg-slate-900/80 rounded-2xl border border-slate-800 flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 text-slate-950 font-black flex items-center justify-center shrink-0 shadow-xs">
             💈
           </div>
@@ -174,7 +188,7 @@ export default function DashboardSidebar() {
             Gestione Bottega
           </p>
           <SidebarGruppi
-            elementi={baseNavVoci}
+            elementi={menuVoci}
             isActive={isActive}
             onNavigate={() => setMobileOpen(false)}
             attivo="bg-amber-500 text-slate-950 font-semibold"
@@ -182,44 +196,6 @@ export default function DashboardSidebar() {
             chevron="text-slate-400"
             linea="border-slate-800"
           />
-
-          {/* Add-ons Section */}
-          {activeAddons.length > 0 && (
-            <div className="pt-4 pb-1 px-3">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between mb-1">
-                <span>Moduli Attivi</span>
-                <span className="text-amber-400 font-extrabold text-[9px] bg-amber-950/80 border border-amber-800/80 px-1.5 py-0.2 rounded-full">
-                  ⚡ Taaaac
-                </span>
-              </div>
-              <div className="space-y-1 mt-1 -mx-3">
-                {activeAddons.map((item) => {
-                  const active = isActive(item.href);
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
-                        active
-                          ? "bg-amber-500 text-slate-950 font-bold"
-                          : "text-slate-300 hover:bg-slate-900 hover:text-white"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{item.label}</span>
-                      </div>
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-slate-800 text-amber-300">
-                        {item.badge}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* Core Footer Section */}
           <div className="pt-4 pb-1">
@@ -242,7 +218,7 @@ export default function DashboardSidebar() {
         </nav>
 
         {/* Bottom Bar: Link Vetrina & Info */}
-        <div className="p-3 border-t border-slate-800 bg-slate-900/60 space-y-2">
+        <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-800 bg-slate-900/60 space-y-2">
           <SidebarPwaInstall onAction={() => setMobileOpen(false)} />
           <Link
             href="/"
@@ -251,18 +227,46 @@ export default function DashboardSidebar() {
           >
             <span className="flex items-center gap-2">
               <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
-              Vedi Vetrina Pubblica
+              Sito vetrina
             </span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
           <div className="flex items-center justify-between px-1 text-[10px] text-slate-400/80 font-mono">
             <span>Barberly · Taaaac</span>
             <span className="bg-slate-800/80 text-amber-400/90 border border-slate-700/60 px-1.5 py-0.5 rounded text-[9px] font-mono">
-              v{process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0"}{process.env.NEXT_PUBLIC_GIT_COMMIT ? ` · ${process.env.NEXT_PUBLIC_GIT_COMMIT}` : ""}
+              v{process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0"}
             </span>
           </div>
         </div>
-    </aside>
+      </aside>
+
+      {/* Barra in basso (solo telefono): le 4 cose di ogni giorno + il menu completo */}
+      <nav
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+        aria-label="Navigazione principale"
+      >
+        {vociBarraBassa.map((v) => {
+          const attiva = isActive(v.href);
+          return (
+            <Link
+              key={v.href}
+              href={v.href}
+              className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] text-[11px] font-semibold ${attiva ? "text-amber-400" : "text-slate-400"}`}
+            >
+              <span className="text-xl leading-none">{v.icon}</span>
+              <span>{v.label}</span>
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="flex flex-col items-center justify-center gap-0.5 min-h-[56px] text-[11px] font-semibold text-slate-400 cursor-pointer"
+        >
+          <span className="text-xl leading-none">☰</span>
+          <span>Altro</span>
+        </button>
+      </nav>
     </>
   );
 }

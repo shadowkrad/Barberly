@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export default function ModuloTessera({ attivita }: { attivita: string }) {
-  const [v, setV] = useState({ nome: "", cognome: "", email: "", telefono: "", sito: "" });
+  const [v, setV] = useState({ nome: "", cognome: "", email: "", telefono: "", dataNascita: "", sito: "" });
   const [privacy, setPrivacy] = useState(false);
   const [promozioni, setPromozioni] = useState(false);
   const [esito, setEsito] = useState("");
@@ -43,10 +43,15 @@ export default function ModuloTessera({ attivita }: { attivita: string }) {
             </div>
             <input required type="email" placeholder="Email" autoComplete="email" value={v.email} onChange={metti("email")} className={campo} />
             <input required type="tel" placeholder="Telefono" autoComplete="tel" value={v.telefono} onChange={metti("telefono")} className={campo} />
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Data di nascita <span className="font-normal text-slate-400">(facoltativa)</span></label>
+              <input type="date" autoComplete="bday" max={new Date().toISOString().slice(0, 10)} value={v.dataNascita} onChange={metti("dataNascita")} className={`${campo} appearance-none [-webkit-appearance:none] h-11 min-w-0 max-w-full box-border text-base sm:text-sm`} />
+              <p className="text-[11px] text-slate-400 mt-1">Serve solo per farti gli auguri e il buono compleanno.</p>
+            </div>
             <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={v.sito} onChange={metti("sito")} className="hidden" />
             <label className="flex gap-2 text-xs text-slate-600">
               <input type="checkbox" required checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} />
-              <span>Ho letto l&apos;informativa: {attivita} usa nome, email e telefono solo per la mia tessera punti. Posso chiedere in ogni momento di vederli, correggerli o cancellarli.</span>
+              <span>Ho letto l&apos;informativa: {attivita} usa nome, email, telefono (e la data di nascita, se la inserisco) solo per la mia tessera punti. Posso chiedere in ogni momento di vederli, correggerli o cancellarli.</span>
             </label>
             <label className="flex gap-2 text-xs text-slate-600">
               <input type="checkbox" checked={promozioni} onChange={(e) => setPromozioni(e.target.checked)} />

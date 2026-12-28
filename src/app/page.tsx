@@ -21,7 +21,8 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { formatPrice } from "@/lib/utils";
+
+import ListinoVetrina from "@/components/public/ListinoVetrina";
 
 export const dynamic = "force-dynamic";
 
@@ -236,46 +237,10 @@ export default async function PublicHomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {services.map((service) => (
-                <div
-                  key={service.id}
-                  className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-all"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/60">
-                        {service.category}
-                      </span>
-                      <span className="text-lg font-extrabold text-slate-900 font-mono">
-                        {formatPrice(service.price)}
-                      </span>
-                    </div>
-
-                    <h4 className="font-bold text-slate-900 text-base">
-                      {service.name}
-                    </h4>
-                    <p className="text-xs text-slate-500 mt-2 line-clamp-3 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1 text-slate-500 font-medium">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
-                      {service.durationMinutes} min
-                    </span>
-                    <Link
-                      href="/prenotazione"
-                      style={{ color: showcase.accentColor || "#d97706" }}
-                      className="font-bold hover:underline"
-                    >
-                      Prenota →
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ListinoVetrina
+              accent={showcase.accentColor || "#d97706"}
+              servizi={services.map((x) => ({ id: x.id, name: x.name, description: x.description ?? null, category: x.category, durationMinutes: x.durationMinutes, price: x.price }))}
+            />
           </section>
         )}
 

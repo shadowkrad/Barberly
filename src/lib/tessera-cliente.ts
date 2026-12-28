@@ -13,8 +13,8 @@ export async function leggiCliente(id: string): Promise<{ nome: string; email: s
   return c && { nome: c.firstName || "", email: c.email };
 }
 
-export async function creaCliente(d: { nome: string; cognome: string; email: string; telefono: string; promozioni: boolean }): Promise<string> {
-  return (await prisma.client.create({ data: { firstName: d.nome, lastName: d.cognome, phone: d.telefono, email: d.email, privacyConsent: true, marketingConsent: d.promozioni }, select: { id: true } })).id;
+export async function creaCliente(d: { nome: string; cognome: string; email: string; telefono: string; promozioni: boolean; dataNascita?: string }): Promise<string> {
+  return (await prisma.client.create({ data: { firstName: d.nome, lastName: d.cognome, phone: d.telefono, email: d.email, privacyConsent: true, marketingConsent: d.promozioni, birthDate: d.dataNascita ? new Date(d.dataNascita) : null }, select: { id: true } })).id;
 }
 
 export async function togliToken(id: string): Promise<void> {
