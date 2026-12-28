@@ -144,16 +144,16 @@ export function BannerAvvisiDispositivo({
 }) {
   if (perm !== "default" || rifiutato) return null;
   return (
-    <div className="px-3.5 py-2.5 bg-emerald-50/90 border-b border-emerald-200/80 flex items-center justify-between gap-2">
+    <div className="px-3.5 py-2.5 bg-emerald-500/10 border-b border-emerald-500/30 flex items-center justify-between gap-2">
       <div className="min-w-0">
-        <p className="text-[11px] font-bold text-emerald-950 leading-tight">Attivare le notifiche sul dispositivo?</p>
-        <p className="text-[10px] text-emerald-800 leading-snug">Mostra avvisi di sistema mentre l&apos;app è aperta.</p>
+        <p className="text-[11px] font-bold text-emerald-200 leading-tight">Attivare le notifiche sul dispositivo?</p>
+        <p className="text-[10px] text-emerald-300 leading-snug">Mostra avvisi di sistema mentre l&apos;app è aperta.</p>
       </div>
       <div className="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
           onClick={nonOra}
-          className="text-[10px] font-semibold text-emerald-700 hover:text-emerald-950 px-1.5 py-1 rounded cursor-pointer"
+          className="text-[10px] font-semibold text-emerald-300 hover:text-emerald-200 px-1.5 py-1 rounded cursor-pointer"
         >
           Non ora
         </button>

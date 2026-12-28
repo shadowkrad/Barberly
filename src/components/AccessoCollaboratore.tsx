@@ -21,10 +21,10 @@ export default function AccessoCollaboratore() {
     window.location.href = d.cucina ? "/dashboard/calendario" : "/dashboard";
   };
 
-  const campo = "w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 bg-white";
+  const campo = "w-full border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white bg-slate-900";
   return (
     <form onSubmit={entra} className="space-y-3">
-      {errore && <p className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">{errore}</p>}
+      {errore && <p className="text-xs font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3">{errore}</p>}
       <input type="email" required autoComplete="username" placeholder="La tua email" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
       <input type="password" required autoComplete="current-password" placeholder="La tua password" value={password} onChange={(e) => setPassword(e.target.value)} className={campo} />
       <button disabled={attesa} className="w-full bg-slate-900 hover:bg-black text-white font-bold py-3 rounded-xl text-sm disabled:opacity-50 cursor-pointer">Entra</button>

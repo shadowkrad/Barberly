@@ -193,19 +193,19 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
           <div
             className={
               placement === "sidebar"
-                ? "fixed inset-x-3 top-16 max-w-sm mx-auto md:max-w-none md:mx-0 md:fixed md:left-[268px] md:top-4 md:w-96 md:inset-x-auto bg-white rounded-2xl border border-slate-200/90 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-left-2 duration-200"
-                : "fixed inset-x-3 top-14 max-w-sm mx-auto sm:max-w-none sm:mx-0 sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:inset-x-auto bg-white rounded-2xl border border-slate-200/90 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200"
+                ? "fixed inset-x-3 top-16 max-w-sm mx-auto md:max-w-none md:mx-0 md:fixed md:left-[268px] md:top-4 md:w-96 md:inset-x-auto bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-left-2 duration-200"
+                : "fixed inset-x-3 top-14 max-w-sm mx-auto sm:max-w-none sm:mx-0 sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:inset-x-auto bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200"
             }
           >
             {/* Header Popover */}
-            <div className="p-3.5 bg-slate-50 border-b border-slate-200/90 flex items-center justify-between">
+            <div className="p-3.5 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-lg">🔔</span>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
+                  <h3 className="text-xs sm:text-sm font-extrabold text-white leading-tight">
                     Notifiche & Attività
                   </h3>
-                  <p className="text-[10px] text-amber-700 font-semibold">
+                  <p className="text-[10px] text-amber-300 font-semibold">
                     {unreadCount > 0 ? `${unreadCount} da verificare` : "Tutto aggiornato"}
                   </p>
                 </div>
@@ -214,14 +214,14 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllAsRead}
-                    className="text-[11px] font-bold text-amber-900 hover:text-amber-950 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 hover:bg-amber-100 transition-colors shadow-2xs cursor-pointer"
+                    className="text-[11px] font-bold text-amber-300 hover:text-amber-950 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 hover:bg-amber-500/10 transition-colors shadow-2xs cursor-pointer"
                   >
                     Segna lette ✓
                   </button>
                 )}
                 <button
                   onClick={() => setOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -231,7 +231,7 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
             <BannerAvvisiDispositivo {...avvisiDispositivo} />
 
             {/* Filtri Notifiche */}
-            <div className="px-3 py-2 bg-slate-50/70 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
+            <div className="px-3 py-2 bg-slate-950/60 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
               {[
                 { key: "ALL", label: "Tutte" },
                 { key: "COMPLEANNO", label: "🎂 Compleanni" },
@@ -243,7 +243,7 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                   className={`px-3 py-1 rounded-xl transition-all shrink-0 cursor-pointer ${
                     filter === t.key
                       ? "bg-amber-500 text-slate-950 font-black shadow-xs"
-                      : "text-slate-600 hover:bg-slate-200/60"
+                      : "text-slate-300 hover:bg-slate-700"
                   }`}
                 >
                   {t.label}
@@ -252,11 +252,11 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
             </div>
 
             {/* Lista Notifiche */}
-            <div className="max-h-[360px] overflow-y-auto divide-y divide-slate-100">
+            <div className="max-h-[360px] overflow-y-auto divide-y divide-slate-800">
               {filtered.length === 0 ? (
                 <div className="p-8 text-center text-slate-400 space-y-1">
                   <span className="text-3xl block">✨</span>
-                  <p className="text-xs font-semibold text-slate-700">Nessuna notifica in questa sezione</p>
+                  <p className="text-xs font-semibold text-slate-300">Nessuna notifica in questa sezione</p>
                   <p className="text-[10px] text-slate-400">Tutti i turni e le poltrone sono sincronizzati!</p>
                 </div>
               ) : (
@@ -264,24 +264,24 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                   <div
                     key={item.id}
                     onClick={() => markOneAsRead(item.id)}
-                    className={`block p-3.5 transition-colors cursor-pointer hover:bg-amber-50/50 ${
-                      item.isUnread ? "bg-amber-50/30" : "bg-white"
+                    className={`block p-3.5 transition-colors cursor-pointer hover:bg-amber-500/10 ${
+                      item.isUnread ? "bg-amber-500/10" : "bg-slate-900"
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center shrink-0 text-sm mt-0.5 shadow-2xs">
+                      <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center shrink-0 text-sm mt-0.5 shadow-2xs">
                         {item.tipo === "COMPLEANNO" ? (
-                          <Cake className="w-4 h-4 text-pink-600" />
+                          <Cake className="w-4 h-4 text-amber-400" />
                         ) : item.tipo === "FESTIVITA" ? (
-                          <CalendarDays className="w-4 h-4 text-sky-700" />
+                          <CalendarDays className="w-4 h-4 text-sky-300" />
                         ) : (
-                          <Scissors className="w-4 h-4 text-amber-800" />
+                          <Scissors className="w-4 h-4 text-amber-300" />
                         )}
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-0.5">
                         <div className="flex items-center justify-between gap-1">
-                          <p className="font-bold text-slate-900 text-xs truncate">
+                          <p className="font-bold text-white text-xs truncate">
                             {item.titolo}
                           </p>
                           <span className="text-[10px] text-slate-400 shrink-0 font-medium">
@@ -289,7 +289,7 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                           </span>
                         </div>
 
-                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
                           {item.descrizione}
                         </p>
 
@@ -297,7 +297,7 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
                           <Link
                             href={item.link}
                             onClick={() => setOpen(false)}
-                            className="inline-block mt-1 text-[11px] font-bold text-amber-800 hover:underline"
+                            className="inline-block mt-1 text-[11px] font-bold text-amber-300 hover:underline"
                           >
                             {item.tipo === "COMPLEANNO" ? "Apri la scheda cliente →" : item.tipo === "FESTIVITA" ? "Configura gli orari →" : "Vedi appuntamenti →"}
                           </Link>
@@ -310,11 +310,11 @@ export default function NotificationBell({ placement = "sidebar" }: Props) {
             </div>
 
             {/* Footer */}
-            <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div className="p-2.5 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs">
               <Link
                 href="/dashboard/appuntamenti"
                 onClick={() => setOpen(false)}
-                className="font-bold text-amber-700 hover:text-amber-900 hover:underline px-2"
+                className="font-bold text-amber-300 hover:text-amber-900 hover:underline px-2"
               >
                 Tutti gli appuntamenti →
               </Link>

@@ -182,7 +182,7 @@ export default function RegisteredDevicesCard() {
 
       {/* Box Registrazione Dispositivo Corrente */}
       {supportsWebAuthn && (
-        <div className="bg-gradient-to-r from-amber-50/70 via-orange-50/50 to-amber-50/70 border border-amber-500/30/80 rounded-xl p-4 sm:p-5">
+        <div className="bg-gradient-to-r from-amber-50/70 via-orange-50/50 to-amber-50/70 border border-amber-500/30 rounded-xl p-4 sm:p-5">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5 flex-1">
               <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">

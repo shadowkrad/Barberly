@@ -30,30 +30,30 @@ export default function AddonModuleGuard({
 
   return (
     <div className="max-w-3xl mx-auto py-12 px-4">
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 sm:p-10 text-center space-y-6">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl shadow-xs">
+      <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-sm p-8 sm:p-10 text-center space-y-6">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl shadow-xs">
           {icon}
         </div>
 
         <div className="space-y-2 max-w-lg mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Prossimamente</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{title}</h1>
-          <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{title}</h1>
+          <p className="text-sm text-slate-300 leading-relaxed">{description}</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-left max-w-lg mx-auto space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-            <Clock className="w-4 h-4 text-amber-600" />
+        <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 text-left max-w-lg mx-auto space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-white">
+            <Clock className="w-4 h-4 text-amber-400" />
             <span>Stato: In arrivo nei prossimi aggiornamenti</span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-slate-300 leading-relaxed">
             Stiamo perfezionando questo modulo per renderlo fluido, immediato e perfettamente integrato. Verrà rilasciato nei prossimi aggiornamenti dell&apos;ecosistema Taaaac.
           </p>
-          <div className="pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+          <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
             <span>Vuoi richiedere la priorità per la tua attività? Segnalalo nel Portale Clienti Taaaac.</span>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function AddonModuleGuard({
           </a>
           <Link
             href="/dashboard"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
           >
             Torna alla Dashboard
           </Link>

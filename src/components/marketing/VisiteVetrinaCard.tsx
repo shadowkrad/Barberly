@@ -91,19 +91,19 @@ export default function VisiteVetrinaCard() {
   const barW = Math.max(6, Math.min(34, step * 0.64));
 
   return (
-    <div className="bg-white text-slate-900 border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="bg-slate-900 text-white border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2">
+            <h2 className="font-black text-sm sm:text-base text-white flex items-center gap-2">
               <span>📈</span> Visite della tua Vetrina Online
             </h2>
             {dati?.demoSimulato ? (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">
                 Dati dimostrativi (Demo)
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
                 Dati reali Taaaac · Bot esclusi
               </span>
             )}
@@ -113,14 +113,14 @@ export default function VisiteVetrinaCard() {
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <div className="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl">
           {([7, 30] as const).map((g) => (
             <button
               key={g}
               type="button"
               onClick={() => setGiorni(g)}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-                giorni === g ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                giorni === g ? "bg-slate-900 text-white shadow-xs" : "text-slate-300 hover:text-white"
               }`}
             >
               {g} giorni
@@ -134,45 +134,45 @@ export default function VisiteVetrinaCard() {
           Lettura statistiche visite da Taaaac…
         </div>
       ) : !dati?.ok || serie.length === 0 ? (
-        <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-500">
+        <div className="rounded-xl bg-slate-950/60 border border-slate-800 p-4 text-xs text-slate-500">
           {dati?.message || "Statistiche visite non ancora disponibili per questo sito."}
         </div>
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+            <div className="rounded-xl bg-slate-950/60 border border-slate-800 p-3">
               <p className="text-[11px] font-semibold text-slate-500">Oggi</p>
-              <p className="text-xl font-black text-slate-900 mt-0.5">{dati.oggi?.visitatori ?? 0}</p>
+              <p className="text-xl font-black text-white mt-0.5">{dati.oggi?.visitatori ?? 0}</p>
               <p className="text-[11px] text-slate-500">{dati.oggi?.pagine ?? 0} pagine viste</p>
             </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+            <div className="rounded-xl bg-slate-950/60 border border-slate-800 p-3">
               <p className="text-[11px] font-semibold text-slate-500">Ieri</p>
-              <p className="text-xl font-black text-slate-900 mt-0.5">{dati.ieri?.visitatori ?? 0}</p>
+              <p className="text-xl font-black text-white mt-0.5">{dati.ieri?.visitatori ?? 0}</p>
               <p className="text-[11px] text-slate-500">{dati.ieri?.pagine ?? 0} pagine viste</p>
             </div>
-            <div className="rounded-xl bg-indigo-50/60 border border-indigo-200/70 p-3">
-              <p className="text-[11px] font-semibold text-indigo-800">Ultimi 7 giorni</p>
-              <p className="text-xl font-black text-indigo-950 mt-0.5">{dati.settimana?.visitatori ?? 0}</p>
-              <p className="text-[11px] text-indigo-700">{dati.settimana?.pagine ?? 0} pagine viste</p>
+            <div className="rounded-xl bg-indigo-500/10 border border-indigo-500/30 p-3">
+              <p className="text-[11px] font-semibold text-indigo-300">Ultimi 7 giorni</p>
+              <p className="text-xl font-black text-indigo-200 mt-0.5">{dati.settimana?.visitatori ?? 0}</p>
+              <p className="text-[11px] text-indigo-300">{dati.settimana?.pagine ?? 0} pagine viste</p>
             </div>
-            <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 p-3">
-              <p className="text-[11px] font-semibold text-emerald-800">Ultimi {giorni} giorni</p>
-              <p className="text-xl font-black text-emerald-950 mt-0.5">{dati.periodo?.visitatori ?? 0}</p>
-              <p className="text-[11px] text-emerald-700">{dati.periodo?.pagine ?? 0} pagine totali</p>
+            <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3">
+              <p className="text-[11px] font-semibold text-emerald-300">Ultimi {giorni} giorni</p>
+              <p className="text-xl font-black text-emerald-200 mt-0.5">{dati.periodo?.visitatori ?? 0}</p>
+              <p className="text-[11px] text-emerald-300">{dati.periodo?.pagine ?? 0} pagine totali</p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-3 sm:p-4 space-y-2">
+          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3 sm:p-4 space-y-2">
             {selezionato && (
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
-                <span className="font-bold text-slate-700">
+                <span className="font-bold text-slate-300">
                   📅 {formattaGiornoEsteso(selezionato.giorno)}
                 </span>
                 <div className="flex items-center gap-4">
-                  <span className="font-black text-indigo-700">
+                  <span className="font-black text-indigo-300">
                     👤 {selezionato.visitatori} visitatori unici
                   </span>
-                  <span className="font-semibold text-slate-600">
+                  <span className="font-semibold text-slate-300">
                     📄 {selezionato.pagine} pagine viste
                   </span>
                 </div>

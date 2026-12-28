@@ -696,7 +696,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
       <div className="grid lg:grid-cols-[1fr_420px] gap-6 items-start">
         {/* COLONNA SINISTRA: ANTEPRIMA GRAFICA (su telefono sta sotto il pannello comandi) */}
         <div className="space-y-3 order-2 lg:order-1 min-w-0">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white text-slate-900 p-2.5 rounded-2xl border border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900 text-white p-2.5 rounded-2xl border border-slate-800">
             <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto">
               {(Object.keys(FORMATI) as FormatoId[]).map((k) => (
                 <button
@@ -708,7 +708,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                   className={`px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap ${
                     formato === k
                       ? "bg-slate-900 text-white shadow-sm"
-                      : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      : "bg-slate-950/60 text-slate-300 hover:bg-slate-800"
                   }`}
                 >
                   <span>{k === "STORIA" ? "📱" : k === "POST" ? "🖼️" : "📄"}</span>
@@ -721,8 +721,8 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               onClick={() => setVistaMockup(!vistaMockup)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap self-end sm:self-auto ${
                 vistaMockup
-                  ? "bg-indigo-50 border-indigo-200 text-indigo-700 font-bold"
-                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                  ? "bg-indigo-500/10 border-indigo-500/30 text-indigo-300 font-bold"
+                  : "bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800"
               }`}
             >
               {vistaMockup ? "📱 Vista Dispositivo" : "👁️ Vista Pura"}
@@ -733,7 +733,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
           {/* Area Canvas SVG */}
           <div
             className={`border rounded-3xl p-3 sm:p-8 flex items-center justify-center min-h-[340px] sm:min-h-[480px] ${
-              suSfondoScuro ? "bg-slate-900/70 border-slate-800" : "bg-slate-950/5 border-slate-200/80"
+              suSfondoScuro ? "bg-slate-900/70 border-slate-800" : "bg-slate-950/5 border-slate-800"
             }`}
           >
             <div
@@ -1126,7 +1126,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               ["whatsapp", "WhatsApp", "bg-emerald-600 hover:bg-emerald-700"],
               ["telegram", "Telegram", "bg-sky-600 hover:bg-sky-700"],
               ["facebook", "Facebook", "bg-blue-700 hover:bg-blue-800"],
-              ["instagram", "Instagram", "bg-pink-600 hover:bg-pink-700"],
+              ["instagram", "Instagram", "bg-amber-600 hover:bg-amber-700"],
             ] as const).map(([canale, nome, col]) => (
               <button
                 key={canale}
@@ -1142,28 +1142,28 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
         </div>
 
         {/* COLONNA DESTRA: PROMPT AI + LIVELLI + RIFINITURA + EXPORT */}
-        <div className="space-y-4 bg-white text-slate-900 border border-slate-200/90 rounded-3xl p-5 shadow-xs order-1 lg:order-2 min-w-0">
+        <div className="space-y-4 bg-slate-900 text-white border border-slate-800 rounded-3xl p-5 shadow-xs order-1 lg:order-2 min-w-0">
           {/* BARRA CREDITO: ⚡ LAMPI TAAAAC */}
           {isAmbienteDemo ? (
-            <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
-              <span className="font-bold text-amber-900 flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs">
+              <span className="font-bold text-amber-300 flex items-center gap-1.5">
                 <span>🧪</span> Ambiente Demo Pubblico
               </span>
-              <span className="text-[11px] font-semibold text-amber-800">Foto AI riservata ai clienti</span>
+              <span className="text-[11px] font-semibold text-amber-300">Foto AI riservata ai clienti</span>
             </div>
           ) : lampi ? (
             <div
               className={`rounded-2xl border p-3 space-y-2 ${
                 !lampi.illimitato && lampi.totaleDisponibili <= 0
-                  ? "bg-rose-50/80 border-rose-200"
-                  : "bg-slate-50/90 border-slate-200/90"
+                  ? "bg-rose-500/10 border-rose-500/30"
+                  : "bg-slate-950/60 border-slate-800"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-base">⚡</span>
                   <div>
-                    <p className="text-xs font-black text-slate-900">
+                    <p className="text-xs font-black text-white">
                       {lampi.illimitato ? "Lampi Taaaac Illimitati" : `${lampi.totaleDisponibili} Lampi Taaaac disponibili`}
                     </p>
                     {!lampi.illimitato && (
@@ -1184,7 +1184,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                     className={`px-2.5 py-1 rounded-xl text-[11px] font-black transition cursor-pointer ${
                       lampi.totaleDisponibili <= 0
                         ? "bg-rose-600 hover:bg-rose-700 text-white shadow-xs"
-                        : "bg-indigo-100 hover:bg-indigo-200 text-indigo-800"
+                        : "bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300"
                     }`}
                   >
                     {mostraRicarica ? "Chiudi" : "⚡ Ricarica"}
@@ -1193,8 +1193,8 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               </div>
 
               {(mostraRicarica || (!lampi.illimitato && lampi.totaleDisponibili <= 0)) && !lampi.illimitato && (
-                <div className="pt-2 border-t border-slate-200/80 space-y-2.5">
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                <div className="pt-2 border-t border-slate-800 space-y-2.5">
+                  <p className="text-[11px] text-slate-300 leading-relaxed">
                     {lampi.totaleDisponibili <= 0
                       ? "Hai finito i Lampi fotografici del mese: puoi usare la modalità ⚡ Risparmio (0 Lampi), caricare una tua foto o chiedere una ricarica:"
                       : "Ti servono più locandine fotografiche questo mese? Richiedi un pacchetto extra di Lampi Taaaac (non scadono a fine mese):"}
@@ -1208,7 +1208,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                         className={`py-1.5 rounded-xl text-xs font-black border transition cursor-pointer ${
                           pacchettoRicarica === q
                             ? "bg-indigo-600 text-white border-indigo-600"
-                            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                            : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
                         }`}
                       >
                         +{q} ⚡
@@ -1220,7 +1220,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                     maxLength={140}
                     onChange={(e) => setNotaRicarica(e.target.value)}
                     placeholder="Nota opzionale (es. promo festività)"
-                    className="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900 text-white px-3 py-1.5 text-xs"
                   />
                   <button
                     type="button"
@@ -1233,7 +1233,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                   {esitoRicarica && (
                     <p
                       className={`text-[11px] font-semibold p-2 rounded-xl ${
-                        esitoRicarica.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-amber-50 text-amber-900 border border-amber-200"
+                        esitoRicarica.ok ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/10 text-amber-300 border border-amber-500/30"
                       }`}
                     >
                       {esitoRicarica.ok ? "✅ " : "ℹ️ "}
@@ -1246,13 +1246,13 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
           ) : null}
 
           {/* 1. BOX PRINCIPALE: DESCRIVI + LIVELLO AI + STILE FOTO */}
-          <div className="bg-gradient-to-br from-indigo-50/90 via-white to-amber-50/50 border border-indigo-200/80 rounded-2xl p-4 space-y-3">
+          <div className="bg-gradient-to-br from-indigo-500/10 via-white to-amber-500/10 border border-indigo-500/30 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-black uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+              <label className="text-xs font-black uppercase tracking-wider text-indigo-200 flex items-center gap-1.5">
                 <span>🪄</span> Descrivi cosa vuoi promuovere
               </label>
               {sfondoAI && (
-                <button onClick={() => setSfondoAI(null)} className="text-[11px] text-rose-600 hover:underline font-bold">
+                <button onClick={() => setSfondoAI(null)} className="text-[11px] text-rose-400 hover:underline font-bold">
                   Rimuovi foto
                 </button>
               )}
@@ -1264,12 +1264,12 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               rows={4}
               onChange={(e) => setPromptCliente(e.target.value)}
               placeholder={PLACEHOLDER_SETTORE[settore] || PLACEHOLDER_SETTORE.retail}
-              className="w-full border border-indigo-200/90 bg-white rounded-xl px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[96px]"
+              className="w-full border border-indigo-500/30 bg-slate-900 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[96px]"
             />
 
             {/* Selettore Livello Grafica / Consumo Lampi */}
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold text-slate-600">Livello di creazione AI:</p>
+              <p className="text-[11px] font-bold text-slate-300">Livello di creazione AI:</p>
               <div className="grid grid-cols-3 gap-1.5">
                 {LIVELLI_AI.map((lv) => {
                   const attivo = livelloAI === lv.id;
@@ -1286,7 +1286,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                             : lv.id === "PRO"
                               ? "bg-amber-500 text-slate-950 border-amber-500 shadow-xs"
                               : "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                          : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
+                          : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
                       }`}
                     >
                       <span className="text-[11px] font-black leading-tight">{lv.nome}</span>
@@ -1303,7 +1303,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
             {/* Stile Fotografico AI (quando si usa foto AI) */}
             {livelloAI !== "RISPARMIO" && (
               <div className="space-y-1">
-                <p className="text-[11px] font-bold text-slate-600">Atmosfera foto AI:</p>
+                <p className="text-[11px] font-bold text-slate-300">Atmosfera foto AI:</p>
                 <div className="grid grid-cols-4 gap-1.5">
                   {STILI_FOTO.map((sf) => (
                     <button
@@ -1313,7 +1313,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                       className={`py-1.5 px-1 rounded-xl border text-[11px] font-bold transition cursor-pointer flex flex-col items-center gap-0.5 ${
                         stileFoto === sf.id
                           ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                          : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
                       }`}
                     >
                       <span>{sf.icona}</span>
@@ -1333,7 +1333,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                     key={p.id}
                     type="button"
                     onClick={() => applicaPreset(p.id)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 transition"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 hover:bg-indigo-500/10 text-slate-300 border border-slate-800 transition"
                   >
                     {p.nome}
                   </button>
@@ -1374,7 +1374,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                 type="button"
                 onClick={() => generaDaPrompt("SOLO_TESTI")}
                 disabled={stato?.tipo === "carico"}
-                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition disabled:opacity-50 cursor-pointer"
+                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition disabled:opacity-50 cursor-pointer"
               >
                 ✍️ Solo testi
               </button>
@@ -1382,7 +1382,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                 type="button"
                 onClick={() => generaDaPrompt("SOLO_SFONDO")}
                 disabled={stato?.tipo === "carico" || isAmbienteDemo || livelloAI === "RISPARMIO" || lampiInsufficienti}
-                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition disabled:opacity-50 cursor-pointer"
+                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition disabled:opacity-50 cursor-pointer"
               >
                 🖼️ Foto ({livelloAI === "PRO" ? "2⚡" : "1⚡"})
               </button>
@@ -1390,7 +1390,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                 type="button"
                 onClick={() => fileFotoRef.current?.click()}
                 disabled={stato?.tipo === "carico"}
-                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition disabled:opacity-50 cursor-pointer"
+                className="px-2 py-2 rounded-xl text-[11px] font-bold bg-emerald-500/10 hover:bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 transition disabled:opacity-50 cursor-pointer"
               >
                 📷 Tua foto (0⚡)
               </button>
@@ -1401,10 +1401,10 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
             <div
               className={`text-xs rounded-xl p-3 flex items-start gap-2 ${
                 stato.tipo === "err"
-                  ? "bg-amber-50 border border-amber-200 text-amber-900"
+                  ? "bg-amber-500/10 border border-amber-500/30 text-amber-300"
                   : stato.tipo === "ok"
-                    ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
-                    : "bg-indigo-50 border border-indigo-200 text-indigo-800"
+                    ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+                    : "bg-indigo-500/10 border border-indigo-500/30 text-indigo-300"
               }`}
             >
               <span className="text-sm">{stato.tipo === "err" ? "ℹ️" : stato.tipo === "ok" ? "✅" : "⏳"}</span>
@@ -1413,9 +1413,9 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
           )}
 
           {didascaliaSocial && (
-            <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2">
+            <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-black uppercase tracking-wider text-emerald-900">
+                <label className="text-[11px] font-black uppercase tracking-wider text-emerald-300">
                   💬 Testo pronto per WhatsApp / Social
                 </label>
                 <button
@@ -1430,17 +1430,17 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                 value={didascaliaSocial}
                 rows={3}
                 onChange={(e) => setDidascaliaSocial(e.target.value)}
-                className="w-full border border-emerald-200 bg-white rounded-xl px-3 py-2 text-xs text-slate-800"
+                className="w-full border border-emerald-500/30 bg-slate-900 rounded-xl px-3 py-2 text-xs text-slate-300"
               />
             </div>
           )}
 
           {/* 2. RIFINITURA MANUALE */}
-          <div className="border-t border-slate-100 pt-3">
+          <div className="border-t border-slate-800 pt-3">
             <button
               type="button"
               onClick={() => setMostraRifinitura(!mostraRifinitura)}
-              className="w-full flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-600 py-1"
+              className="w-full flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-300 py-1"
             >
               <span>🎨 Personalizza testi, layout e colori</span>
               <span>{mostraRifinitura ? "▾" : "▸"}</span>
@@ -1459,7 +1459,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                         className={`p-2 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                           stile === s.id
                             ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                            : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                            : "bg-slate-950/60 hover:bg-slate-800 text-slate-300 border-slate-800"
                         }`}
                       >
                         <span className="text-sm">{s.icona}</span>
@@ -1480,7 +1480,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                         type="button"
                         onClick={() => setAccento(k)}
                         className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
-                          accento === k ? "ring-2 ring-slate-900 border-transparent shadow-xs" : "border-slate-200 hover:bg-slate-50"
+                          accento === k ? "ring-2 ring-slate-900 border-transparent shadow-xs" : "border-slate-800 hover:bg-slate-800"
                         }`}
                         style={{
                           backgroundColor: accento === k ? ACCENTI[k].a : "#ffffff",
@@ -1505,7 +1505,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                             type="button"
                             onClick={() => setSfum(s.id)}
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                              sfum === s.id ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200"
+                              sfum === s.id ? "bg-slate-900 text-white border-slate-900" : "bg-slate-900 text-slate-300 border-slate-800"
                             }`}
                           >
                             {s.nome}
@@ -1524,7 +1524,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                               type="button"
                               onClick={() => setTrama(tr.id)}
                               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                                trama === tr.id ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200"
+                                trama === tr.id ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-900 text-slate-300 border-slate-800"
                               }`}
                             >
                               {tr.nome}
@@ -1538,7 +1538,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
 
                 {sfondoAI && (
                   <div>
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-600">
+                    <div className="flex justify-between text-[11px] font-semibold text-slate-300">
                       <span>Luminosità foto</span>
                       <span>{100 - scurezzaSfondo}%</span>
                     </div>
@@ -1548,69 +1548,69 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
                       max="70"
                       value={scurezzaSfondo}
                       onChange={(e) => setScurezzaSfondo(Number(e.target.value))}
-                      className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer mt-1"
+                      className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer mt-1"
                     />
                   </div>
                 )}
 
                 <div className="space-y-2.5">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600">Occhiello superiore</label>
+                    <label className="text-[11px] font-bold text-slate-300">Occhiello superiore</label>
                     <input
                       value={kicker}
                       maxLength={40}
                       onChange={(e) => setKicker(e.target.value)}
                       placeholder="es. ✦ EVENTO SPECIALE ✦"
-                      className="mt-1 w-full border border-slate-200 bg-white text-slate-900 rounded-xl px-3 py-1.5 text-xs"
+                      className="mt-1 w-full border border-slate-800 bg-slate-900 text-white rounded-xl px-3 py-1.5 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600">Titolo principale</label>
+                    <label className="text-[11px] font-bold text-slate-300">Titolo principale</label>
                     <input
                       value={titolo}
                       maxLength={60}
                       onChange={(e) => setTitolo(e.target.value)}
-                      className="mt-1 w-full border border-slate-200 bg-white text-slate-900 rounded-xl px-3 py-1.5 text-sm font-semibold"
+                      className="mt-1 w-full border border-slate-800 bg-slate-900 text-white rounded-xl px-3 py-1.5 text-sm font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600">Descrizione</label>
+                    <label className="text-[11px] font-bold text-slate-300">Descrizione</label>
                     <textarea
                       value={sottotitolo}
                       maxLength={120}
                       rows={2}
                       onChange={(e) => setSottotitolo(e.target.value)}
-                      className="mt-1 w-full border border-slate-200 bg-white text-slate-900 rounded-xl px-3 py-1.5 text-xs"
+                      className="mt-1 w-full border border-slate-800 bg-slate-900 text-white rounded-xl px-3 py-1.5 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600">Sigillo prezzo o sconto</label>
+                    <label className="text-[11px] font-bold text-slate-300">Sigillo prezzo o sconto</label>
                     <input
                       value={badge}
                       maxLength={22}
                       onChange={(e) => setBadge(e.target.value)}
                       placeholder="es. Solo 35 € · Sconto -20%"
-                      className="mt-1 w-full border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50/50"
+                      className="mt-1 w-full border border-slate-800 rounded-xl px-3 py-1.5 text-xs font-bold text-amber-300 bg-amber-500/10"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-1">
-                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={mostraQr}
                       onChange={(e) => setMostraQr(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600"
+                      className="rounded border-slate-800 text-indigo-400"
                     />
                     QR vetrina
                   </label>
-                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={mostraLogo}
                       onChange={(e) => setMostraLogo(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600"
+                      className="rounded border-slate-800 text-indigo-400"
                     />
                     Logo attività
                   </label>
@@ -1620,7 +1620,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
           </div>
 
           {/* 3. AZIONI DI ESPORTAZIONE (Desktop) */}
-          <div className="hidden lg:grid grid-cols-1 gap-2 pt-3 border-t border-slate-100">
+          <div className="hidden lg:grid grid-cols-1 gap-2 pt-3 border-t border-slate-800">
             <button
               type="button"
               onClick={scarica}
@@ -1634,7 +1634,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               ["whatsapp", "WhatsApp", "bg-emerald-600 hover:bg-emerald-700"],
               ["telegram", "Telegram", "bg-sky-600 hover:bg-sky-700"],
               ["facebook", "Facebook", "bg-blue-700 hover:bg-blue-800"],
-              ["instagram", "Instagram", "bg-pink-600 hover:bg-pink-700"],
+              ["instagram", "Instagram", "bg-amber-600 hover:bg-amber-700"],
             ] as const).map(([canale, nome, col]) => (
               <button
                 key={canale}
@@ -1650,7 +1650,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
               <button
                 type="button"
                 onClick={stampa}
-                className="w-full px-4 py-2.5 rounded-2xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>🖨️</span> Stampa Volantino A4
               </button>
@@ -1671,7 +1671,7 @@ export default function StudioGrafico({ settore, presets }: { settore: string; p
           <button
             type="button"
             onClick={() => setAnteprimaPng(null)}
-            className="min-h-[44px] px-6 rounded-2xl text-sm font-black bg-white text-slate-900 cursor-pointer"
+            className="min-h-[44px] px-6 rounded-2xl text-sm font-black bg-slate-900 text-white cursor-pointer"
           >
             Chiudi
           </button>

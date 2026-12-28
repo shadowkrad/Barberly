@@ -83,39 +83,39 @@ const TEMI_ACCENTO: Record<
   }
 > = {
   pink: {
-    cardBorder: "border-pink-100",
-    btnPrimary: "bg-pink-600 hover:bg-pink-700 text-white",
-    linkText: "text-pink-600 hover:text-pink-700",
-    badgeSoft: "bg-pink-50 text-pink-700 border-pink-200",
-    outlineBtn: "border-pink-200 text-pink-700 hover:bg-pink-50",
+    cardBorder: "border-amber-500/30",
+    btnPrimary: "bg-amber-600 hover:bg-amber-700 text-white",
+    linkText: "text-amber-400 hover:text-amber-700",
+    badgeSoft: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+    outlineBtn: "border-amber-500/30 text-amber-300 hover:bg-amber-500/10",
   },
   amber: {
-    cardBorder: "border-amber-200",
+    cardBorder: "border-amber-500/30",
     btnPrimary: "bg-amber-600 hover:bg-amber-700 text-white",
-    linkText: "text-amber-700 hover:text-amber-800",
-    badgeSoft: "bg-amber-50 text-amber-800 border-amber-200",
-    outlineBtn: "border-amber-300 text-amber-800 hover:bg-amber-50",
+    linkText: "text-amber-300 hover:text-amber-800",
+    badgeSoft: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+    outlineBtn: "border-amber-500/30 text-amber-300 hover:bg-amber-500/10",
   },
   blue: {
-    cardBorder: "border-blue-100",
+    cardBorder: "border-blue-500/30",
     btnPrimary: "bg-blue-600 hover:bg-blue-700 text-white",
-    linkText: "text-blue-600 hover:text-blue-700",
-    badgeSoft: "bg-blue-50 text-blue-700 border-blue-200",
-    outlineBtn: "border-blue-200 text-blue-700 hover:bg-blue-50",
+    linkText: "text-blue-400 hover:text-blue-700",
+    badgeSoft: "bg-blue-500/10 text-blue-300 border-blue-500/30",
+    outlineBtn: "border-blue-500/30 text-blue-300 hover:bg-blue-500/10",
   },
   indigo: {
-    cardBorder: "border-indigo-100",
+    cardBorder: "border-indigo-500/30",
     btnPrimary: "bg-indigo-600 hover:bg-indigo-700 text-white",
-    linkText: "text-indigo-600 hover:text-indigo-700",
-    badgeSoft: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    outlineBtn: "border-indigo-200 text-indigo-700 hover:bg-indigo-50",
+    linkText: "text-indigo-400 hover:text-indigo-700",
+    badgeSoft: "bg-indigo-500/10 text-indigo-300 border-indigo-500/30",
+    outlineBtn: "border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/10",
   },
   emerald: {
-    cardBorder: "border-emerald-100",
+    cardBorder: "border-emerald-500/30",
     btnPrimary: "bg-emerald-600 hover:bg-emerald-700 text-white",
-    linkText: "text-emerald-700 hover:text-emerald-800",
-    badgeSoft: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    outlineBtn: "border-emerald-200 text-emerald-700 hover:bg-emerald-50",
+    linkText: "text-emerald-300 hover:text-emerald-800",
+    badgeSoft: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+    outlineBtn: "border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/10",
   },
 };
 
@@ -336,15 +336,15 @@ export default function ClienteFedeltaPanel({
 
   const cardBg = dark
     ? "bg-slate-900 border border-slate-800 text-slate-100"
-    : `bg-white border ${tema.cardBorder} text-gray-900`;
+    : `bg-slate-900 border ${tema.cardBorder} text-white`;
   const subBox = dark
     ? "bg-slate-950/70 border border-slate-800"
-    : "bg-slate-50/70 border border-slate-200/80";
+    : "bg-slate-950/60 border border-slate-800";
   const inputCls = dark
     ? "w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500"
-    : "w-full px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-slate-300";
-  const mutedText = dark ? "text-slate-400" : "text-gray-500";
-  const dividerCls = dark ? "divide-y divide-slate-800" : "divide-y divide-gray-100";
+    : "w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:outline-none focus:ring-2 focus:ring-slate-300";
+  const mutedText = dark ? "text-slate-400" : "text-slate-400";
+  const dividerCls = dark ? "divide-y divide-slate-800" : "divide-y divide-slate-800";
 
   return (
     <div className={`rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 ${cardBg}`}>
@@ -361,18 +361,18 @@ export default function ClienteFedeltaPanel({
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <h2 className={`text-base font-bold ${dark ? "text-white" : "text-gray-900"}`}>
+            <h2 className={`text-base font-bold ${dark ? "text-white" : "text-white"}`}>
               Fedeltà, Punti &amp; Tessera Digitale
             </h2>
             <p className={`text-xs ${mutedText}`}>
               Saldo attuale:{" "}
-              <strong className={dark ? "text-amber-400" : "text-gray-900"}>{punti} punti</strong>
+              <strong className={dark ? "text-amber-400" : "text-white"}>{punti} punti</strong>
             </p>
           </div>
         </div>
 
         {token && regole && !regole.enabled && (
-          <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+          <p className="text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
             ⚠️ Il programma fedeltà è spento: finché non lo riattivi, chi apre questo link vede un avviso e non la tessera.
           </p>
         )}
@@ -398,7 +398,7 @@ export default function ClienteFedeltaPanel({
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border font-semibold transition cursor-pointer ${
                   dark
                     ? "border-slate-700 text-slate-300 hover:bg-slate-800"
-                    : "border-gray-200 text-gray-700 hover:bg-gray-50"
+                    : "border-slate-800 text-slate-300 hover:bg-slate-800"
                 }`}
               >
                 {copiatoLink ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -409,7 +409,7 @@ export default function ClienteFedeltaPanel({
                 onClick={rigeneraLink}
                 title="Il link vecchio smette di funzionare"
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border font-semibold transition cursor-pointer ${
-                  dark ? "border-slate-700 text-slate-300 hover:bg-slate-800" : "border-gray-200 text-gray-700 hover:bg-gray-50"
+                  dark ? "border-slate-700 text-slate-300 hover:bg-slate-800" : "border-slate-800 text-slate-300 hover:bg-slate-800"
                 }`}
               >
                 Rigenera link
@@ -434,10 +434,10 @@ export default function ClienteFedeltaPanel({
             feedback.tipo === "ok"
               ? dark
                 ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-                : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
               : dark
                 ? "bg-rose-500/10 border-rose-500/30 text-rose-300"
-                : "bg-rose-50 border-rose-200 text-rose-800"
+                : "bg-rose-500/10 border-rose-500/30 text-rose-300"
           }`}
         >
           {feedback.testo}
@@ -450,7 +450,7 @@ export default function ClienteFedeltaPanel({
           className={`rounded-xl border px-3.5 py-2.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
             dark
               ? "bg-slate-950/60 border-slate-800 text-slate-400"
-              : "bg-amber-50/60 border-amber-200 text-amber-900"
+              : "bg-amber-500/10 border-amber-500/30 text-amber-300"
           }`}
         >
           <span>
@@ -470,7 +470,7 @@ export default function ClienteFedeltaPanel({
               <div className="flex items-center gap-2">
                 <div
                   className={`inline-flex rounded-lg p-0.5 border text-[11px] font-bold ${
-                    dark ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200"
+                    dark ? "bg-slate-900 border-slate-800" : "bg-slate-900 border-slate-800"
                   }`}
                 >
                   <button
@@ -481,7 +481,7 @@ export default function ClienteFedeltaPanel({
                         ? "bg-emerald-600 text-white shadow-2xs"
                         : dark
                           ? "text-slate-400 hover:text-white"
-                          : "text-slate-600 hover:text-slate-900"
+                          : "text-slate-300 hover:text-white"
                     }`}
                   >
                     + Aggiungi
@@ -497,7 +497,7 @@ export default function ClienteFedeltaPanel({
                         ? "bg-rose-600 text-white shadow-2xs"
                         : dark
                           ? "text-slate-400 hover:text-white"
-                          : "text-slate-600 hover:text-slate-900"
+                          : "text-slate-300 hover:text-white"
                     }`}
                   >
                     − Togli
@@ -584,7 +584,7 @@ export default function ClienteFedeltaPanel({
             </div>
 
             {direzionePunti === "TOGLI" && (parseInt(extraPunti, 10) || 0) > 0 && (
-              <p className={`text-[11px] font-medium ${dark ? "text-rose-400" : "text-rose-700"}`}>
+              <p className={`text-[11px] font-medium ${dark ? "text-rose-400" : "text-rose-300"}`}>
                 {(parseInt(extraPunti, 10) || 0) > punti
                   ? `Attenzione: il saldo attuale è ${punti} punti.`
                   : `Verranno rimossi ${parseInt(extraPunti, 10)} punti (nuovo saldo: ${
@@ -594,7 +594,7 @@ export default function ClienteFedeltaPanel({
             )}
 
             {direzionePunti === "AGGIUNGI" && (anteprimaPunti > 0 || (parseInt(extraPunti, 10) || 0) > 0) && (
-              <p className={`text-[11px] font-medium ${dark ? "text-emerald-400" : "text-emerald-700"}`}>
+              <p className={`text-[11px] font-medium ${dark ? "text-emerald-400" : "text-emerald-300"}`}>
                 Verranno accreditati{" "}
                 <strong>{anteprimaPunti + (parseInt(extraPunti, 10) || 0)} punti</strong>
                 {anteprimaPunti > 0 && (parseInt(extraPunti, 10) || 0) > 0
@@ -606,8 +606,8 @@ export default function ClienteFedeltaPanel({
           </form>
 
           {regole.rewards && regole.rewards.length > 0 && (
-            <div className={`pt-3 border-t ${dark ? "border-slate-800" : "border-slate-200"} space-y-2`}>
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+            <div className={`pt-3 border-t ${dark ? "border-slate-800" : "border-slate-800"} space-y-2`}>
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                 <Gift className="w-3.5 h-3.5" />
                 <span>Premi riscattabili</span>
               </div>
@@ -620,11 +620,11 @@ export default function ClienteFedeltaPanel({
                       className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 border text-xs ${
                         dark
                           ? "bg-slate-900 border-slate-800"
-                          : "bg-white border-slate-200"
+                          : "bg-slate-900 border-slate-800"
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className={`font-semibold truncate ${dark ? "text-white" : "text-gray-900"}`}>
+                        <div className={`font-semibold truncate ${dark ? "text-white" : "text-white"}`}>
                           {p.name}
                         </div>
                         <div className={`text-[11px] ${mutedText}`}>{p.pointsRequired} punti</div>
@@ -668,7 +668,7 @@ export default function ClienteFedeltaPanel({
               className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg border cursor-pointer shrink-0 ${
                 dark
                   ? "border-slate-700 text-slate-300 hover:bg-slate-800"
-                  : "border-gray-200 text-gray-600 hover:bg-white"
+                  : "border-slate-800 text-slate-300 hover:bg-slate-800"
               }`}
             >
               <RotateCcw className="w-3 h-3" />
@@ -718,7 +718,7 @@ export default function ClienteFedeltaPanel({
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-[11px] font-medium ${
                 dark
                   ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                  : "border-amber-200 bg-amber-50 text-amber-800"
+                  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
               }`}
             >
               WhatsApp non disponibile (numero fisso o mancante)
@@ -739,7 +739,7 @@ export default function ClienteFedeltaPanel({
             className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
               dark
                 ? "border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
-                : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+                : "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
             }`}
           >
             {copiatoTesto ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -770,7 +770,7 @@ export default function ClienteFedeltaPanel({
               return (
                 <div key={m.id} className="py-2.5 flex items-center justify-between text-xs gap-3">
                   <div className="min-w-0">
-                    <p className={`font-medium truncate ${dark ? "text-slate-200" : "text-gray-800"}`}>
+                    <p className={`font-medium truncate ${dark ? "text-slate-200" : "text-slate-300"}`}>
                       {m.descrizione ||
                         (m.tipo === "RISCATTO"
                           ? "Riscatto premio"
@@ -784,7 +784,7 @@ export default function ClienteFedeltaPanel({
                         timeStyle: "short",
                       })}
                       {giaStornato && (
-                        <span className="ml-2 inline-block px-1.5 py-0.2 rounded bg-slate-200/70 text-slate-600 text-[10px] font-semibold">
+                        <span className="ml-2 inline-block px-1.5 py-0.2 rounded bg-slate-700/70 text-slate-300 text-[10px] font-semibold">
                           Stornato
                         </span>
                       )}
@@ -809,7 +809,7 @@ export default function ClienteFedeltaPanel({
                         className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer disabled:opacity-40 ${
                           dark
                             ? "border-slate-700 text-slate-300 hover:border-rose-500/50 hover:text-rose-300"
-                            : "border-gray-200 text-gray-600 hover:border-rose-300 hover:text-rose-700 hover:bg-rose-50"
+                            : "border-slate-800 text-slate-300 hover:border-rose-300 hover:text-rose-700 hover:bg-rose-500/10"
                         }`}
                       >
                         <RotateCcw className="w-3 h-3" />
@@ -821,10 +821,10 @@ export default function ClienteFedeltaPanel({
                         isNegativo
                           ? dark
                             ? "text-rose-400"
-                            : "text-rose-600"
+                            : "text-rose-400"
                           : dark
                             ? "text-emerald-400"
-                            : "text-emerald-600"
+                            : "text-emerald-400"
                       }`}
                     >
                       {isNegativo ? `−${m.punti}` : `+${m.punti}`}

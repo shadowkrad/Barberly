@@ -244,9 +244,9 @@ export default function OmnichannelSyncCard({
         </div>
 
         {/* Vetrina Web Locale */}
-        <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10/40 transition space-y-1.5">
+        <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 transition space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+            <span className="text-sm font-bold text-emerald-200 flex items-center gap-1.5">
               <span>🏪</span> Vetrina & App PWA
             </span>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-300">
