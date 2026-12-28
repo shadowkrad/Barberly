@@ -135,7 +135,7 @@ function EditorStileCarte() {
   const marchio = { nome, logoUrl: attivita?.logoUrl || null };
   const bigl = attivita ? datiBigliettoCarta(attivita, scelte.firma) : { attivita: marchio, firma: scelte.firma, orari: [{ giorno: "Lun – Ven", orario: "9 – 19" }], contatti: [] };
   const adattato = rendiLeggibile(colore, l.sfondo) !== colore;
-  const campo = "border rounded-md px-2 py-1 text-sm bg-white text-gray-900";
+  const campo = "border rounded-md px-2 py-1 text-sm bg-slate-900 text-white";
 
   async function salva(valore: unknown) {
     setInCorso(true);
@@ -156,14 +156,14 @@ function EditorStileCarte() {
     <div className="max-w-3xl mx-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
       <div>
         <h1 className="text-lg sm:text-xl font-bold">Stile di buoni, tessera e biglietti</h1>
-        <p className="text-xs sm:text-sm text-gray-500">Non cambia nulla per i clienti finché non premi «Usa questo stile».</p>
+        <p className="text-xs sm:text-sm text-slate-400">Non cambia nulla per i clienti finché non premi «Usa questo stile».</p>
       </div>
 
       <ol className="grid grid-cols-4 gap-1.5 sm:gap-2 text-sm">
         {PASSI.map((p, i) => (
           <li key={p}>
-            <button type="button" onClick={() => setPasso(i)} className={`w-full h-11 px-1 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap ${passo === i ? "bg-gray-900 text-white border-gray-900" : "bg-white text-gray-700 border-gray-200"}`}>
-              <span className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center shrink-0 ${passo === i ? "bg-white text-gray-900" : "bg-gray-100 text-gray-600"}`}>{i + 1}</span>
+            <button type="button" onClick={() => setPasso(i)} className={`w-full h-11 px-1 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap ${passo === i ? "bg-gray-900 text-white border-gray-900" : "bg-slate-900 text-slate-300 border-slate-800"}`}>
+              <span className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center shrink-0 ${passo === i ? "bg-slate-900 text-white" : "bg-slate-800 text-slate-300"}`}>{i + 1}</span>
               {p}
             </button>
           </li>
@@ -174,24 +174,24 @@ function EditorStileCarte() {
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {LOOKS.map((x) => (
             <button key={x.id} type="button" onClick={() => { setLook(x.id); setFontTitolo(undefined); setFontTesto(undefined); }}
-              className={`text-left rounded-xl border-2 p-2 sm:p-3 bg-white ${look === x.id ? "border-gray-900" : "border-gray-200"}`}>
+              className={`text-left rounded-xl border-2 p-2 sm:p-3 bg-slate-900 ${look === x.id ? "border-gray-900" : "border-slate-800"}`}>
               <CartaBigliettoFronte dati={bigl} scelte={{ ...scelte, look: x.id, fontTitolo: x.coppia.titolo, fontTesto: x.coppia.testo }} />
-              <div className="mt-1.5 sm:mt-2 text-sm font-bold text-gray-900">{x.nome}</div>
-              <div className="hidden sm:block text-xs text-gray-500">{x.descrizione}</div>
+              <div className="mt-1.5 sm:mt-2 text-sm font-bold text-white">{x.nome}</div>
+              <div className="hidden sm:block text-xs text-slate-400">{x.descrizione}</div>
             </button>
           ))}
         </div>
       )}
 
       {passo === 1 && (
-        <div className="space-y-3 rounded-xl border p-3 bg-white text-gray-900">
+        <div className="space-y-3 rounded-xl border p-3 bg-slate-900 text-white">
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-bold uppercase text-gray-500 w-full sm:w-24">Colore</span>
+            <span className="text-xs font-bold uppercase text-slate-400 w-full sm:w-24">Colore</span>
             <input type="color" value={colore} onChange={(e) => setColore(e.target.value)} aria-label="Colore dell'attività" className="h-11 w-14 rounded-lg" />
-            <span className="text-xs text-emerald-700">{adattato ? "Adattato in automatico per restare leggibile" : "Leggibile su questo stile"}</span>
+            <span className="text-xs text-emerald-300">{adattato ? "Adattato in automatico per restare leggibile" : "Leggibile su questo stile"}</span>
           </div>
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-bold uppercase text-gray-500 w-full sm:w-24">Carattere</span>
+            <span className="text-xs font-bold uppercase text-slate-400 w-full sm:w-24">Carattere</span>
             <select className={`${campo} w-full sm:w-auto h-11 sm:h-auto text-base sm:text-sm`} value={scelte.fontTitolo} onChange={(e) => setFontTitolo(e.target.value)} aria-label="Titoli">
               {fontPerRuolo("titolo").map((x) => <option key={x.id} value={x.id}>{x.famiglia}</option>)}
             </select>
@@ -201,10 +201,10 @@ function EditorStileCarte() {
             <select className={`${campo} w-full sm:w-auto h-11 sm:h-auto text-base sm:text-sm`} value={fontMano} onChange={(e) => setFontMano(e.target.value)} aria-label="Dedica a mano">
               {fontPerRuolo("mano").map((x) => <option key={x.id} value={x.id}>{x.famiglia}</option>)}
             </select>
-            <span className="text-xs text-gray-500">in ordine: titoli · testi · dedica dei buoni</span>
+            <span className="text-xs text-slate-400">in ordine: titoli · testi · dedica dei buoni</span>
           </div>
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-bold uppercase text-gray-500 w-full sm:w-24">Sul biglietto</span>
+            <span className="text-xs font-bold uppercase text-slate-400 w-full sm:w-24">Sul biglietto</span>
             <input className={`${campo} flex-1 w-full sm:w-auto sm:min-w-[220px] h-11 sm:h-auto text-base sm:text-sm`} value={firma} onChange={(e) => setFirma(e.target.value)} placeholder={attivita?.slogan ? `Es. ${attivita.slogan}` : "Es. di Maria Rossi"} maxLength={60} aria-label="Riga sotto il nome" />
           </div>
           <div className="max-w-sm"><CartaBigliettoFronte dati={bigl} scelte={scelte} /></div>
@@ -212,29 +212,29 @@ function EditorStileCarte() {
       )}
 
       {passo === 2 && (
-        <div className="space-y-3 rounded-xl border p-3 bg-white text-gray-900">
-          <p className="text-xs sm:text-sm text-gray-600">Facoltativo. Va dietro a buoni, tessera e biglietto; nome, valore e QR restano sempre leggibili.</p>
+        <div className="space-y-3 rounded-xl border p-3 bg-slate-900 text-white">
+          <p className="text-xs sm:text-sm text-slate-300">Facoltativo. Va dietro a buoni, tessera e biglietto; nome, valore e QR restano sempre leggibili.</p>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 items-center [&>*]:h-11 [&>*]:flex [&>*]:items-center [&>*]:justify-center [&>*]:text-center [&>*]:rounded-xl [&>*]:px-3">
-            <button type="button" onClick={() => setSfondoId(undefined)} className={`border text-sm font-semibold ${!sfondoId ? "bg-gray-900 text-white border-gray-900" : "bg-white"}`}>Nessuno sfondo</button>
-            <label className="border text-sm font-semibold cursor-pointer bg-white">
+            <button type="button" onClick={() => setSfondoId(undefined)} className={`border text-sm font-semibold ${!sfondoId ? "bg-gray-900 text-white border-gray-900" : "bg-slate-900"}`}>Nessuno sfondo</button>
+            <label className="border text-sm font-semibold cursor-pointer bg-slate-900">
               Carica una foto
               <input type="file" accept="image/*" className="hidden" onChange={(e) => { caricaFoto(e.target.files?.[0]); e.target.value = ""; }} />
             </label>
-            <a href="/dashboard/galleria-ai" target="_blank" rel="noreferrer" className="border text-sm font-semibold bg-white">Crea con l&apos;AI ↗</a>
-            <button type="button" onClick={caricaGalleria} className="border text-sm font-semibold bg-white">Aggiorna galleria</button>
+            <a href="/dashboard/galleria-ai" target="_blank" rel="noreferrer" className="border text-sm font-semibold bg-slate-900">Crea con l&apos;AI ↗</a>
+            <button type="button" onClick={caricaGalleria} className="border text-sm font-semibold bg-slate-900">Aggiorna galleria</button>
           </div>
-          {msgSfondo && <p className="text-sm text-emerald-700">{msgSfondo}</p>}
-          {galleria.length === 0 ? <p className="text-sm text-gray-500">La galleria è vuota: carica una foto o crea uno sfondo con l&apos;AI.</p> : (
+          {msgSfondo && <p className="text-sm text-emerald-300">{msgSfondo}</p>}
+          {galleria.length === 0 ? <p className="text-sm text-slate-400">La galleria è vuota: carica una foto o crea uno sfondo con l&apos;AI.</p> : (
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
               {galleria.map((v) => (
-                <button key={v.id} type="button" onClick={() => setSfondoId(v.id)} title={v.richiesta} className={`rounded-lg overflow-hidden border-2 p-0 ${sfondoId === v.id ? "border-gray-900" : "border-gray-200"}`}>
+                <button key={v.id} type="button" onClick={() => setSfondoId(v.id)} title={v.richiesta} className={`rounded-lg overflow-hidden border-2 p-0 ${sfondoId === v.id ? "border-gray-900" : "border-slate-800"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/galleria-ai/${v.id}/immagine?mini=1`} alt={v.richiesta} className="w-full aspect-[3/2] object-cover block bg-gray-100" />
+                  <img src={`/api/galleria-ai/${v.id}/immagine?mini=1`} alt={v.richiesta} className="w-full aspect-[3/2] object-cover block bg-slate-800" />
                 </button>
               ))}
             </div>
           )}
-          {sfondoId && <p className="text-xs text-gray-500">Velo calcolato in automatico: {Math.round(velo * 100)}% — il testo si legge su qualunque immagine.</p>}
+          {sfondoId && <p className="text-xs text-slate-400">Velo calcolato in automatico: {Math.round(velo * 100)}% — il testo si legge su qualunque immagine.</p>}
           <div className="max-w-sm"><CartaBigliettoFronte dati={bigl} scelte={scelte} /></div>
         </div>
       )}
@@ -243,18 +243,18 @@ function EditorStileCarte() {
         <div className="space-y-4">
           <label className="text-sm flex gap-2 items-center"><input type="checkbox" checked={eco} onChange={(e) => setEco(e.target.checked)} className="w-5 h-5" /> Stampa con «risparmio inchiostro» (versione chiara)</label>
           <div>
-            <p className="text-xs font-bold uppercase text-gray-500 mb-2">Buono regalo</p>
+            <p className="text-xs font-bold uppercase text-slate-400 mb-2">Buono regalo</p>
             <div style={{ maxWidth: 560 }}>
               <CartaBuono scelte={scelte} dati={{ attivita: marchio, valore: "€ 50", per: "Maria Rossi", da: "Luca Bianchi", dedica: "Buon compleanno, ti meriti una coccola!", codice: "AB-7K2Q-9M4X", scadenza: "31/12/2027", qrTesto: "https://esempio.taaaac.eu/buono/prova" }} />
             </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <p className="text-xs font-bold uppercase text-gray-500 mb-2">Tessera fedeltà (sul telefono)</p>
+              <p className="text-xs font-bold uppercase text-slate-400 mb-2">Tessera fedeltà (sul telefono)</p>
               <CartaTessera schermo mostraQr={false} scelte={scelte} dati={{ attivita: marchio, cliente: "Giulia", punti: 120, prossimoPremio: { mancanti: 30, percentuale: 80 }, qrTesto: "" }} />
             </div>
             <div className="space-y-3">
-              <p className="text-xs font-bold uppercase text-gray-500">Biglietto da visita</p>
+              <p className="text-xs font-bold uppercase text-slate-400">Biglietto da visita</p>
               <CartaBigliettoFronte dati={bigl} scelte={scelte} />
               <CartaBigliettoRetro dati={bigl} scelte={scelte} />
             </div>
@@ -263,7 +263,7 @@ function EditorStileCarte() {
             <button type="button" disabled={inCorso} onClick={() => salva({ look, colore, fontTitolo: scelte.fontTitolo, fontTesto: scelte.fontTesto, fontMano, risparmioInchiostro: eco, firma: scelte.firma, sfondoId, velo: sfondoId ? velo : undefined })}
               className="h-11 px-4 rounded-xl bg-gray-900 text-white text-sm font-semibold disabled:opacity-50">Usa questo stile</button>
             {salvato && <button type="button" disabled={inCorso} onClick={() => salva(null)} className="h-11 px-4 rounded-xl border text-sm font-semibold disabled:opacity-50">Torna allo stile Classico</button>}
-            {messaggio && <span className="text-sm text-emerald-700">{messaggio}</span>}
+            {messaggio && <span className="text-sm text-emerald-300">{messaggio}</span>}
           </div>
         </div>
       )}

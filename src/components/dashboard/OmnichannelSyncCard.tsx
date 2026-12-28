@@ -108,18 +108,18 @@ export default function OmnichannelSyncCard({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3 sm:p-5 space-y-3 sm:space-y-4 mt-2">
+    <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xs p-3 sm:p-5 space-y-3 sm:space-y-4 mt-2">
       {/* Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-lg shadow-xs">
             🌐
           </div>
           <div>
-            <h3 className="text-base font-bold text-gray-900 tracking-tight">
+            <h3 className="text-base font-bold text-white tracking-tight">
               Orari su Google e social
             </h3>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Aggiorna orari, aperture speciali e ferie all&apos;unisono su Google Maps, Facebook, Instagram e WhatsApp.
             </p>
           </div>
@@ -147,22 +147,22 @@ export default function OmnichannelSyncCard({
       {/* Griglia Canali */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Google Maps */}
-        <div className="p-3.5 rounded-xl border border-gray-100 bg-gray-50/60 hover:bg-gray-50 transition space-y-1.5">
+        <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800 transition space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+            <span className="text-sm font-bold text-white flex items-center gap-1.5">
               <span>🗺️</span> Google Maps
             </span>
             <span
               className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                 isGoogleActive
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-gray-200 text-gray-600"
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : "bg-slate-700 text-slate-300"
               }`}
             >
               {isGoogleActive ? "Collegato" : "Opzionale"}
             </span>
           </div>
-          <p className="text-[11px] text-gray-500 leading-tight">
+          <p className="text-[11px] text-slate-400 leading-tight">
             {isGoogleActive ? (
               "Orari e giorni festivi sincronizzati sulla scheda dell'attività."
             ) : statoNonDisponibile ? (
@@ -174,7 +174,7 @@ export default function OmnichannelSyncCard({
                   href="https://admin.taaaac.eu/portal#social"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-600 hover:text-indigo-700 underline font-semibold"
+                  className="text-indigo-400 hover:text-indigo-300 underline font-semibold"
                 >
                   Portale Clienti Taaaac ↗
                 </a>
@@ -184,22 +184,22 @@ export default function OmnichannelSyncCard({
         </div>
 
         {/* Facebook & Instagram */}
-        <div className="p-3.5 rounded-xl border border-gray-100 bg-gray-50/60 hover:bg-gray-50 transition space-y-1.5">
+        <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800 transition space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+            <span className="text-sm font-bold text-white flex items-center gap-1.5">
               <span>📸</span> Meta Pages & IG
             </span>
             <span
               className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                 isMetaActive
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-gray-200 text-gray-600"
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : "bg-slate-700 text-slate-300"
               }`}
             >
               {isMetaActive ? "Collegato" : "Opzionale"}
             </span>
           </div>
-          <p className="text-[11px] text-gray-500 leading-tight">
+          <p className="text-[11px] text-slate-400 leading-tight">
             {isMetaActive ? (
               "Orari di apertura allineati sui profili social aziendali."
             ) : statoNonDisponibile ? (
@@ -211,7 +211,7 @@ export default function OmnichannelSyncCard({
                   href="https://admin.taaaac.eu/portal#social"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-600 hover:text-indigo-700 underline font-semibold"
+                  className="text-indigo-400 hover:text-indigo-300 underline font-semibold"
                 >
                   Portale Clienti Taaaac ↗
                 </a>
@@ -221,22 +221,22 @@ export default function OmnichannelSyncCard({
         </div>
 
         {/* WhatsApp Business */}
-        <div className="p-3.5 rounded-xl border border-gray-100 bg-gray-50/60 hover:bg-gray-50 transition space-y-1.5">
+        <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800 transition space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+            <span className="text-sm font-bold text-white flex items-center gap-1.5">
               <span>💬</span> WhatsApp Business
             </span>
             <span
               className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                 isWhatsappActive
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-gray-200 text-gray-600"
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : "bg-slate-700 text-slate-300"
               }`}
             >
               {isWhatsappActive ? "Attivo" : "Opzionale"}
             </span>
           </div>
-          <p className="text-[11px] text-gray-500 leading-tight">
+          <p className="text-[11px] text-slate-400 leading-tight">
             {channelStatus?.whatsapp?.displayNumber
               ? `Chat rapida attiva su ${channelStatus.whatsapp.displayNumber}.`
               : "Pulsante di contatto diretto per i clienti su smartphone."}
@@ -244,16 +244,16 @@ export default function OmnichannelSyncCard({
         </div>
 
         {/* Vetrina Web Locale */}
-        <div className="p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/40 transition space-y-1.5">
+        <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10/40 transition space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold text-emerald-950 flex items-center gap-1.5">
               <span>🏪</span> Vetrina & App PWA
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-300">
               Sempre Attiva
             </span>
           </div>
-          <p className="text-[11px] text-emerald-800/80 leading-tight">
+          <p className="text-[11px] text-emerald-300/80 leading-tight">
             Orari e aperture straordinarie aggiornati in tempo reale per tutti i clienti.
           </p>
         </div>
@@ -261,13 +261,13 @@ export default function OmnichannelSyncCard({
 
       {/* Esito Sincronizzazione / Feedback */}
       {syncResult && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1 text-xs text-emerald-900">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl space-y-1 text-xs text-emerald-300">
           <div className="font-bold flex items-center gap-1.5">
             <span>✅</span>
             <span>{syncResult.summary || "Sincronizzazione completata con successo!"}</span>
           </div>
           {syncResult.channels && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-emerald-800 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-emerald-300 pt-1">
               {syncResult.channels.google?.message && (
                 <div>• Google: {syncResult.channels.google.message}</div>
               )}
@@ -286,14 +286,14 @@ export default function OmnichannelSyncCard({
       )}
 
       {errorMsg && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs font-semibold text-rose-800 flex items-center gap-2">
+        <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs font-semibold text-amber-300 flex items-center gap-2">
           <span>⚠️</span>
           <span>{errorMsg}</span>
         </div>
       )}
 
       {/* Info Ultimo Sync */}
-      <div className="flex items-center justify-between text-[11px] text-gray-400 pt-2 border-t border-gray-100">
+      <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800">
         <span className="hidden sm:inline">Aggiornamento orari sui canali collegati</span>
         <span>
           {lastSyncAt
