@@ -9,7 +9,7 @@ export default function BarberlyRecensioniPage() {
     <AddonModuleGuard
       addonId={TAAAAC_ADDONS.GOOGLE_REVIEWS}
       title="Booster Recensioni Google Maps"
-      description="Aumenta la reputazione della tua bottega: invia una richiesta automatica di recensione 5 stelle via WhatsApp ai clienti soddisfatti subito dopo il taglio o mostra il QR code a specchio."
+      description="Aumenta la reputazione della tua bottega: invia una richiesta di recensione 5 stelle ai clienti soddisfatti subito dopo il taglio o mostra il QR code a specchio."
       icon="⭐"
     >
       <div className="space-y-6">
@@ -35,12 +35,12 @@ export default function BarberlyRecensioniPage() {
           </div>
 
           <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 shadow-xs space-y-3">
-            <h3 className="font-bold text-sm text-white">Invio Automatico Post-Taglio</h3>
+            <h3 className="font-bold text-sm text-white">Richiesta dopo il taglio</h3>
             <p className="text-xs text-slate-400">
-              Un messaggio WhatsApp gentile 1 ora dopo il servizio: "Grazie per essere passato da Barberly! Ci lasci un feedback su Google?"
+              Un'email gentile dopo il servizio: "Grazie per essere passato da Barberly! Ci lasci un feedback su Google?"
             </p>
             <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-emerald-400 font-mono">
-              🟢 Attivazione automatica: 1 ora post-appuntamento
+              🟢 Parte quando segni l'appuntamento come completato
             </div>
           </div>
         </div>

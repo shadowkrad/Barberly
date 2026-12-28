@@ -31,7 +31,7 @@ import FidelitySettingsPanel, { FidelitySettingsData } from "@/components/dashbo
 import EditorCartaGrafica from "@/components/carta-grafica/EditorCartaGrafica";
 import { Send, Award, CreditCard } from "lucide-react";
 
-type SettingsTab = "bottega" | "orari" | "email" | "whatsapp" | "telegram" | "fidelity" | "dispositivi" | "aspetto" | "carta-grafica";
+type SettingsTab = "bottega" | "orari" | "email" | "telegram" | "fidelity" | "dispositivi" | "aspetto" | "carta-grafica";
 
 interface TabItem {
   id: SettingsTab;
@@ -66,14 +66,6 @@ const TABS: TabItem[] = [
     iconComponent: Mail,
     shortDescription: "Email ai clienti e ricevute",
     description: "Canale email Taaaac Mail Engine e conferme prenotazione",
-  },
-  {
-    id: "whatsapp",
-    label: "WhatsApp & SMS",
-    shortLabel: "WhatsApp",
-    iconComponent: MessageSquare,
-    shortDescription: "Messaggi WhatsApp ai clienti",
-    description: "Promemoria automatici ai clienti 2 ore prima del taglio",
   },
   {
     id: "telegram",
@@ -128,7 +120,7 @@ interface GruppoImpostazioni {
 
 const GRUPPI_BASE: { id: string; label: string; shortDescription: string; tabs: SettingsTab[] }[] = [
   { id: "attivita", label: "Attività", shortDescription: "Sede, orari e turni", tabs: ["bottega", "orari"] },
-  { id: "notifiche", label: "Notifiche", shortDescription: "Email, WhatsApp e Telegram", tabs: ["email", "whatsapp", "telegram"] },
+  { id: "notifiche", label: "Notifiche", shortDescription: "Email e Telegram", tabs: ["email", "telegram"] },
   { id: "fidelity", label: "Fedeltà e buoni", shortDescription: "Punti, buoni e biglietti", tabs: ["fidelity", "carta-grafica"] },
   { id: "aspetto", label: "Aspetto", shortDescription: "Logo, colori e vetrina", tabs: ["aspetto"] },
   { id: "dispositivi", label: "Dispositivi", shortDescription: "Telefoni collegati e accessi", tabs: ["dispositivi"] },
@@ -196,8 +188,6 @@ export default function BarberlyImpostazioniPage() {
     numeroPoltrone: "3",
     anticipoMinimoOre: "1",
     disdettaMinimaOre: "2",
-    whatsappPromemoriaOre: "2",
-    whatsappAbilitato: true,
     colorePrimario: "#0f172a",
     coloreAccento: "#f59e0b",
     logoUrl: "",
@@ -343,7 +333,7 @@ export default function BarberlyImpostazioniPage() {
             Impostazioni
           </h1>
           <p className="hidden sm:block text-xs sm:text-sm text-slate-400 mt-1">
-            Configura orari di apertura, promemoria WhatsApp, canale email e personalizzazione grafica.
+            Configura orari di apertura, canale email e personalizzazione grafica.
           </p>
         </div>
 
@@ -658,42 +648,6 @@ export default function BarberlyImpostazioniPage() {
       {inGruppo("email") && (
         <div className="space-y-4">
           <EmailSettingsCard />
-        </div>
-      )}
-
-      {/* TAB 4: WHATSAPP & SMS */}
-      {inGruppo("whatsapp") && titoloSezione("whatsapp")}
-      {inGruppo("whatsapp") && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
-          <div className="flex items-center justify-between p-4 rounded-xl bg-slate-800/80 border border-slate-700">
-            <div>
-              <p className="text-sm font-bold text-white">Promemoria WhatsApp</p>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Invia un messaggio WhatsApp al cliente 2 ore prima del taglio o modellatura barba.
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              checked={form.whatsappAbilitato}
-              onChange={(e) => {
-                const nextVal = e.target.checked;
-                setForm({ ...form, whatsappAbilitato: nextVal });
-                fetch("/api/impostazioni", {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ whatsappAbilitato: nextVal }),
-                }).catch(() => {});
-              }}
-              className="shrink-0 w-5 h-5 accent-amber-500 rounded cursor-pointer"
-            />
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-2">
-            <span className="text-amber-400 font-bold block text-sm">Il messaggio che riceve il cliente:</span>
-            <div className="p-3 rounded-lg bg-slate-900 font-mono text-[11px] text-slate-300 leading-relaxed border border-slate-800">
-              Ciao &#123;&#123;nome_cliente&#125;&#125;! Ti ricordiamo il tuo appuntamento per &#123;&#123;servizio&#125;&#125; da Gentleman Barber Club oggi alle &#123;&#123;orario&#125;&#125;. Per gestire la prenotazione: &#123;&#123;link_appuntamento&#125;&#125;
-            </div>
-          </div>
         </div>
       )}
 
