@@ -3,9 +3,8 @@ import { isAdminAuthenticated } from "@/lib/auth";
 import { StatsOverview } from "@/components/dashboard/StatsOverview";
 import { AppointmentTimeline } from "@/components/dashboard/AppointmentTimeline";
 import { QuickBookingModal } from "@/components/dashboard/QuickBookingModal";
-import { ActiveModulesCard } from "@/components/dashboard/ActiveModulesCard";
+import Link from "next/link";
 import { prisma, ensureDatabase } from "@/lib/db";
-import { Scissors, UserCheck, Calendar as CalendarIcon, Sparkles } from "lucide-react";
 import BannerPreavvisoFestivita from "@/components/dashboard/BannerPreavvisoFestivita";
 import { getProssimeFestivitaBarberly, PreavvisoFestivita } from "@/lib/festivita-italiane";
 
@@ -34,11 +33,12 @@ export default async function DashboardMainPage() {
     { id: "c2", firstName: "Davide", lastName: "Moretti", phone: "+39 349 9988776" },
   ];
   let totalClientsCount = 2;
+  let appuntamentiInAttesa = 0;
   let prossimeFestivita: PreavvisoFestivita[] = [];
 
   try {
     await ensureDatabase();
-    const [dbAppointments, dbBarbers, dbServices, dbClients, dbClientsCount, dbProssimeFestivita] =
+    const [dbAppointments, dbBarbers, dbServices, dbClients, dbClientsCount, dbProssimeFestivita, dbInAttesa] =
       await Promise.all([
         prisma.appointment.findMany({
           where: {
@@ -69,6 +69,7 @@ export default async function DashboardMainPage() {
         }),
         prisma.client.count(),
         getProssimeFestivitaBarberly(7, today),
+        prisma.appointment.count({ where: { status: "PENDING" } }),
       ]);
 
     appointments = dbAppointments;
@@ -76,13 +77,14 @@ export default async function DashboardMainPage() {
     if (dbServices.length > 0) services = dbServices;
     if (dbClients.length > 0) clients = dbClients;
     totalClientsCount = dbClientsCount;
+    appuntamentiInAttesa = dbInAttesa;
     if (dbProssimeFestivita) prossimeFestivita = dbProssimeFestivita;
   } catch (err) {
     console.warn("Dati fallback per Barberly dashboard:", err);
   }
 
   const totalAppointments = appointments.length;
-  const completedAppointments = appointments.filter((a) => a.status === "COMPLETED").length;
+  const confermatiOggi = appointments.filter((a) => a.status === "CONFIRMED" || a.status === "COMPLETED" || a.status === "IN_PROGRESS").length;
   const estimatedRevenue = appointments
     .filter((a) => a.status !== "CANCELLED")
     .reduce((sum, a) => sum + (a.pricePaid || a.service?.price || 0), 0);
@@ -105,44 +107,55 @@ export default async function DashboardMainPage() {
   }));
 
   return (
-    <div className="space-y-3 sm:space-y-6">
-      {/* Header Pagina */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
-            <CalendarIcon className="w-3.5 h-3.5 text-amber-500" />
-            <span className="capitalize">{formattedDate}</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            Dashboard Poltrone & Cassa
-          </h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Ciao 👋</h1>
+          <p className="text-sm text-slate-400 capitalize mt-0.5">{formattedDate}</p>
         </div>
-
         <div className="flex items-center gap-3">
-          <QuickBookingModal
-            barbers={optionsBarbers}
-            services={services}
-            clients={optionsClients}
-          />
+          <QuickBookingModal barbers={optionsBarbers} services={services} clients={optionsClients} />
         </div>
       </div>
 
-      {/* KPI Overview: subito sotto il saluto */}
+      {/* Numeri di oggi */}
       <StatsOverview
-        totalAppointments={totalAppointments}
-        completedAppointments={completedAppointments}
-        estimatedRevenue={estimatedRevenue}
-        activeBarbersCount={barbers.length}
-        totalClientsCount={totalClientsCount}
+        oggi={appointments.length}
+        confermatiOggi={confermatiOggi}
+        daConfermare={appuntamentiInAttesa}
+        incassoPrevisto={estimatedRevenue}
+        clienti={totalClientsCount}
       />
 
-      {/* Banner Preavviso Festività Nazionali / Date Speciali Entro 7 Giorni */}
+      {/* Avviso festività */}
       <BannerPreavvisoFestivita festivita={prossimeFestivita} />
 
-      {/* Layout 2 Colonne */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-6 items-start">
-        {/* Timeline Poltrone Oggi */}
-        <div className="lg:col-span-2">
+      {/* Da gestire */}
+      {appuntamentiInAttesa > 0 && (
+        <div className="relative overflow-hidden rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-950 bg-amber-200/90 px-2.5 py-1 rounded-lg">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-600"></span>
+              </span>
+              <span>Da gestire</span>
+            </span>
+            <Link
+              href="/dashboard/appuntamenti"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100/80 hover:bg-amber-200 text-amber-900 border border-amber-300/80 rounded-xl text-xs font-bold transition shadow-xs"
+            >
+              <span>⏳</span>
+              <span>{appuntamentiInAttesa} {appuntamentiInAttesa === 1 ? "richiesta dal web da confermare" : "richieste dal web da confermare"}</span>
+              <span className="text-amber-700 font-extrabold">→</span>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Agenda di oggi */}
+      <div>
           <AppointmentTimeline
             initialAppointments={appointments.map((a) => ({
               id: a.id,
@@ -173,58 +186,6 @@ export default async function DashboardMainPage() {
             hasWhatsAppModule={true}
             hasLoyaltyModule={true}
           />
-        </div>
-
-        {/* Colonna Destra: Barbieri & Moduli */}
-        <div className="space-y-6">
-          {/* Barbieri in Servizio Oggi */}
-          <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 shadow-xs">
-            <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-amber-400" />
-              Barbieri & Poltrone Oggi
-            </h3>
-            <div className="space-y-2.5">
-              {barbers.map((barber) => (
-                <div
-                  key={barber.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/40 shadow-2xs">
-                      <Scissors className="w-4 h-4 text-amber-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-white leading-tight">
-                        {barber.name}
-                      </p>
-                      {barber.nickname && (
-                        <p className="text-[11px] text-amber-300 font-semibold mt-0.5">
-                          "{barber.nickname}"
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                    In Poltrona
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Info Card Taaaac */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-900 border border-amber-500/40 text-white shadow-xs">
-            <div className="flex items-center gap-2 mb-2">
-              <Scissors className="w-4 h-4 text-amber-400" />
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                Barberly Suite
-              </span>
-            </div>
-            <p className="text-xs text-slate-200 leading-relaxed font-medium">
-              Tutte le prenotazioni confermate generano promemoria WhatsApp e aggiornano il registro presenze in tempo reale.
-            </p>
-          </div>
-        </div>
       </div>
     </div>
   );
