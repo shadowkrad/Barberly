@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
           gte: startOfDay,
           lte: endOfDay,
         },
-        status: { in: ["CONFIRMED", "PENDING", "IN_PROGRESS"] },
+        status: { in: ["CONFIRMED", "PENDING", "CHANGE_REQUESTED", "IN_PROGRESS"] },
       },
       include: {
         client: {

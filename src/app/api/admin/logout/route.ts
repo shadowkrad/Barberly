@@ -6,6 +6,7 @@ export async function POST() {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(ADMIN_COOKIE_NAME);
+    cookieStore.delete("barberly_nome");
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("POST /api/admin/logout error:", error);

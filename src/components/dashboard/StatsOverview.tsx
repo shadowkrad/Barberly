@@ -1,21 +1,20 @@
 import React from "react";
-import { formatPrice } from "@/lib/utils";
 
 interface StatsProps {
   oggi: number;
   confermatiOggi: number;
   daConfermare: number;
-  incassoPrevisto: number;
+  modifiche: number;
   clienti: number;
 }
 
-// Stesse quattro tessere della dashboard di Schedly: Oggi, Da confermare, Incasso, Clienti
-export function StatsOverview({ oggi, confermatiOggi, daConfermare, incassoPrevisto, clienti }: StatsProps) {
+// Stesse quattro tessere della dashboard di Schedly: Oggi, Da confermare, Modifiche, Clienti
+export function StatsOverview({ oggi, confermatiOggi, daConfermare, modifiche, clienti }: StatsProps) {
   const stats = [
     { label: "Oggi", value: String(oggi), sub: `${confermatiOggi} confermati/svolti`, subCls: "text-emerald-600", icon: "📅", iconCls: "bg-amber-50 border-amber-100/80", valCls: "text-slate-900" },
     { label: "Da confermare", value: String(daConfermare), sub: "Richieste dal web", subCls: "text-amber-600", icon: "⏳", iconCls: "bg-amber-50 border-amber-100/80", valCls: "text-slate-900" },
-    { label: "Incasso previsto", value: formatPrice(incassoPrevisto), sub: "Appuntamenti di oggi", subCls: "text-sky-600", icon: "💶", iconCls: "bg-sky-50 border-sky-100/80", valCls: "text-sky-700" },
-    { label: "Clienti", value: String(clienti), sub: "Nell'archivio", subCls: "text-slate-500", icon: "👥", iconCls: "bg-purple-50 border-purple-100/80", valCls: "text-slate-900" },
+    { label: "Modifiche", value: String(modifiche), sub: "Da verificare con clienti", subCls: "text-sky-600", icon: "🔄", iconCls: "bg-sky-50 border-sky-100/80", valCls: "text-sky-700" },
+    { label: "Clienti", value: String(clienti), sub: "Nell'archivio clienti", subCls: "text-slate-500", icon: "👥", iconCls: "bg-purple-50 border-purple-100/80", valCls: "text-slate-900" },
   ];
 
   return (

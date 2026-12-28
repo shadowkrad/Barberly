@@ -81,6 +81,7 @@ function Contenuto() {
               <p className="capitalize"><strong>Giorno:</strong> {dataLeggibile}</p>
               <p><strong>Orario:</strong> dalle {dati.oraInizio} alle {dati.oraFine}</p>
               {dati.stato === "CANCELLED" && <p className="font-bold text-red-700">Questo appuntamento è stato annullato.</p>}
+              {dati.stato === "CHANGE_REQUESTED" && <p className="font-bold text-sky-700">Abbiamo ricevuto la tua richiesta di modifica: ti ricontatteremo presto.</p>}
             </div>
 
             {modificabile && modo === "scelta" && (

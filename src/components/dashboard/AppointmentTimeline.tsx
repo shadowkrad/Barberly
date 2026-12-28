@@ -107,6 +107,13 @@ export function AppointmentTimeline({
             In Programma
           </span>
         );
+      case "CHANGE_REQUESTED":
+        return (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
+            <Clock className="w-3.5 h-3.5" />
+            Chiede modifica
+          </span>
+        );
       case "CANCELLED":
         return (
           <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">

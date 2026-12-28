@@ -37,6 +37,7 @@ const STATI_FILTRI = [
   { id: "IN_PROGRESS", label: "In Poltrona 💈" },
   { id: "CONFIRMED", label: "Confermati" },
   { id: "PENDING", label: "In Attesa" },
+  { id: "CHANGE_REQUESTED", label: "Modifica richiesta" },
   { id: "COMPLETED", label: "Completati" },
   { id: "CANCELLED", label: "Annullati" },
 ];
@@ -45,6 +46,11 @@ export default function BarberlyAppuntamentiPage() {
   const [appuntamenti, setAppuntamenti] = useState<ApptItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterStato, setFilterStato] = useState("VALIDI");
+  // arrivo dalla dashboard con ?stato=…
+  useEffect(() => {
+    const st = new URLSearchParams(window.location.search).get("stato");
+    if (st && STATI_FILTRI.some((x) => x.id === st)) setFilterStato(st);
+  }, []);
   const [search, setSearch] = useState("");
   const [counts, setCounts] = useState<Record<string, number>>({});
 
@@ -137,6 +143,12 @@ export default function BarberlyAppuntamentiPage() {
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-full border border-orange-500/30">
             No-Show ⚠️
+          </span>
+        );
+      case "CHANGE_REQUESTED":
+        return (
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/30">
+            Chiede modifica
           </span>
         );
       default:
