@@ -177,7 +177,7 @@ export default function BarberlyAppuntamentiPage() {
             Appuntamenti
           </h1>
           <p className="hidden sm:block text-xs text-slate-400 mt-1">
-            Gestisci prenotazioni in poltrona, cambi di stato, promemoria WhatsApp e incassi.
+            Gestisci prenotazioni in poltrona, cambi di stato e incassi.
           </p>
         </div>
 

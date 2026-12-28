@@ -16,8 +16,8 @@ export function ActiveModulesCard({ enabledModules }: ActiveModulesCardProps) {
   }[] = [
     {
       key: "WHATSAPP_REMINDERS",
-      title: "Promemoria WhatsApp",
-      description: "Notifiche automatiche e promemoria appuntamento 24h prima.",
+      title: "Chat WhatsApp rapida",
+      description: "Apri WhatsApp con il messaggio già pronto: lo invii tu con un tocco.",
       icon: MessageSquare,
       badgeText: "Taaaac Messaging",
     },
