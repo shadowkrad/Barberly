@@ -462,10 +462,11 @@ export default function GestioneModificaModal({
           <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
             Stato Prenotazione
           </label>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
             {[
               { id: "CONFIRMED", label: "Confermato", activeClass: "bg-amber-500 text-slate-950" },
               { id: "PENDING", label: "In Attesa", activeClass: "bg-yellow-500 text-slate-950" },
+              { id: "CHANGE_REQUESTED", label: "Modifica richiesta", activeClass: "bg-sky-500 text-slate-950" },
               { id: "IN_PROGRESS", label: "In Poltrona", activeClass: "bg-blue-600 text-white" },
               { id: "COMPLETED", label: "Completato", activeClass: "bg-emerald-600 text-white" },
               { id: "NO_SHOW", label: "No-Show", activeClass: "bg-orange-600 text-white" },

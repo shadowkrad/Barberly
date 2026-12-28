@@ -29,7 +29,7 @@ export async function GET() {
     const richieste = await prisma.appointment
       .findMany({
         where: {
-          status: { in: ["CONFIRMED", "PENDING"] },
+          status: { in: ["CONFIRMED", "PENDING", "CHANGE_REQUESTED"] },
           date: { gte: oggi },
           internalNotes: { contains: "[Richiesta di spostamento" },
           updatedAt: { gte: new Date(Date.now() - 14 * 86400000) },

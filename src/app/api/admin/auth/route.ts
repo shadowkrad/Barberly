@@ -175,6 +175,16 @@ export async function POST(req: NextRequest) {
     // 6. Imposta sessione
     await setAdminSession();
 
+    // Solo per il saluto «Ciao, Nome» in dashboard: nome di battesimo, senza dati sensibili
+    try {
+      const primo = String(operatorName || "").trim().split(/\s+/)[0] || "";
+      const genericoOEmail = !primo || primo.includes("@") || ["Titolare", "Amministratore"].includes(primo);
+      const { cookies } = await import("next/headers");
+      const jar = await cookies();
+      if (genericoOEmail) jar.delete("barberly_nome");
+      else jar.set("barberly_nome", encodeURIComponent(primo.slice(0, 40)), { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7, secure: process.env.NODE_ENV === "production" });
+    } catch {}
+
     // 7. Log accesso riuscito
     await logAccessAttempt({
       esito: "SUCCESS",

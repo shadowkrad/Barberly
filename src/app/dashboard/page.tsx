@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { StatsOverview } from "@/components/dashboard/StatsOverview";
 import { AppointmentTimeline } from "@/components/dashboard/AppointmentTimeline";
@@ -34,11 +35,12 @@ export default async function DashboardMainPage() {
   ];
   let totalClientsCount = 2;
   let appuntamentiInAttesa = 0;
+  let modificheRichieste = 0;
   let prossimeFestivita: PreavvisoFestivita[] = [];
 
   try {
     await ensureDatabase();
-    const [dbAppointments, dbBarbers, dbServices, dbClients, dbClientsCount, dbProssimeFestivita, dbInAttesa] =
+    const [dbAppointments, dbBarbers, dbServices, dbClients, dbClientsCount, dbProssimeFestivita, dbInAttesa, dbModifiche] =
       await Promise.all([
         prisma.appointment.findMany({
           where: {
@@ -70,6 +72,7 @@ export default async function DashboardMainPage() {
         prisma.client.count(),
         getProssimeFestivitaBarberly(7, today),
         prisma.appointment.count({ where: { status: "PENDING" } }),
+        prisma.appointment.count({ where: { status: "CHANGE_REQUESTED" } }),
       ]);
 
     appointments = dbAppointments;
@@ -78,6 +81,7 @@ export default async function DashboardMainPage() {
     if (dbClients.length > 0) clients = dbClients;
     totalClientsCount = dbClientsCount;
     appuntamentiInAttesa = dbInAttesa;
+    modificheRichieste = dbModifiche;
     if (dbProssimeFestivita) prossimeFestivita = dbProssimeFestivita;
   } catch (err) {
     console.warn("Dati fallback per Barberly dashboard:", err);
@@ -88,6 +92,11 @@ export default async function DashboardMainPage() {
   const estimatedRevenue = appointments
     .filter((a) => a.status !== "CANCELLED")
     .reduce((sum, a) => sum + (a.pricePaid || a.service?.price || 0), 0);
+
+  let nomeSaluto = "";
+  try {
+    nomeSaluto = decodeURIComponent((await cookies()).get("barberly_nome")?.value || "");
+  } catch {}
 
   const formattedDate = new Intl.DateTimeFormat("it-IT", {
     weekday: "long",
@@ -111,7 +120,7 @@ export default async function DashboardMainPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Ciao 👋</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Ciao{nomeSaluto ? `, ${nomeSaluto}` : ""} 👋</h1>
           <p className="text-sm text-slate-400 capitalize mt-0.5">{formattedDate}</p>
         </div>
         <div className="flex items-center gap-3">
@@ -124,7 +133,7 @@ export default async function DashboardMainPage() {
         oggi={appointments.length}
         confermatiOggi={confermatiOggi}
         daConfermare={appuntamentiInAttesa}
-        incassoPrevisto={estimatedRevenue}
+        modifiche={modificheRichieste}
         clienti={totalClientsCount}
       />
 
@@ -132,7 +141,7 @@ export default async function DashboardMainPage() {
       <BannerPreavvisoFestivita festivita={prossimeFestivita} />
 
       {/* Da gestire */}
-      {appuntamentiInAttesa > 0 && (
+      {(appuntamentiInAttesa > 0 || modificheRichieste > 0) && (
         <div className="relative overflow-hidden rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-950 bg-amber-200/90 px-2.5 py-1 rounded-lg">
@@ -142,14 +151,26 @@ export default async function DashboardMainPage() {
               </span>
               <span>Da gestire</span>
             </span>
-            <Link
-              href="/dashboard/appuntamenti"
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100/80 hover:bg-amber-200 text-amber-900 border border-amber-300/80 rounded-xl text-xs font-bold transition shadow-xs"
-            >
-              <span>⏳</span>
-              <span>{appuntamentiInAttesa} {appuntamentiInAttesa === 1 ? "richiesta dal web da confermare" : "richieste dal web da confermare"}</span>
-              <span className="text-amber-700 font-extrabold">→</span>
-            </Link>
+            {appuntamentiInAttesa > 0 && (
+              <Link
+                href="/dashboard/appuntamenti?stato=PENDING"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100/80 hover:bg-amber-200 text-amber-900 border border-amber-300/80 rounded-xl text-xs font-bold transition shadow-xs"
+              >
+                <span>⏳</span>
+                <span>{appuntamentiInAttesa} {appuntamentiInAttesa === 1 ? "richiesta dal web da confermare" : "richieste dal web da confermare"}</span>
+                <span className="text-amber-700 font-extrabold">→</span>
+              </Link>
+            )}
+            {modificheRichieste > 0 && (
+              <Link
+                href="/dashboard/appuntamenti?stato=CHANGE_REQUESTED"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-100/90 hover:bg-sky-200 text-sky-900 border border-sky-300 rounded-xl text-xs font-bold transition shadow-xs"
+              >
+                <span>🔄</span>
+                <span>{modificheRichieste} {modificheRichieste === 1 ? "cliente chiede modifica orario" : "clienti chiedono modifica orario"}</span>
+                <span className="text-sky-700 font-extrabold">→</span>
+              </Link>
+            )}
           </div>
         </div>
       )}

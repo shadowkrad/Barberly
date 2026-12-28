@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
 
     await prisma.appointment.update({
       where: { id: a.id },
-      data: { internalNotes: [a.internalNotes, `[Richiesta di spostamento del cliente${proposta ? `: ${proposta}` : ""}${nota ? ` — ${nota}` : ""}]`].filter(Boolean).join("\n") },
+      data: { status: "CHANGE_REQUESTED", internalNotes: [a.internalNotes, `[Richiesta di spostamento del cliente${proposta ? `: ${proposta}` : ""}${nota ? ` — ${nota}` : ""}]`].filter(Boolean).join("\n") },
     });
     const { notifyStaffEvento } = await import("@/lib/telegram-staff");
     notifyStaffEvento({
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
         { icona: "📝", etichetta: "Nota", valore: nota },
       ],
     }).catch(() => null);
-    return NextResponse.json({ success: true, stato: "MODIFICA_RICHIESTA" });
+    return NextResponse.json({ success: true, stato: "CHANGE_REQUESTED" });
   } catch (e) {
     console.error("POST /api/appuntamento-cliente:", e);
     return NextResponse.json({ error: "Errore interno, riprova più tardi." }, { status: 500 });

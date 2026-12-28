@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
     // Filtro Stato
     if (stato && stato !== "ALL" && stato !== "TUTTI") {
       if (stato === "VALIDI") {
-        where.status = { in: ["PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED"] };
+        where.status = { in: ["PENDING", "CHANGE_REQUESTED", "CONFIRMED", "IN_PROGRESS", "COMPLETED"] };
       } else {
         where.status = stato;
       }
@@ -86,6 +86,7 @@ export async function GET(req: NextRequest) {
         },
       }),
       inAttesa: await prisma.appointment.count({ where: { status: "PENDING" } }),
+      modificheRichieste: await prisma.appointment.count({ where: { status: "CHANGE_REQUESTED" } }),
       confermati: await prisma.appointment.count({ where: { status: "CONFIRMED" } }),
       inPoltrona: await prisma.appointment.count({ where: { status: "IN_PROGRESS" } }),
       completati: await prisma.appointment.count({ where: { status: "COMPLETED" } }),
