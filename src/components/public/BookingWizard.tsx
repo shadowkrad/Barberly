@@ -429,7 +429,7 @@ export function BookingWizard({
               I tuoi recapiti per la conferma
             </h3>
             <p className="text-xs text-slate-500 mt-1">
-              Riceverai il promemoria dell'appuntamento direttamente via WhatsApp o SMS.
+              Il numero serve alla bottega per contattarti sull'appuntamento.
             </p>
           </div>
 
@@ -619,7 +619,7 @@ export function BookingWizard({
                 className="taaaac-btn-secondary text-xs text-emerald-700 border-emerald-200 hover:bg-emerald-50 w-full sm:w-auto"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Invia promemoria WhatsApp al salone</span>
+                <span>Scrivi alla bottega su WhatsApp</span>
               </a>
             )}
             {customerPhone && (
