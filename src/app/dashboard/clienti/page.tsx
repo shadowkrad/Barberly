@@ -106,14 +106,14 @@ export default function BarberlyClientiPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
             <Users className="w-6 h-6 text-amber-500" />
-            Anagrafica Clienti & Schede Barba (CRM)
+            Clienti
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Gestione clienti, note tecniche di taglio/barba, punti fedeltà e recapiti.
+          <p className="hidden sm:block text-xs text-slate-400 mt-1">
+            Gestisci i contatti, storico visite e consensi privacy
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export default function BarberlyClientiPage() {
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold rounded-xl text-xs shadow-md transition cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          Nuovo Cliente
+          <span className="sm:hidden">Nuovo</span><span className="hidden sm:inline">Nuovo Cliente</span>
         </button>
       </div>
 
@@ -131,7 +131,7 @@ export default function BarberlyClientiPage() {
         <Search className="w-4 h-4 text-slate-400 shrink-0 ml-1" />
         <input
           type="text"
-          placeholder="Cerca per nome, cognome, cellulare o email..."
+          placeholder="Cerca cliente per nome, cognome, email o telefono..."
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -168,9 +168,6 @@ export default function BarberlyClientiPage() {
                 <div key={c.id} className="p-4 space-y-3 hover:bg-slate-800/40 transition">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 text-amber-400 font-bold flex items-center justify-center shrink-0">
-                        {c.nome.charAt(0)}{c.cognome.charAt(0)}
-                      </div>
                       <div>
                         <h3 className="font-bold text-white text-sm">
                           {c.nome} {c.cognome}
@@ -193,23 +190,13 @@ export default function BarberlyClientiPage() {
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-end gap-1 shrink-0">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                        <Award className="w-3 h-3" />
-                        {c.puntiFedelta} pt
-                      </span>
-                      <span className="text-[10px] text-slate-400">
-                        {c._count.appuntamenti} visite
+                    <div className="text-right shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                        <span>🗓️</span>
+                        <span>{c._count.appuntamenti}</span>
                       </span>
                     </div>
                   </div>
-
-                  {c.note && (
-                    <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-[11px] text-slate-300">
-                      <span className="text-amber-400 font-semibold block mb-0.5">Note Stile:</span>
-                      {c.note}
-                    </div>
-                  )}
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/60">
                     <div>
@@ -260,10 +247,9 @@ export default function BarberlyClientiPage() {
                   <tr>
                     <th className="px-4 py-4 font-semibold">Cliente</th>
                     <th className="px-4 py-4 font-semibold">Contatti</th>
-                    <th className="px-4 py-4 font-semibold">Note Taglio & Barba</th>
-                    <th className="px-4 py-4 font-semibold">Visite</th>
-                    <th className="px-4 py-4 font-semibold">Fidelity</th>
-                    <th className="px-4 py-4 font-semibold text-right">Azioni</th>
+                    <th className="px-4 py-4 font-semibold">Privacy GDPR</th>
+                    <th className="px-4 py-4 font-semibold">Appuntamenti</th>
+                    <th className="px-4 py-4 font-semibold text-right">Dettagli</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
@@ -273,31 +259,24 @@ export default function BarberlyClientiPage() {
                         <div className="font-bold text-white text-sm">
                           {c.nome} {c.cognome}
                         </div>
-                        <div className="text-xs text-slate-400">
-                          {c.consensoPrivacy ? "Consenso Privacy rilasciato" : "Senza consenso"}
-                        </div>
                       </td>
                       <td className="px-4 py-5 align-middle">
                         <div className="font-mono text-slate-200">{c.telefono}</div>
                         {c.email && <div className="text-slate-400">{c.email}</div>}
                       </td>
-                      <td className="px-4 py-5 align-middle max-w-xs">
-                        {c.note ? (
-                          <div className="truncate text-slate-300" title={c.note}>
-                            {c.note}
-                          </div>
+                      <td className="px-4 py-5 align-middle">
+                        {c.consensoPrivacy ? (
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium border border-emerald-500/30">
+                            ✓ Acconsentito
+                          </span>
                         ) : (
-                          <span className="text-slate-600 italic">Nessuna nota</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-medium border border-rose-500/30">
+                            Non registrato
+                          </span>
                         )}
                       </td>
                       <td className="px-4 py-5 align-middle">
-                        <span className="font-semibold text-slate-200">{c._count.appuntamenti}</span>
-                      </td>
-                      <td className="px-4 py-5 align-middle">
-                        <span className="inline-flex items-center gap-1 font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
-                          <Award className="w-3 h-3" />
-                          {c.puntiFedelta} pt
-                        </span>
+                        <span className="font-semibold text-amber-400">{c._count.appuntamenti}</span> visite
                       </td>
                       <td className="px-4 py-5 align-middle text-right">
                         <div className="flex items-center justify-end gap-1.5">
