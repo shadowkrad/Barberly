@@ -507,7 +507,7 @@ export default function BuoniPage() {
       description="Buoni regalo, sconto, compensazione e premi: in euro, in percentuale o con un servizio in omaggio, con o senza scadenza."
       icon="🎁"
     >
-      <div className="space-y-6">
+      <div className="space-y-3 sm:space-y-6">
         {feedback && (
           <div
             className={`p-4 rounded-xl border flex items-center justify-between text-sm font-medium ${
@@ -527,21 +527,21 @@ export default function BuoniPage() {
               <span className="text-2xl">🎁</span>
               <h1 className="text-2xl font-bold text-white tracking-tight">Buoni</h1>
             </div>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="hidden sm:block text-sm text-slate-400 mt-1">
               Regali, sconti, compensazioni e premi punti: li emetti qui, li usi in cassa e vedi sempre cosa è stato fatto.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-row-reverse sm:flex-row flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setMostraEditorGrafica((v) => !v)}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold shadow-2xs transition cursor-pointer"
+              className="flex-1 sm:flex-none sm:w-auto px-3 sm:px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold shadow-2xs transition cursor-pointer"
             >
-              {mostraEditorGrafica ? "✕ Chiudi Studio Grafico" : "🎨 Grafica Buoni & Biglietto da Visita"}
+              {mostraEditorGrafica ? "✕ Chiudi" : "🎨 Grafica buoni"}
             </button>
             <button
             onClick={apriEmissione}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 font-bold text-slate-950 text-sm font-semibold shadow-sm transition"
+            className="flex-1 sm:flex-none sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 font-bold text-slate-950 text-sm shadow-sm transition"
           >
             + Nuovo buono
             </button>
@@ -550,34 +550,11 @@ export default function BuoniPage() {
 
         {mostraEditorGrafica && <EditorCartaGrafica />}
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Buoni attivi</p>
-            <p className="text-2xl font-bold text-white mt-1">{loading ? "..." : stats.buoniAttivi}</p>
-            <p className="text-xs text-amber-400 font-medium mt-1">Pronti all&apos;uso</p>
-          </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Credito in circolo</p>
-            <p className="text-2xl font-bold text-white mt-1">{loading ? "..." : euro(stats.valoreResiduo)}</p>
-            <p className="text-xs text-slate-400 mt-1">Buoni in euro ancora spendibili</p>
-          </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">In scadenza (30 gg)</p>
-            <p className="text-2xl font-bold text-white mt-1">{loading ? "..." : stats.inScadenza}</p>
-            <p className="text-xs text-amber-600 font-medium mt-1">Da ricordare ai clienti</p>
-          </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Regali venduti (mese)</p>
-            <p className="text-2xl font-bold text-white mt-1">{loading ? "..." : euro(stats.incassoMese)}</p>
-            <p className="text-xs text-emerald-600 font-medium mt-1">Incassati in anticipo</p>
-          </div>
-        </div>
-
         {/* Cassa */}
-        <div className="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xs space-y-4">
+        <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
           <div className="border-b border-slate-800 pb-3">
-            <h2 className="text-base font-bold text-white">Usa un buono in cassa</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-base font-bold text-white">Cerca o scansiona un buono</h2>
+            <p className="hidden sm:block text-xs text-slate-400">
               Scrivi il codice (o incolla il link) e la spesa del cliente: vedi lo sconto prima di confermare.
             </p>
           </div>
@@ -595,7 +572,7 @@ export default function BuoniPage() {
               />
             </div>
             <div>
-              <label className={etichetta}>Spesa del cliente (€)</label>
+              <label className={etichetta}>Spesa (€)</label>
               <input
                 type="number"
                 step="0.01"
@@ -681,6 +658,30 @@ export default function BuoniPage() {
             </div>
           )}
         </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Buoni attivi</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : stats.buoniAttivi}</p>
+            <p className="hidden sm:block text-xs text-amber-400 font-medium mt-1">Pronti all&apos;uso</p>
+          </div>
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Credito in circolo</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : euro(stats.valoreResiduo)}</p>
+            <p className="hidden sm:block text-xs text-slate-400 mt-1">Buoni in euro ancora spendibili</p>
+          </div>
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">In scadenza (30 gg)</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : stats.inScadenza}</p>
+            <p className="hidden sm:block text-xs text-amber-600 font-medium mt-1">Da ricordare ai clienti</p>
+          </div>
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Regali venduti (mese)</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">{loading ? "..." : euro(stats.incassoMese)}</p>
+            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">Incassati in anticipo</p>
+          </div>
+        </div>
+
 
         {/* Elenco */}
         <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xs overflow-hidden">

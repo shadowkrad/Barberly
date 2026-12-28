@@ -21,7 +21,6 @@ import {
   Scissors,
   Smartphone,
   ChevronRight,
-  ChevronDown,
 } from "lucide-react";
 import EmailSettingsCard from "@/components/dashboard/EmailSettingsCard";
 import CollaboratoriCard from "@/components/dashboard/CollaboratoriCard";
@@ -47,7 +46,7 @@ const TABS: TabItem[] = [
   {
     id: "bottega",
     label: "Bottega & Sede",
-    shortLabel: "Bottega",
+    shortLabel: "Sede e contatti",
     iconComponent: Scissors,
     shortDescription: "Anagrafica, poltrone e sede",
     description: "Anagrafica salone, indirizzo, recapiti telefonici e poltrone",
@@ -65,7 +64,7 @@ const TABS: TabItem[] = [
     label: "Email & Notifiche",
     shortLabel: "Email",
     iconComponent: Mail,
-    shortDescription: "Taaaac Engine e ricevute",
+    shortDescription: "Email ai clienti e ricevute",
     description: "Canale email Taaaac Mail Engine e conferme prenotazione",
   },
   {
@@ -73,7 +72,7 @@ const TABS: TabItem[] = [
     label: "WhatsApp & SMS",
     shortLabel: "WhatsApp",
     iconComponent: MessageSquare,
-    shortDescription: "Promemoria automatici 2h prima",
+    shortDescription: "Messaggi WhatsApp ai clienti",
     description: "Promemoria automatici ai clienti 2 ore prima del taglio",
   },
   {
@@ -81,23 +80,23 @@ const TABS: TabItem[] = [
     label: "Telegram Hub & Staff",
     shortLabel: "Telegram",
     iconComponent: Send,
-    shortDescription: "Bot ed avvisi staff",
+    shortDescription: "Avvisi per lo staff",
     description: "Notifiche appuntamenti staff su gruppo Telegram e One-Tap Connect a zero crediti",
   },
   {
     id: "fidelity",
-    label: "Fidelity & Punti",
-    shortLabel: "Fidelity",
+    label: "Punti e premi",
+    shortLabel: "Punti e premi",
     iconComponent: Award,
     shortDescription: "Raccolta punti e premi",
     description: "Fidelizzazione clienti con numero di telefono, accredito punti e catalogo premi",
   },
   {
     id: "dispositivi",
-    label: "Dispositivi PWA",
+    label: "Dispositivi",
     shortLabel: "Dispositivi",
     iconComponent: Smartphone,
-    shortDescription: "FaceID e PIN biometrico",
+    shortDescription: "Telefoni collegati e accessi",
     description: "Accesso rapido con FaceID/PIN e revoca smartphone da remoto",
   },
   {
@@ -105,13 +104,13 @@ const TABS: TabItem[] = [
     label: "Aspetto & Brand",
     shortLabel: "Aspetto",
     iconComponent: Palette,
-    shortDescription: "Live Studio Vetrina",
+    shortDescription: "Logo, colori e vetrina",
     description: "Visual Showcase Customizer per editare in tempo reale testi, foto, cover e colori della vetrina",
   },
   {
     id: "carta-grafica",
     label: "Biglietti & Buoni",
-    shortLabel: "Biglietti",
+    shortLabel: "Grafica buoni",
     iconComponent: CreditCard,
     shortDescription: "Grafica buoni e biglietto da visita",
     description: "Editor visivo per buoni regalo e biglietti da visita fronte/retro con sfondo personalizzato",
@@ -130,9 +129,9 @@ interface GruppoImpostazioni {
 const GRUPPI_BASE: { id: string; label: string; shortDescription: string; tabs: SettingsTab[] }[] = [
   { id: "attivita", label: "Attività", shortDescription: "Sede, orari e turni", tabs: ["bottega", "orari"] },
   { id: "notifiche", label: "Notifiche", shortDescription: "Email, WhatsApp e Telegram", tabs: ["email", "whatsapp", "telegram"] },
-  { id: "fidelity", label: "Fidelity e buoni", shortDescription: "Punti, buoni e biglietti", tabs: ["fidelity", "carta-grafica"] },
+  { id: "fidelity", label: "Fedeltà e buoni", shortDescription: "Punti, buoni e biglietti", tabs: ["fidelity", "carta-grafica"] },
   { id: "aspetto", label: "Aspetto", shortDescription: "Logo, colori e vetrina", tabs: ["aspetto"] },
-  { id: "dispositivi", label: "Dispositivi", shortDescription: "Smartphone e accessi", tabs: ["dispositivi"] },
+  { id: "dispositivi", label: "Dispositivi", shortDescription: "Telefoni collegati e accessi", tabs: ["dispositivi"] },
 ];
 
 // Fidelity e buoni compaiono solo se almeno una di queste espansioni e' attiva dal Portale; altrimenti
@@ -148,7 +147,7 @@ function costruisciGruppi(isAddonActive: (id: any) => boolean): GruppoImpostazio
     if (g.id === "fidelity") {
       if (!fidelityAttivo) continue;
       tabs = tabs.filter((t) => (t === "fidelity" ? loyalty : true));
-      label = loyalty && buoni ? "Fidelity e buoni" : loyalty ? "Fidelity" : "Buoni e biglietti";
+      label = loyalty && buoni ? "Fedeltà e buoni" : loyalty ? "Fedeltà" : "Buoni";
     }
     if (g.id === "aspetto" && !fidelityAttivo) tabs.push("carta-grafica");
     const prima = TABS.find((t) => t.id === tabs[0]);
@@ -168,11 +167,10 @@ export default function BarberlyImpostazioniPage() {
   const gruppi = costruisciGruppi(isAddonActive);
   const [activeGroup, setActiveGroup] = useState<string>("attivita");
   const gruppoAttivo = gruppi.find((g) => g.id === activeGroup) || gruppi[0];
-  const inGruppo = (t: SettingsTab) => gruppoAttivo.tabs.includes(t);
-  const titoloSezione = (t: SettingsTab) =>
-    gruppoAttivo.tabs.length > 1 ? (
-      <h2 className="text-base font-semibold text-slate-900 pt-2">{TABS.find((x) => x.id === t)?.label}</h2>
-    ) : null;
+  const [sezioneScelta, setSezioneScelta] = useState<string>("");
+  const sezioneAttiva = gruppoAttivo.tabs.includes(sezioneScelta as SettingsTab) ? sezioneScelta : gruppoAttivo.tabs[0];
+  const inGruppo = (t: SettingsTab) => sezioneAttiva === t;
+  const titoloSezione = (_t: SettingsTab) => null;
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
   // Telegram & Fidelity State
@@ -334,23 +332,17 @@ export default function BarberlyImpostazioniPage() {
     }
   };
 
-  const ActiveIcon = gruppoAttivo.iconComponent;
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-24 lg:pb-12">
+    <div className="space-y-3 sm:space-y-6 max-w-6xl mx-auto pb-40 lg:pb-12">
       {/* Intestazione Principale */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-3 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
-            <span>💈 Gestione Bottega</span>
-            <span>•</span>
-            <span>Configurazione Suite</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
-            <Settings className="w-7 h-7 text-amber-500" />
-            Impostazioni Barberly
+          <h1 className="text-xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
+            <Settings className="w-6 h-6 sm:w-7 sm:h-7 text-amber-500" />
+            Impostazioni
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="hidden sm:block text-xs sm:text-sm text-slate-400 mt-1">
             Configura orari di apertura, promemoria WhatsApp, canale email e personalizzazione grafica.
           </p>
         </div>
@@ -377,11 +369,11 @@ export default function BarberlyImpostazioniPage() {
       </div>
 
       {!gruppoAttivo.tabs.every((t) => t === "aspetto") && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-slate-950/95 border-t border-slate-800">
+        <div className="lg:hidden fixed inset-x-0 z-[45] p-2.5 bg-slate-950/95 border-t border-slate-800 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-0">
           <button
             onClick={() => handleSave()}
             disabled={saving}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl disabled:opacity-60"
+            className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl disabled:opacity-60"
           >
             {saving ? "Salvataggio..." : "Salva modifiche"}
           </button>
@@ -414,32 +406,26 @@ export default function BarberlyImpostazioniPage() {
       {/* LAYOUT A 2 COLONNE: NAVIGAZIONE VERTICALE A SINISTRA + CONTENUTI A DESTRA */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* COLONNA SINISTRA: MENU SEZIONI IMPOSTAZIONI */}
-        <aside className="lg:col-span-4 xl:col-span-3 sticky top-14 lg:top-6 z-30 space-y-3">
-          {/* Selettore Dropdown Compatto per Mobile (< lg) */}
-          <div className="lg:hidden bg-slate-900 border border-slate-800 rounded-2xl p-2.5 shadow-sm">
-            <label htmlFor="settings-tab-select" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 px-1">
-              Sezione Attiva
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-amber-400">
-                <ActiveIcon className="w-4 h-4" />
-              </div>
-              <select
-                id="settings-tab-select"
-                value={gruppoAttivo.id}
-                onChange={(e) => setActiveGroup(e.target.value)}
-                className="w-full pl-9 pr-9 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-amber-500 appearance-none cursor-pointer"
-              >
-                {gruppi.map((tab) => (
-                  <option key={tab.id} value={tab.id} className="bg-slate-900 text-white py-1">
-                    {tab.label} — {tab.shortDescription}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
-                <ChevronDown className="w-4 h-4" />
-              </div>
-            </div>
+        <aside className="lg:col-span-4 xl:col-span-3 lg:sticky top-14 lg:top-6 space-y-3">
+          {/* Gruppi come tasti uguali per telefono e tablet (< lg) */}
+          <div className="lg:hidden grid grid-flow-col auto-cols-fr gap-1.5">
+            {gruppi.map((g) => {
+              const IconG = g.iconComponent;
+              const on = gruppoAttivo.id === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setActiveGroup(g.id)}
+                  className={`h-14 rounded-xl border flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold min-w-0 px-0.5 cursor-pointer ${
+                    on ? "bg-amber-500 text-slate-950 border-amber-500" : "bg-slate-900 text-slate-300 border-slate-800"
+                  }`}
+                >
+                  <IconG className="w-4 h-4" />
+                  <span className="truncate max-w-full">{g.label.split(" e ")[0]}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Barra di Navigazione Verticale Completa per Desktop (>= lg) */}
@@ -502,14 +488,33 @@ export default function BarberlyImpostazioniPage() {
         </aside>
 
         {/* COLONNA DESTRA: PANNELLO CONTENUTI */}
-        <main className="lg:col-span-8 xl:col-span-9 space-y-6">
+        <main className="lg:col-span-8 xl:col-span-9 space-y-4 sm:space-y-6 min-w-0">
+          {gruppoAttivo.tabs.length > 1 && (
+            <div className="grid grid-flow-col auto-cols-fr gap-1.5 sm:gap-2">
+              {gruppoAttivo.tabs.map((t) => {
+                const on = sezioneAttiva === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setSezioneScelta(t)}
+                    className={`h-11 px-1 rounded-xl border text-xs sm:text-sm font-semibold min-w-0 truncate cursor-pointer ${
+                      on ? "bg-slate-700 text-white border-slate-600" : "bg-slate-900 text-slate-400 border-slate-800"
+                    }`}
+                  >
+                    {TABS.find((x) => x.id === t)?.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
       {/* CONTENUTO SCHEDE */}
 
       {/* TAB 1: BOTTEGA & SEDE */}
       {inGruppo("bottega") && titoloSezione("bottega")}
       {inGruppo("bottega") && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xs space-y-5">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Nome Bottega / Salone</label>
@@ -517,7 +522,7 @@ export default function BarberlyImpostazioniPage() {
                 type="text"
                 value={form.nomeBottega}
                 onChange={(e) => setForm({ ...form, nomeBottega: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
             <div>
@@ -526,7 +531,7 @@ export default function BarberlyImpostazioniPage() {
                 type="text"
                 value={form.titolare}
                 onChange={(e) => setForm({ ...form, titolare: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
           </div>
@@ -538,7 +543,7 @@ export default function BarberlyImpostazioniPage() {
                 type="text"
                 value={form.indirizzo}
                 onChange={(e) => setForm({ ...form, indirizzo: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
             <div>
@@ -547,7 +552,7 @@ export default function BarberlyImpostazioniPage() {
                 type="number"
                 value={form.numeroPoltrone}
                 onChange={(e) => setForm({ ...form, numeroPoltrone: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
           </div>
@@ -559,7 +564,7 @@ export default function BarberlyImpostazioniPage() {
                 type="text"
                 value={form.telefono}
                 onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
             <div>
@@ -568,7 +573,7 @@ export default function BarberlyImpostazioniPage() {
                 type="email"
                 value={form.emailBottega}
                 onChange={(e) => setForm({ ...form, emailBottega: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
           </div>
@@ -580,7 +585,7 @@ export default function BarberlyImpostazioniPage() {
               value={form.descrizione}
               onChange={(e) => setForm({ ...form, descrizione: e.target.value })}
               placeholder="Racconta in poche righe chi siete e cosa vi rende speciali"
-              className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden resize-none"
+              className="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden resize-none"
             />
             <p className="text-[11px] text-slate-400 mt-1">
               Nome, indirizzo, telefono, email e descrizione si modificano solo qui: la vetrina li legge da questa scheda
@@ -593,7 +598,7 @@ export default function BarberlyImpostazioniPage() {
       {/* TAB 2: ORARI & TURNI */}
       {inGruppo("orari") && titoloSezione("orari")}
       {inGruppo("orari") && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xs space-y-5">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
           <div className="text-xs text-slate-300 space-y-3">
             <p className="leading-relaxed">
               Questi sono gli <strong className="text-white">orari ufficiali</strong> della bottega: li trovi nella vetrina, nel piè di pagina e
@@ -659,10 +664,10 @@ export default function BarberlyImpostazioniPage() {
       {/* TAB 4: WHATSAPP & SMS */}
       {inGruppo("whatsapp") && titoloSezione("whatsapp")}
       {inGruppo("whatsapp") && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xs space-y-5">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
           <div className="flex items-center justify-between p-4 rounded-xl bg-slate-800/80 border border-slate-700">
             <div>
-              <p className="text-sm font-bold text-white">Promemoria Automatici WhatsApp</p>
+              <p className="text-sm font-bold text-white">Promemoria WhatsApp</p>
               <p className="text-xs text-slate-400 mt-0.5">
                 Invia un messaggio WhatsApp al cliente 2 ore prima del taglio o modellatura barba.
               </p>
@@ -684,7 +689,7 @@ export default function BarberlyImpostazioniPage() {
           </div>
 
           <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-2">
-            <span className="text-amber-400 font-bold block text-sm">Template Promemoria:</span>
+            <span className="text-amber-400 font-bold block text-sm">Il messaggio che riceve il cliente:</span>
             <div className="p-3 rounded-lg bg-slate-900 font-mono text-[11px] text-slate-300 leading-relaxed border border-slate-800">
               Ciao &#123;&#123;nome_cliente&#125;&#125;! Ti ricordiamo il tuo appuntamento per &#123;&#123;servizio&#125;&#125; da Gentleman Barber Club oggi alle &#123;&#123;orario&#125;&#125;. Per gestire la prenotazione: &#123;&#123;link_appuntamento&#125;&#125;
             </div>

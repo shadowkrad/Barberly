@@ -37,7 +37,7 @@ export default function BannerPreavvisoFestivita({ festivita }: Props) {
   if (attive.length === 0) return null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {attive.map((item) => {
         const isChiuso = !item.isLavorativo;
         const giorniLabel =
@@ -50,7 +50,7 @@ export default function BannerPreavvisoFestivita({ festivita }: Props) {
         return (
           <div
             key={item.data}
-            className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-xs transition-all animate-in fade-in slide-in-from-top-2 duration-300 ${
+            className={`relative overflow-hidden rounded-2xl border p-3 sm:p-5 shadow-xs transition-all animate-in fade-in slide-in-from-top-2 duration-300 ${
               isChiuso
                 ? "bg-slate-900/90 border-amber-500/40 text-white"
                 : "bg-slate-900/90 border-emerald-500/40 text-white"
@@ -83,7 +83,7 @@ export default function BannerPreavvisoFestivita({ festivita }: Props) {
                   <span>{item.nome}</span>
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                <p className="hidden md:block text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
                   {isChiuso ? (
                     <>
                       In questa data il salone risulterà <strong className="text-rose-400 font-bold">chiuso al pubblico</strong> e le prenotazioni online saranno bloccate. Desideri programmare un&apos;apertura straordinaria o orari speciali per le feste?
@@ -110,15 +110,15 @@ export default function BannerPreavvisoFestivita({ festivita }: Props) {
                   {isChiuso ? (
                     <>
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Configura Orari Speciali</span>
+                      <span className="hidden sm:inline">Configura Orari Speciali</span><span className="sm:hidden">Orari</span>
                     </>
                   ) : (
                     <>
                       <Clock className="w-3.5 h-3.5" />
-                      <span>Gestisci Orari</span>
+                      <span className="hidden sm:inline">Gestisci Orari</span><span className="sm:hidden">Orari</span>
                     </>
                   )}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 hidden sm:block" />
                 </Link>
 
                 <button

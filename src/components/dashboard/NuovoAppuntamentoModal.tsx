@@ -353,9 +353,9 @@ export default function NuovoAppuntamentoModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95 my-8">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+    <div className="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div className="bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95 my-0 sm:my-8 max-h-[92dvh] sm:max-h-none overflow-y-auto overflow-x-hidden min-w-0 [&_.grid>*]:min-w-0 [&_input]:min-w-0 [&_input]:max-w-full [&_select]:max-w-full [&_select]:min-w-0 [&_input]:text-base sm:[&_input]:text-sm [&_select]:text-base sm:[&_select]:text-sm [&_input[type=date]]:appearance-none [&_input[type=time]]:appearance-none [&_input[type=date]]:h-11 [&_input[type=time]]:h-11 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-800 sticky top-0 bg-slate-900 z-10 -mt-1 pt-1">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Calendar className="w-5 h-5 text-amber-500" />
             Nuovo Appuntamento in Poltrona

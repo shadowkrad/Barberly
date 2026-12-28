@@ -19,7 +19,7 @@ export function StatsOverview({
 }: StatsProps) {
   const stats = [
     {
-      label: "Appuntamenti Oggi",
+      label: "Appuntamenti",
       value: `${completedAppointments}/${totalAppointments}`,
       subtext: `${totalAppointments - completedAppointments} da completare`,
       icon: CalendarCheck,
@@ -27,7 +27,7 @@ export function StatsOverview({
       bg: "bg-blue-50",
     },
     {
-      label: "Incasso Previsto Oggi",
+      label: "Incasso previsto",
       value: formatPrice(estimatedRevenue),
       subtext: "Basato su listino servizi",
       icon: DollarSign,
@@ -43,7 +43,7 @@ export function StatsOverview({
       bg: "bg-amber-50",
     },
     {
-      label: "Anagrafica Clienti",
+      label: "Clienti",
       value: totalClientsCount.toString(),
       subtext: "Con storico e punti fedeltà",
       icon: Award,
@@ -53,24 +53,24 @@ export function StatsOverview({
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
       {stats.map((stat, i) => {
         const Icon = stat.icon;
         return (
           <div
             key={i}
-            className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs flex items-center justify-between transition-shadow hover:shadow-sm"
+            className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-5 shadow-xs flex items-center justify-between gap-2 transition-shadow hover:shadow-sm"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1">
                 {stat.label}
               </p>
-              <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 {stat.value}
               </h3>
-              <p className="text-xs text-slate-500 mt-1">{stat.subtext}</p>
+              <p className="hidden sm:block text-xs text-slate-500 mt-1">{stat.subtext}</p>
             </div>
-            <div className={`p-3 rounded-xl ${stat.bg} ${stat.color}`}>
+            <div className={`hidden sm:block p-3 rounded-xl ${stat.bg} ${stat.color}`}>
               <Icon className="w-6 h-6" />
             </div>
           </div>

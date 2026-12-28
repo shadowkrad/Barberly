@@ -200,7 +200,7 @@ export default function FedeltaPage() {
   return (
     <AddonModuleGuard
       addonId={TAAAAC_ADDONS.LOYALTY_CARD}
-      title="Raccolta Punti & Card Fedeltà Digitale"
+      title="Fedeltà e carta punti"
       description="Fidelizza i tuoi clienti con una tessera a punti 100% digitale sullo smartphone. Zero tessere cartacee perse e sblocco premi automatico."
       icon="🎟️"
     >
@@ -230,10 +230,10 @@ export default function FedeltaPage() {
             <div className="flex items-center gap-2">
               <span className="text-2xl">🎟️</span>
               <h1 className="text-2xl font-bold text-white tracking-tight">
-                Raccolta Punti & Fidelity Card
+                Fedeltà e carta punti
               </h1>
             </div>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="hidden sm:block text-sm text-slate-400 mt-1">
               Assegna punti in cassa ad ogni trattamento e premia i clienti fedeli.
             </p>
           </div>
@@ -246,7 +246,7 @@ export default function FedeltaPage() {
               }}
               className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 font-bold text-slate-950 text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2"
             >
-              <span>+</span> Assegna Punti Cassa
+              <span>+</span> Assegna punti
             </button>
           </div>
         </div>
@@ -255,46 +255,46 @@ export default function FedeltaPage() {
         <FidelityCassa onChange={fetchDati} />
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Tessere Attive
             </p>
-            <p className="text-2xl font-bold text-white mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.tessereAttive}
             </p>
-            <p className="text-xs text-emerald-600 font-medium mt-1">
+            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">
               Clienti con punti accumulati
             </p>
           </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Punti in Circolazione
             </p>
-            <p className="text-2xl font-bold text-white mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.puntiTotali.toLocaleString("it-IT")} pt
             </p>
-            <p className="text-xs text-slate-400 mt-1">Accumulati in barberia</p>
+            <p className="hidden sm:block text-xs text-slate-400 mt-1">Accumulati in barberia</p>
           </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Premi Riscattati
             </p>
-            <p className="text-2xl font-bold text-white mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.premiRiscattati}
             </p>
-            <p className="text-xs text-amber-400 font-medium mt-1">
+            <p className="hidden sm:block text-xs text-amber-400 font-medium mt-1">
               Sconti & trattamenti omaggio
             </p>
           </div>
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs">
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Movimenti Questo Mese
             </p>
-            <p className="text-2xl font-bold text-white mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 sm:mt-1">
               {loading ? "..." : stats.movimentiMese}
             </p>
-            <p className="text-xs text-emerald-600 font-medium mt-1">
+            <p className="hidden sm:block text-xs text-emerald-600 font-medium mt-1">
               Attività recente in cassa
             </p>
           </div>

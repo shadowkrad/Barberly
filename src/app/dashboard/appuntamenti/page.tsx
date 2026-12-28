@@ -149,22 +149,22 @@ export default function BarberlyAppuntamentiPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-3 sm:space-y-6 max-w-7xl mx-auto">
       {/* Toast Notifica */}
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
           {toastMsg}
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
             <Clock className="w-6 h-6 text-amber-500" />
-            Registro Appuntamenti
+            Appuntamenti
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="hidden sm:block text-xs text-slate-400 mt-1">
             Gestisci prenotazioni in poltrona, cambi di stato, promemoria WhatsApp e incassi.
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function BarberlyAppuntamentiPage() {
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold rounded-xl text-xs shadow-md transition cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          Nuovo Appuntamento
+          <span className="sm:hidden">Nuovo</span><span className="hidden sm:inline">Nuovo Appuntamento</span>
         </button>
       </div>
 
@@ -230,9 +230,9 @@ export default function BarberlyAppuntamentiPage() {
         ) : (
           <>
             {/* VISTA MOBILE: CARD TOUCH-FRIENDLY */}
-            <div className="md:hidden divide-y divide-slate-800">
+            <div className="xl:hidden divide-y divide-slate-800 md:grid md:grid-cols-2 md:divide-y-0 md:gap-px md:bg-slate-800">
               {appuntamenti.map((a) => (
-                <div key={a.id} className="p-4 space-y-3 hover:bg-slate-800/40 transition">
+                <div key={a.id} className="p-3 sm:p-4 space-y-3 hover:bg-slate-800/40 transition md:bg-slate-900">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-3">
                       {/* Badge orario */}
@@ -317,8 +317,8 @@ export default function BarberlyAppuntamentiPage() {
               ))}
             </div>
 
-            {/* VISTA DESKTOP: TABELLA COMPATTA */}
-            <div className="hidden md:block overflow-x-auto">
+            {/* VISTA GRANDE (da 1280 px): TABELLA COMPATTA */}
+            <div className="hidden xl:block overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
                 <thead className="bg-slate-950/80 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
                   <tr>

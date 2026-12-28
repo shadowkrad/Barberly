@@ -108,7 +108,7 @@ export default function OmnichannelSyncCard({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-5 space-y-4">
+    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3 sm:p-5 space-y-3 sm:space-y-4 mt-2">
       {/* Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
         <div className="flex items-center gap-3">
@@ -116,11 +116,8 @@ export default function OmnichannelSyncCard({
             🌐
           </div>
           <div>
-            <h3 className="text-base font-bold text-gray-900 tracking-tight flex items-center gap-2">
-              Sincronizzazione Social & Omnicanale
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
-                Hub v1.1.0
-              </span>
+            <h3 className="text-base font-bold text-gray-900 tracking-tight">
+              Orari su Google e social
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
               Aggiorna orari, aperture speciali e ferie all&apos;unisono su Google Maps, Facebook, Instagram e WhatsApp.
@@ -141,7 +138,7 @@ export default function OmnichannelSyncCard({
             </>
           ) : (
             <>
-              <span>⚡</span> Sincronizza Canali Ora
+              <span>⚡</span> Aggiorna ora
             </>
           )}
         </button>
@@ -297,7 +294,7 @@ export default function OmnichannelSyncCard({
 
       {/* Info Ultimo Sync */}
       <div className="flex items-center justify-between text-[11px] text-gray-400 pt-2 border-t border-gray-100">
-        <span>Taaaac Mesh Omnichannel Cloud Hub</span>
+        <span className="hidden sm:inline">Aggiornamento orari sui canali collegati</span>
         <span>
           {lastSyncAt
             ? `Ultimo allineamento: ${new Date(lastSyncAt).toLocaleString("it-IT")}`

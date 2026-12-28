@@ -117,7 +117,7 @@ export default function BarberlyClienteDetailPage({
   }
 
   return (
-    <div className="p-2 sm:p-4 max-w-4xl mx-auto space-y-6">
+    <div className="p-1 sm:p-4 max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-40 sm:pb-4 min-w-0">
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-4">
         <Link
@@ -133,7 +133,7 @@ export default function BarberlyClienteDetailPage({
           className="inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 font-medium px-3 py-1.5 border border-rose-500/30 rounded-xl hover:bg-rose-500/10 transition cursor-pointer"
         >
           <Trash2 className="w-3.5 h-3.5" />
-          Anonimizza (GDPR Delete)
+          <span className="sm:hidden">Cancella dati</span><span className="hidden sm:inline">Cancella i dati del cliente</span>
         </button>
       </div>
 
@@ -156,8 +156,8 @@ export default function BarberlyClienteDetailPage({
       )}
 
       {/* Scheda Dati Cliente */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 text-amber-400 font-black text-lg flex items-center justify-center">
               {cliente.nome?.charAt(0)}{cliente.cognome?.charAt(0)}
@@ -191,7 +191,7 @@ export default function BarberlyClienteDetailPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2">
             <a
               href={`tel:${cliente.telefono}`}
               className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold transition"
@@ -227,7 +227,7 @@ export default function BarberlyClienteDetailPage({
                 required
                 value={cliente.nome || ""}
                 onChange={(e) => setCliente({ ...cliente, nome: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -239,7 +239,7 @@ export default function BarberlyClienteDetailPage({
                 required
                 value={cliente.cognome || ""}
                 onChange={(e) => setCliente({ ...cliente, cognome: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function BarberlyClienteDetailPage({
                 required
                 value={cliente.telefono || ""}
                 onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
+                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white font-mono focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -266,22 +266,22 @@ export default function BarberlyClienteDetailPage({
                 value={cliente.email || ""}
                 placeholder="Nessuna email registrata"
                 onChange={(e) => setCliente({ ...cliente, email: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div className="grid grid-cols-1 gap-3 sm:gap-4">
+            <div className="min-w-0">
               <label className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                Data di nascita (opzionale, per il buono compleanno)
+                Data di nascita (facoltativa)
               </label>
               <input
                 type="date"
                 max={new Date().toISOString().slice(0, 10)}
                 value={cliente.dataNascita ? String(cliente.dataNascita).slice(0, 10) : ""}
                 onChange={(e) => setCliente({ ...cliente, dataNascita: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="block w-full min-w-0 max-w-full box-border appearance-none [-webkit-appearance:none] h-11 bg-slate-950 border border-slate-800 rounded-xl px-3 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
               />
             </div>
             <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
@@ -306,7 +306,7 @@ export default function BarberlyClienteDetailPage({
               rows={3}
               value={cliente.note || ""}
               onChange={(e) => setCliente({ ...cliente, note: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500"
               placeholder="Es. Sfumatura a pelle sui lati con misura 1 sopra a forbice. Barba squadrata definita, olio profumato tabacco."
             />
           </div>
@@ -347,11 +347,11 @@ export default function BarberlyClienteDetailPage({
             </div>
           </div>
 
-          <div className="pt-2 flex justify-end">
+          <div className="fixed sm:static inset-x-0 z-[45] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] p-2.5 sm:p-0 bg-slate-950/95 sm:bg-transparent border-t border-slate-800 sm:border-0 sm:pt-2 flex justify-end">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 text-slate-950 font-bold rounded-xl text-xs shadow-md transition disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 h-11 sm:h-auto sm:py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 text-slate-950 font-bold rounded-xl text-xs shadow-md transition disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {saving ? "Salvataggio..." : "Salva Modifiche"}
@@ -376,7 +376,7 @@ export default function BarberlyClienteDetailPage({
       />
 
       {/* Buoni */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-white">Buoni</h2>
           <Link href="/dashboard/gift-cards" className="text-[11px] text-amber-400 font-semibold hover:underline">
@@ -407,7 +407,7 @@ export default function BarberlyClienteDetailPage({
       </div>
 
       {/* Storico Visite Appuntamenti */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-6 shadow-xs space-y-4">
         <h2 className="text-base font-bold text-white flex items-center gap-2">
           <Calendar className="w-5 h-5 text-amber-500" />
           Storico Visite & Appuntamenti ({cliente.appuntamenti?.length || 0})

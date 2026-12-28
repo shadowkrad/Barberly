@@ -2,7 +2,7 @@
 // Il link parte SOLO verso un'email già registrata o che la persona conferma: chi conosce il telefono di un
 // altro non può farsi mandare la sua tessera.
 import { leggiRegole, assicuraTokenTessera } from "./fidelity";
-import { normalizePhone } from "./phone";
+import { normalizePhone, parseDataNascita } from "./phone";
 import { creaCookieFirmato, verificaCookieFirmato } from "./firma-sessione";
 import { elencoClienti, creaCliente, leggiCliente, togliToken, nomeAttivita, inviaEmail } from "./tessera-cliente";
 
@@ -12,6 +12,8 @@ export interface DatiRichiesta {
   email: string;
   telefono: string;
   promozioni: boolean;
+  /** Facoltativa, formato AAAA-MM-GG: serve solo per gli auguri e il buono compleanno. */
+  dataNascita?: string;
 }
 
 export async function tesseraAttiva(): Promise<boolean> {
@@ -33,6 +35,10 @@ export function leggiDati(body: any): DatiRichiesta | null {
     email: testo(body?.email, 120).toLowerCase(),
     telefono: testo(body?.telefono, 30),
     promozioni: body?.promozioni === true,
+    dataNascita: (() => {
+      const g = testo(body?.dataNascita, 10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(g) && parseDataNascita(g) ? g : undefined;
+    })(),
   };
   const valido = d.nome && d.cognome && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(d.email) && normalizePhone(d.telefono).replace(/\D/g, "").length >= 6;
   return valido ? d : null;

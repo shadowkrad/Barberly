@@ -397,6 +397,10 @@ function calcolaPosizioniGriglia(apptsGiorno: Appuntamento[]): PositionedAppt[] 
 export default function BarberlyCalendarioPage() {
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [viewMode, setViewMode] = useState<ViewMode>("settimana");
+  // Sul telefono si parte dalla vista «Giorno»: una colonna sola, leggibile con una mano
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 640) setViewMode("giorno");
+  }, []);
   const [gridStyle, setGridStyle] = useState<"griglia" | "lista">("griglia");
   const [settimanaRange, setSettimanaRange] = useState<"auto" | "7gg" | "6gg" | "5gg">("6gg");
   const [appuntamenti, setAppuntamenti] = useState<Appuntamento[]>([]);
@@ -643,9 +647,9 @@ export default function BarberlyCalendarioPage() {
   return (
     <div className="space-y-4 max-w-7xl mx-auto">
       {/* Header Unificato Compatto (~58px) in puro Taaaac Design System */}
-      <div className="bg-white px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3 relative">
+      <div className="bg-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-2 sm:gap-3 relative">
         {/* Blocco Sinistra: Navigazione Temporale & Data */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 w-full md:w-auto md:order-1 xl:order-none">
           {/* Frecce di navigazione + Oggi */}
           <div className="flex items-center gap-1 border border-slate-200 rounded-xl p-0.5 bg-slate-50">
             <button
@@ -761,7 +765,7 @@ export default function BarberlyCalendarioPage() {
           </div>
 
           {/* Range Data Attuale */}
-          <div className="hidden sm:block">
+          <div className="hidden xl:block">
             <span className="text-sm font-extrabold text-slate-900 capitalize tracking-tight">
               {getHeaderTitle()}
             </span>
@@ -769,7 +773,7 @@ export default function BarberlyCalendarioPage() {
         </div>
 
         {/* Blocco Centro: Filtro Barbiere / Staff Compatto */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 max-w-full w-full xl:w-auto md:order-3 xl:order-none overflow-x-auto">
           <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl p-1 text-xs">
             <span className="text-slate-400 text-[10px] font-bold px-1 uppercase hidden md:inline">
               Poltrone:
@@ -813,9 +817,9 @@ export default function BarberlyCalendarioPage() {
         </div>
 
         {/* Blocco Destra: Range Giorni + Vista (Settimana/Giorno/Mese) + Tasto Prenota */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-nowrap xl:flex-wrap items-center justify-between md:justify-end xl:justify-start gap-2 w-full md:w-auto md:flex-1 xl:flex-none md:order-2 xl:order-none">
           {viewMode === "settimana" && (
-            <div className="hidden lg:flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-xl text-xs font-semibold">
+            <div className="hidden xl:flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-xl text-xs font-semibold">
               {[
                 { id: "7gg", label: "7 gg", title: "Tutta la settimana (Lun-Dom)" },
                 { id: "6gg", label: "6 gg", title: "6 giorni (Lun-Sab)" },
@@ -867,7 +871,21 @@ export default function BarberlyCalendarioPage() {
               setModalBarberId(selectedBarberId !== "TUTTI" ? selectedBarberId : undefined);
               setModalOpen(true);
             }}
-            className="px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+            className="hidden md:flex px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 text-xs font-bold rounded-xl shadow-xs transition items-center gap-1.5 cursor-pointer active:scale-95"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Prenota</span>
+          </button>
+
+          {/* Telefono: tasto «Prenota» sempre raggiungibile col pollice */}
+          <button
+            onClick={() => {
+              setModalDate(format(currentDate, "yyyy-MM-dd"));
+              setModalTime(getNextAvailableTimeSlot(currentDate));
+              setModalBarberId(selectedBarberId !== "TUTTI" ? selectedBarberId : undefined);
+              setModalOpen(true);
+            }}
+            className="md:hidden fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 min-h-[52px] px-5 bg-gradient-to-r from-amber-500 to-amber-600 active:scale-95 text-slate-950 text-sm font-bold rounded-full shadow-lg shadow-amber-900/40 flex items-center gap-2 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Prenota</span>
@@ -1188,23 +1206,24 @@ export default function BarberlyCalendarioPage() {
             <div className="space-y-4">
               <BlocchiDelGiorno blocchi={blocchiOrario} giorno={currentDate} />
               {/* Banner Buchi & Spazi Disponibili del giorno */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                      Buchi & Spazi Disponibili ({format(currentDate, "EEEE d MMMM", { locale: it })})
+                      <span className="sm:hidden">Spazi liberi</span>
+                      <span className="hidden sm:inline">Buchi &amp; Spazi Disponibili ({format(currentDate, "EEEE d MMMM", { locale: it })})</span>
                     </h3>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="hidden sm:inline text-[11px] text-slate-400">
                       • Clicca su uno slot per prenotarlo
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                  <span className="hidden sm:inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                     {buchiOggi.length} {buchiOggi.length === 1 ? "buco disponibile" : "buchi disponibili"}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-3">
+                <div className="flex flex-nowrap sm:flex-wrap gap-2 pt-2 sm:pt-3 overflow-x-auto sm:overflow-visible">
                   {buchiOggi.length === 0 ? (
                     <div className="text-xs text-slate-400 py-1">
                       Nessun buco disponibile: giornata completamente prenotata o fuori orario!
@@ -1221,7 +1240,7 @@ export default function BarberlyCalendarioPage() {
                           );
                           setModalOpen(true);
                         }}
-                        className="px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold flex items-center gap-2 transition hover:shadow-xs group cursor-pointer"
+                        className="shrink-0 px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold flex items-center gap-2 transition hover:shadow-xs group cursor-pointer"
                         title={`Clicca per prenotare alle ${format(buco.inizio, "HH:mm")}`}
                       >
                         <span className="font-bold">
@@ -1239,7 +1258,7 @@ export default function BarberlyCalendarioPage() {
 
               {/* Griglia Oraria della Giornata */}
               <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <div className="p-4 bg-amber-50/40 border-b border-slate-100 flex items-center justify-between">
+                <div className="p-3 sm:p-4 bg-amber-50/40 border-b border-slate-100 flex items-center justify-between">
                   <span className="font-bold text-slate-900 text-sm capitalize">
                     Agenda Oraria • {format(currentDate, "EEEE d MMMM", { locale: it })}
                   </span>

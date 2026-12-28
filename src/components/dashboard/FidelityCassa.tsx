@@ -127,10 +127,10 @@ export default function FidelityCassa({ onChange }: { onChange?: () => void }) {
   const puoWhatsApp = cliente ? classificaTelefono(cliente.telefono) === "CELLULARE" : false;
 
   return (
-    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xs space-y-4">
+    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-5 shadow-xs space-y-3 sm:space-y-4">
       <div>
         <h2 className="text-base font-bold text-white">Cassa fedeltà</h2>
-        <p className="text-xs text-slate-400">Cerca il cliente per telefono, nome o link della tessera.</p>
+        <p className="hidden sm:block text-xs text-slate-400">Cerca il cliente per telefono, nome o link della tessera.</p>
       </div>
 
       <form onSubmit={cerca} className="flex gap-2">

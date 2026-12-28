@@ -354,34 +354,41 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
   const compleanni30Count = dati ? dati.compleanni.filter((c) => c.giorniMancanti <= 30).length : 0;
 
   return (
-    <div className="space-y-6 mkt-mobile-inputs">
+    <div className="space-y-3 sm:space-y-6 mkt-mobile-inputs">
       {/* Intestazione + Accesso Studio Grafico AI */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${suSfondoScuro ? "text-white" : "text-slate-900"}`}>
-            <span>📣</span> Marketing, Compleanni & Clienti
+            <span>📣</span> Promozioni
           </h1>
-          <p className={`text-xs sm:text-sm mt-1 ${suSfondoScuro ? "text-slate-300" : "text-slate-500"}`}>
+          <p className={`hidden sm:block text-xs sm:text-sm mt-1 ${suSfondoScuro ? "text-slate-300" : "text-slate-500"}`}>
             Coccola chi compie gli anni, premia i clienti fedeli e fai tornare chi manca da un po&apos; con messaggi WhatsApp 1-clic personalizzati.
           </p>
         </div>
 
         <a
           href="/dashboard/marketing/studio"
-          className="inline-flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-950/20 transition shrink-0"
+          className="inline-flex items-center justify-between gap-3 px-3 py-2 sm:px-4 sm:py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-950/20 transition shrink-0"
         >
           <div className="flex items-center gap-2.5">
             <span className="text-xl">🎨</span>
             <div>
               <p className="text-xs font-black uppercase tracking-wide">Studio Grafico AI</p>
-              <p className="text-[11px] text-indigo-100">Crea locandine, post e storie da una tua frase</p>
+              <p className="hidden sm:block text-[11px] text-indigo-100">Crea locandine, post e storie da una tua frase</p>
             </div>
           </div>
           <span className="text-xs font-black bg-white/20 px-2.5 py-1 rounded-lg">Apri →</span>
         </a>
       </div>
 
-      {/* Statistiche & Grafico Visite Vetrina (da Taaaac Core) */}
+      {/* Statistiche raggruppate (chiuse di default) */}
+      <details className="group bg-white text-slate-900 border border-slate-200 rounded-2xl">
+        <summary className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none text-sm font-bold text-slate-800 [&::-webkit-details-marker]:hidden">
+          <span>📊 Statistiche e visite vetrina</span>
+          <span className="text-xs font-semibold text-slate-500 group-open:hidden">Apri ▾</span>
+          <span className="text-xs font-semibold text-slate-500 hidden group-open:inline">Chiudi ▴</span>
+        </summary>
+        <div className="p-3 pt-0 space-y-3">
       <VisiteVetrinaCard />
 
       {/* Salute Rubrica CRM */}
@@ -408,13 +415,15 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
           )}
         </div>
       )}
+        </div>
+      </details>
 
       {/* 4 Schede Operative */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
         <button
           type="button"
           onClick={() => setScheda("COMPLEANNI")}
-          className={`text-left p-4 rounded-2xl border transition ${
+          className={`text-left p-3 sm:p-4 rounded-2xl border transition ${
             scheda === "COMPLEANNI"
               ? "bg-amber-50 border-amber-300 ring-2 ring-amber-200"
               : "bg-white border-slate-200 hover:bg-slate-50"
@@ -424,14 +433,14 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             <span className="text-xl">🎂</span>
             <span className="text-xl font-black text-amber-700">{carico ? "…" : compleanni30Count}</span>
           </div>
-          <p className="font-bold text-sm text-slate-900 mt-2">Compleanni in arrivo</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Nei prossimi 30 giorni</p>
+          <p className="font-bold text-xs sm:text-sm text-slate-900 mt-1 sm:mt-2">Compleanni</p>
+          <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">Nei prossimi 30 giorni</p>
         </button>
 
         <button
           type="button"
           onClick={() => setScheda("PREMI")}
-          className={`text-left p-4 rounded-2xl border transition ${
+          className={`text-left p-3 sm:p-4 rounded-2xl border transition ${
             scheda === "PREMI"
               ? "bg-emerald-50 border-emerald-300 ring-2 ring-emerald-200"
               : "bg-white border-slate-200 hover:bg-slate-50"
@@ -441,14 +450,14 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             <span className="text-xl">🎯</span>
             <span className="text-xl font-black text-emerald-700">{carico ? "…" : dati?.quasiAPremio.length ?? 0}</span>
           </div>
-          <p className="font-bold text-sm text-slate-900 mt-2">Quasi a Premio</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Vicini o pronti al riscatto punti</p>
+          <p className="font-bold text-xs sm:text-sm text-slate-900 mt-1 sm:mt-2">Quasi a premio</p>
+          <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">Vicini o pronti al riscatto punti</p>
         </button>
 
         <button
           type="button"
           onClick={() => setScheda("INATTIVI")}
-          className={`text-left p-4 rounded-2xl border transition ${
+          className={`text-left p-3 sm:p-4 rounded-2xl border transition ${
             scheda === "INATTIVI"
               ? "bg-rose-50 border-rose-300 ring-2 ring-rose-200"
               : "bg-white border-slate-200 hover:bg-slate-50"
@@ -458,14 +467,14 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             <span className="text-xl">💤</span>
             <span className="text-xl font-black text-rose-700">{carico ? "…" : dati?.inattivi.length ?? 0}</span>
           </div>
-          <p className="font-bold text-sm text-slate-900 mt-2">Mancano da 45+ giorni</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Clienti da far tornare</p>
+          <p className="font-bold text-xs sm:text-sm text-slate-900 mt-1 sm:mt-2">Non vengono da 45+ gg</p>
+          <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">Clienti da far tornare</p>
         </button>
 
         <button
           type="button"
           onClick={() => setScheda("VIP")}
-          className={`text-left p-4 rounded-2xl border transition ${
+          className={`text-left p-3 sm:p-4 rounded-2xl border transition ${
             scheda === "VIP"
               ? "bg-indigo-50 border-indigo-300 ring-2 ring-indigo-200"
               : "bg-white border-slate-200 hover:bg-slate-50"
@@ -475,17 +484,17 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             <span className="text-xl">👑</span>
             <span className="text-xl font-black text-indigo-700">{carico ? "…" : dati?.vip.length ?? 0}</span>
           </div>
-          <p className="font-bold text-sm text-slate-900 mt-2">Clienti VIP & Promo</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Inviti e promozioni</p>
+          <p className="font-bold text-xs sm:text-sm text-slate-900 mt-1 sm:mt-2">VIP e promo</p>
+          <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">Inviti e promozioni</p>
         </button>
       </div>
 
       {/* Barra Ricerca + Filtro Consenso */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white text-slate-900 border border-slate-200 rounded-2xl p-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 bg-white text-slate-900 border border-slate-200 rounded-2xl p-2.5 sm:p-3.5">
         <input
           value={ricerca}
           onChange={(e) => setRicerca(e.target.value)}
-          placeholder="🔍 Cerca cliente per nome o telefono in questa lista…"
+          placeholder="🔍 Cerca cliente (nome o telefono)"
           className="flex-1 text-sm px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
@@ -495,7 +504,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             onChange={(e) => setSoloConsenso(e.target.checked)}
             className="rounded border-slate-300 text-indigo-600"
           />
-          Mostra solo clienti con consenso marketing
+          Solo clienti con consenso promo
         </label>
       </div>
 
@@ -506,13 +515,13 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
       {/* ==================== SCHEDA 1: COMPLEANNI ==================== */}
       {scheda === "COMPLEANNI" && (
         <div className="space-y-4">
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-4 text-slate-900">
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 sm:p-5 space-y-3 sm:space-y-4 text-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-black text-sm sm:text-base text-amber-950 flex items-center gap-2">
-                  <span>🎂</span> Messaggio di Auguri & Regalo Compleanno
+                  <span>🎂</span> Auguri di compleanno
                 </h2>
-                <p className="text-xs text-amber-800 mt-0.5">
+                <p className="hidden sm:block text-xs text-amber-800 mt-0.5">
                   Usa <code className="bg-white/80 px-1 rounded">{"{nome}"}</code> e{" "}
                   <code className="bg-white/80 px-1 rounded">{"{attivita}"}</code>: se il cliente ha un Buono Compleanno attivo, il link del regalo si allega in automatico!
                 </p>
@@ -536,7 +545,11 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
               </div>
             </div>
 
-            <div className="grid lg:grid-cols-[1fr_320px] gap-4">
+            <details className="group/m">
+            <summary className="cursor-pointer list-none text-xs font-bold text-amber-950 [&::-webkit-details-marker]:hidden">
+              ✏️ Modifica messaggio e regalo <span className="font-semibold text-amber-800 group-open/m:hidden">▾</span><span className="font-semibold text-amber-800 hidden group-open/m:inline">▴</span>
+            </summary>
+            <div className="grid lg:grid-cols-[1fr_320px] gap-4 mt-3">
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-bold text-amber-950">Testo messaggio WhatsApp / Email</label>
@@ -622,6 +635,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 )}
               </div>
             </div>
+            </details>
           </div>
 
           {carico ? (
@@ -645,7 +659,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 const giaInviato = Boolean(contattati[keySent]);
                 const testoPronto = testoCompleannoPerCliente(c);
                 return (
-                  <div key={c.id} className="p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/70">
+                  <div key={c.id} className="p-3 sm:p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/70">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
@@ -763,9 +777,9 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
         <div className="space-y-4">
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
             <h2 className="font-black text-sm sm:text-base text-emerald-950">
-              🎯 Clienti vicini a un Premio Fedeltà (o già pronti a riscattarlo)
+              🎯 Vicini a un premio fedeltà
             </h2>
-            <p className="text-xs text-emerald-800 mt-0.5">
+            <p className="hidden sm:block text-xs text-emerald-800 mt-0.5">
               Un piccolo promemoria su WhatsApp con il link diretto alla loro Tessera Punti è uno dei modi più efficaci per far tornare subito un cliente!
             </p>
           </div>
@@ -789,7 +803,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 const perc = Math.min(100, Math.round((c.punti / Math.max(1, c.puntiRichiesti)) * 100));
                 const msg = testoPremioPerCliente(c);
                 return (
-                  <div key={c.id} className="p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/70">
+                  <div key={c.id} className="p-3 sm:p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/70">
                     <div className="space-y-1.5 flex-1 max-w-xl">
                       <div className="flex flex-wrap items-center gap-2">
                         <a href={`/dashboard/clienti/${c.id}`} className="font-bold text-slate-900 hover:text-indigo-600 text-sm sm:text-base">
@@ -849,7 +863,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
         <div className="space-y-4">
           <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2.5 text-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="font-black text-sm sm:text-base text-rose-950">💤 Messaggio &laquo;Ti aspettiamo!&raquo; (Clienti assenti da 45+ giorni)</h2>
+              <h2 className="font-black text-sm sm:text-base text-rose-950">💤 «Ti aspettiamo!» · assenti da 45+ giorni</h2>
               <button
                 type="button"
                 onClick={() => setMsgInattivi(testiBase.inattivi)}
@@ -858,12 +872,17 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 Ripristina testo
               </button>
             </div>
-            <textarea
-              value={msgInattivi}
-              rows={2}
-              onChange={(e) => setMsgInattivi(e.target.value)}
-              className="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-sm text-slate-800"
-            />
+            <details className="group/m">
+              <summary className="cursor-pointer list-none text-xs font-bold text-rose-950 [&::-webkit-details-marker]:hidden">
+                ✏️ Modifica messaggio <span className="font-semibold group-open/m:hidden">▾</span><span className="font-semibold hidden group-open/m:inline">▴</span>
+              </summary>
+              <textarea
+                value={msgInattivi}
+                rows={3}
+                onChange={(e) => setMsgInattivi(e.target.value)}
+                className="mt-2 w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-sm text-slate-800"
+              />
+            </details>
           </div>
 
           {inattiviFiltrati.length === 0 ? (
@@ -877,7 +896,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 const giaInviato = Boolean(contattati[keySent]);
                 const msg = compilaTesto(msgInattivi, { nome: primoNome(c.nome), attivita: nomeAttivita });
                 return (
-                  <div key={c.id} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70">
+                  <div key={c.id} className="p-3 sm:p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <a href={`/dashboard/clienti/${c.id}`} className="font-bold text-slate-900 hover:text-indigo-600 text-sm sm:text-base">
@@ -939,9 +958,9 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-black text-sm sm:text-base text-indigo-950">
-                  👑 Invito Promo & Novità ai tuoi Clienti Migliori
+                  👑 Promo ai clienti migliori
                 </h2>
-                <p className="text-xs text-indigo-800">
+                <p className="hidden sm:block text-xs text-indigo-800">
                   Suggerimento: crea la locandina nello <a href="/dashboard/marketing/studio" className="underline font-bold">Studio Grafico AI</a>, incolla qui sotto la didascalia (usando <code className="bg-white/80 px-1 rounded">{"{nome}"}</code>) e inviala ai tuoi clienti affezionati allegando l&apos;immagine!
                 </p>
               </div>
@@ -953,12 +972,17 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 Ripristina testo
               </button>
             </div>
-            <textarea
-              value={msgVip}
-              rows={3}
-              onChange={(e) => setMsgVip(e.target.value)}
-              className="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800"
-            />
+            <details className="group/m">
+              <summary className="cursor-pointer list-none text-xs font-bold text-indigo-950 [&::-webkit-details-marker]:hidden">
+                ✏️ Modifica messaggio <span className="font-semibold group-open/m:hidden">▾</span><span className="font-semibold hidden group-open/m:inline">▴</span>
+              </summary>
+              <textarea
+                value={msgVip}
+                rows={4}
+                onChange={(e) => setMsgVip(e.target.value)}
+                className="mt-2 w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-800"
+              />
+            </details>
           </div>
 
           {vipFiltrati.length === 0 ? (
@@ -972,7 +996,7 @@ export default function MarketingHub({ settore }: { settore: SettoreMarketing })
                 const giaInviato = Boolean(contattati[keySent]);
                 const msg = compilaTesto(msgVip, { nome: primoNome(c.nome), attivita: nomeAttivita });
                 return (
-                  <div key={c.id} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70">
+                  <div key={c.id} className="p-3 sm:p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         {c.isVip && (
