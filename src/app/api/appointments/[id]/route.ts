@@ -13,6 +13,8 @@ async function avvisaClienteAnnullamento(appt: any, eraInAttesa: boolean, req?: 
   try {
     const email = appt?.client?.email;
     if (!email || email.endsWith(".local") || email.endsWith(".invalid")) return;
+    const { emailAttiva } = await import("@/lib/email-prefs");
+    if (!(await emailAttiva("annullamento"))) return;
     const imp = await prisma.tenantLocalCache.findUnique({ where: { id: "singleton" } });
     const nomeAttivita = imp?.brandName || "Il tuo salone";
     const data = appt.date.toLocaleDateString("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" });

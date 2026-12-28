@@ -143,8 +143,9 @@ export async function POST(req: Request) {
       console.error("Link appuntamento non creato:", e);
     }
 
-    // Invio notifica email automatica (se email presente)
-    if (client.email) {
+    // Invio notifica email automatica (se email presente e se il salone non l'ha spenta)
+    const { emailAttiva: emailAttivaConferma } = await import("@/lib/email-prefs");
+    if (client.email && (await emailAttivaConferma("confermaPrenotazione"))) {
       const formattedDate = appointment.date.toLocaleDateString("it-IT", {
         weekday: "long",
         day: "numeric",
