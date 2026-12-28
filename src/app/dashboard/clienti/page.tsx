@@ -247,7 +247,7 @@ export default function BarberlyClientiPage() {
                   <tr>
                     <th className="px-4 py-4 font-semibold">Cliente</th>
                     <th className="px-4 py-4 font-semibold">Contatti</th>
-                    <th className="px-4 py-4 font-semibold">Privacy GDPR</th>
+                    <th className="px-4 py-4 font-semibold whitespace-nowrap">Privacy GDPR</th>
                     <th className="px-4 py-4 font-semibold">Appuntamenti</th>
                     <th className="px-4 py-4 font-semibold text-right">Dettagli</th>
                   </tr>
@@ -266,11 +266,11 @@ export default function BarberlyClientiPage() {
                       </td>
                       <td className="px-4 py-5 align-middle">
                         {c.consensoPrivacy ? (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium border border-emerald-500/30">
+                          <span className="text-xs whitespace-nowrap inline-block px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium border border-emerald-500/30">
                             ✓ Acconsentito
                           </span>
                         ) : (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-medium border border-rose-500/30">
+                          <span className="text-xs whitespace-nowrap inline-block px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-medium border border-rose-500/30">
                             Non registrato
                           </span>
                         )}
