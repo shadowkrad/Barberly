@@ -57,15 +57,15 @@ export default function TelegramHubCard({ hub }: { hub: TelegramHubData | null }
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
-            <Send className="w-4 h-4 text-sky-600" />
+          <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center shrink-0">
+            <Send className="w-4 h-4 text-sky-400" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Notifiche Telegram</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h3 className="text-sm font-bold text-white">Notifiche Telegram</h3>
+            <p className="text-xs text-slate-400 mt-0.5">
               Gestite da Taaaac: scegli qui sotto quali avvisi ricevere nel gruppo staff.
             </p>
           </div>
@@ -73,8 +73,8 @@ export default function TelegramHubCard({ hub }: { hub: TelegramHubData | null }
         <span
           className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${
             enabled
-              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-              : "bg-slate-100 text-slate-600 border-slate-200"
+              ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+              : "bg-slate-800 text-slate-300 border-slate-800"
           }`}
         >
           {enabled ? <CheckCircle2 className="w-3.5 h-3.5" /> : <CircleOff className="w-3.5 h-3.5" />}
@@ -83,7 +83,7 @@ export default function TelegramHubCard({ hub }: { hub: TelegramHubData | null }
       </div>
 
       {enabled && (
-        <ul className="text-xs text-slate-700 space-y-1.5">
+        <ul className="text-xs text-slate-300 space-y-1.5">
           {hub?.botUsername && (
             <li>
               Bot: <span className="font-mono font-semibold">@{hub.botUsername.replace(/^@/, "")}</span>
@@ -95,18 +95,18 @@ export default function TelegramHubCard({ hub }: { hub: TelegramHubData | null }
       )}
 
       {eventi.length > 0 && (
-        <div className="space-y-2.5 pt-2 border-t border-slate-100">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="space-y-2.5 pt-2 border-t border-slate-800">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Tipi di notifiche da ricevere su Telegram
           </p>
           {eventi.map((row) => (
             <label
               key={row.key}
-              className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors"
+              className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer hover:bg-slate-800 transition-colors"
             >
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-slate-900">{row.titolo}</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">{row.desc}</p>
+                <p className="text-xs sm:text-sm font-bold text-white">{row.titolo}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">{row.desc}</p>
               </div>
               <input
                 type="checkbox"
@@ -117,13 +117,13 @@ export default function TelegramHubCard({ hub }: { hub: TelegramHubData | null }
             </label>
           ))}
           {esito && (
-            <p className={`text-[11px] font-semibold ${esito.ok ? "text-emerald-700" : "text-red-700"}`}>{esito.testo}</p>
+            <p className={`text-[11px] font-semibold ${esito.ok ? "text-emerald-300" : "text-red-300"}`}>{esito.testo}</p>
           )}
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-        <p className="text-[11px] text-slate-500">
+      <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-800">
+        <p className="text-[11px] text-slate-400">
           Per attivare, disattivare o cambiare gruppo, entra nel tuo portale Taaaac.
         </p>
         <a

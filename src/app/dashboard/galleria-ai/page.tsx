@@ -89,60 +89,60 @@ function GalleriaAi() {
 
   const mb = (b: number) => (b / 1048576).toFixed(1).replace(".", ",");
 
-  const campo = "w-full min-w-0 max-w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm";
-  const btn = "h-11 px-4 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-semibold flex items-center justify-center";
+  const campo = "w-full min-w-0 max-w-full h-11 px-3 rounded-xl border border-slate-800 bg-slate-900 text-white text-base sm:text-sm";
+  const btn = "h-11 px-4 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 text-sm font-semibold flex items-center justify-center";
 
   return (
     <div className="max-w-4xl mx-auto p-3 sm:p-4 space-y-3 sm:space-y-4 min-w-0 overflow-x-hidden">
       <div>
-        <h1 className="text-lg sm:text-2xl font-bold text-slate-900">🖼️ Galleria AI</h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <h1 className="text-lg sm:text-2xl font-bold text-white">🖼️ Galleria AI</h1>
+        <p className="text-xs sm:text-sm text-slate-400 mt-1">
           Gli sfondi creati con l&apos;AI restano qui e riusarli non costa Lampi. Nome, valore e QR li scrive sempre il programma.
         </p>
       </div>
 
-      <section className="bg-white text-slate-900 border border-slate-200 rounded-2xl p-3 sm:p-4 space-y-3 min-w-0">
+      <section className="bg-slate-900 text-white border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-3 min-w-0">
         <b className="block text-base">Crea un nuovo sfondo</b>
-        <textarea value={tema} onChange={(e) => setTema(e.target.value)} maxLength={300} rows={3} placeholder="Es. fiori di campo ad acquerello, toni verde salvia e crema" className="w-full min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm" />
+        <textarea value={tema} onChange={(e) => setTema(e.target.value)} maxLength={300} rows={3} placeholder="Es. fiori di campo ad acquerello, toni verde salvia e crema" className="w-full min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-800 bg-slate-900 text-white text-base sm:text-sm" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
-          <label className="grid gap-1 text-xs font-semibold text-slate-600 min-w-0">Per
+          <label className="grid gap-1 text-xs font-semibold text-slate-300 min-w-0">Per
             <select value={tipo} onChange={(e) => setTipo(e.target.value)} className={campo}>
               {TIPI.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
             </select>
-            <span className="text-[11px] font-normal text-slate-500">{TIPI.find((t) => t.id === tipo)?.nota}</span>
+            <span className="text-[11px] font-normal text-slate-400">{TIPI.find((t) => t.id === tipo)?.nota}</span>
           </label>
-          <label className="grid gap-1 text-xs font-semibold text-slate-600 min-w-0">Stile
+          <label className="grid gap-1 text-xs font-semibold text-slate-300 min-w-0">Stile
             <select value={stile} onChange={(e) => setStile(e.target.value)} className={campo}>
               {STILI.map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}
             </select>
           </label>
         </div>
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-slate-300">
           <input type="checkbox" checked={pro} onChange={(e) => setPro(e.target.checked)} className="w-5 h-5" /> Qualità massima (2 ⚡)
         </label>
         <button onClick={crea} disabled={lavoro || !tema.trim()} className="w-full sm:w-auto h-12 px-6 rounded-xl bg-slate-900 text-white font-semibold disabled:opacity-50">
           {lavoro ? "Creo…" : `Crea sfondo (${pro ? 2 : 1} ⚡)`}
         </button>
-        {lampi && <p className="text-xs text-slate-500">{lampi}</p>}
+        {lampi && <p className="text-xs text-slate-400">{lampi}</p>}
         {messaggio && <p className="text-sm" role="status">{messaggio}</p>}
       </section>
 
       <section className="space-y-2 min-w-0">
-        <b className="block text-base text-slate-900">Le tue creazioni</b>
+        <b className="block text-base text-white">Le tue creazioni</b>
         {stato && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             {stato.creazioni} di {stato.limiti.creazioni} · {mb(stato.byte)} di {mb(stato.limiti.byte)} MB · preferite {stato.preferite} di {stato.limiti.preferite}
           </p>
         )}
-        {stato && stato.voci.length === 0 && <p className="text-sm text-slate-500">Ancora nessuna creazione. Scrivi sopra cosa vuoi e premi «Crea sfondo».</p>}
+        {stato && stato.voci.length === 0 && <p className="text-sm text-slate-400">Ancora nessuna creazione. Scrivi sopra cosa vuoi e premi «Crea sfondo».</p>}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
           {stato?.voci.map((v) => (
-            <button key={v.id} onClick={() => setAperta(v)} className="min-w-0 text-left border border-slate-200 rounded-xl overflow-hidden bg-white p-0 cursor-pointer">
+            <button key={v.id} onClick={() => setAperta(v)} className="min-w-0 text-left border border-slate-800 rounded-xl overflow-hidden bg-slate-900 p-0 cursor-pointer">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/galleria-ai/${v.id}/immagine?mini=1`} alt={v.richiesta} className="w-full aspect-[3/2] object-cover block bg-slate-200" />
+              <img src={`/api/galleria-ai/${v.id}/immagine?mini=1`} alt={v.richiesta} className="w-full aspect-[3/2] object-cover block bg-slate-700" />
               <div className="p-2 text-xs">
-                <b className="text-slate-900">{v.preferita ? "★ " : ""}{NOME_TIPO[v.tipo] || v.tipo}</b>
-                <div className="text-slate-500 truncate">{v.richiesta}</div>
+                <b className="text-white">{v.preferita ? "★ " : ""}{NOME_TIPO[v.tipo] || v.tipo}</b>
+                <div className="text-slate-400 truncate">{v.richiesta}</div>
               </div>
             </button>
           ))}
@@ -151,7 +151,7 @@ function GalleriaAi() {
 
       {aperta && (
         <div role="dialog" aria-modal="true" onClick={() => setAperta(null)} className="fixed inset-0 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-3 z-50">
-          <div onClick={(e) => e.stopPropagation()} className="bg-white text-slate-900 rounded-t-3xl sm:rounded-2xl p-3 sm:p-4 w-full max-w-2xl space-y-3 max-h-[92dvh] overflow-y-auto pb-6">
+          <div onClick={(e) => e.stopPropagation()} className="bg-slate-900 text-white rounded-t-3xl sm:rounded-2xl p-3 sm:p-4 w-full max-w-2xl space-y-3 max-h-[92dvh] overflow-y-auto pb-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/galleria-ai/${aperta.id}/immagine`} alt={aperta.richiesta} className="w-full rounded-xl" />
             <div className="text-xs sm:text-sm"><b>{NOME_TIPO[aperta.tipo] || aperta.tipo}</b> · {new Date(aperta.createdAt).toLocaleDateString("it-IT")} · {mb(aperta.byte)} MB<br />{aperta.richiesta}</div>
@@ -159,7 +159,7 @@ function GalleriaAi() {
               <button onClick={() => preferita(aperta).then(() => setAperta(null))} className={btn}>{aperta.preferita ? "★ Togli preferito" : "☆ Preferito"}</button>
               <a href={`/api/galleria-ai/${aperta.id}/immagine?scarica=1`} className={btn}>Scarica</a>
               <button onClick={() => creaSimile(aperta)} className={btn}>Crea una simile</button>
-              <button onClick={() => elimina(aperta)} className={`${btn} text-rose-700`}>Cancella</button>
+              <button onClick={() => elimina(aperta)} className={`${btn} text-amber-300`}>Cancella</button>
               <button onClick={() => setAperta(null)} className={`${btn} col-span-2 bg-slate-900 text-white border-slate-900`}>Chiudi</button>
             </div>
           </div>

@@ -136,29 +136,29 @@ export default function RegisteredDevicesCard() {
   const getDeviceIcon = (dev: RegisteredDevice) => {
     const name = dev.deviceName.toLowerCase();
     if (name.includes("iphone") || name.includes("android") || dev.deviceType === "mobile") {
-      return <Smartphone className="w-5 h-5 text-amber-600" />;
+      return <Smartphone className="w-5 h-5 text-amber-400" />;
     }
     if (name.includes("ipad") || name.includes("tablet") || dev.deviceType === "tablet") {
-      return <Tablet className="w-5 h-5 text-amber-600" />;
+      return <Tablet className="w-5 h-5 text-amber-400" />;
     }
-    return <Laptop className="w-5 h-5 text-amber-600" />;
+    return <Laptop className="w-5 h-5 text-amber-400" />;
   };
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-6">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xs space-y-6">
       {/* Intestazione */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Smartphone className="w-5 h-5 text-amber-600" />
+          <h3 className="text-base font-bold text-white flex items-center gap-2">
+            <Smartphone className="w-5 h-5 text-amber-400" />
             Telefoni collegati e accesso sicuro
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-400 mt-0.5">
             Configura l'avvio rapido con <strong>FaceID, TouchID o PIN</strong> del dispositivo. Puoi scollegare qualsiasi telefono o tablet da remoto in caso di smarrimento.
           </p>
         </div>
-        <span className="self-start sm:self-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-          <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+        <span className="self-start sm:self-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+          <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
           WebAuthn FIDO2
         </span>
       </div>
@@ -167,14 +167,14 @@ export default function RegisteredDevicesCard() {
         <div
           className={`p-4 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 ${
             feedback.type === "success"
-              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-              : "bg-rose-50 text-rose-800 border border-rose-200"
+              ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/30"
+              : "bg-rose-500/10 text-rose-300 border border-rose-500/30"
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           ) : (
-            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -182,14 +182,14 @@ export default function RegisteredDevicesCard() {
 
       {/* Box Registrazione Dispositivo Corrente */}
       {supportsWebAuthn && (
-        <div className="bg-gradient-to-r from-amber-50/70 via-orange-50/50 to-amber-50/70 border border-amber-200/80 rounded-xl p-4 sm:p-5">
+        <div className="bg-gradient-to-r from-amber-50/70 via-orange-50/50 to-amber-50/70 border border-amber-500/30/80 rounded-xl p-4 sm:p-5">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5 flex-1">
-              <h4 className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <Fingerprint className="w-4 h-4 text-amber-600" />
+              <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+                <Fingerprint className="w-4 h-4 text-amber-400" />
                 Registra questo dispositivo per l'accesso biometrico
               </h4>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-300">
                 Associa questo smartphone, tablet o PC per avviare Barberly all'istante senza dover ridigitare il PIN ogni volta.
               </p>
               <div className="pt-2 max-w-sm">
@@ -198,7 +198,7 @@ export default function RegisteredDevicesCard() {
                   placeholder="Es. iPhone Personale, iPad Cassa Salone"
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 rounded-lg border border-amber-500/40 bg-slate-950 text-white text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -234,40 +234,40 @@ export default function RegisteredDevicesCard() {
         {loading ? (
           <div className="py-8 text-center text-xs text-slate-400">Caricamento dispositivi autorizzati...</div>
         ) : devices.length === 0 ? (
-          <div className="p-6 text-center border-2 border-dashed border-slate-200 rounded-xl">
-            <p className="text-xs sm:text-sm text-slate-500">Nessun dispositivo biometrico registrato.</p>
+          <div className="p-6 text-center border-2 border-dashed border-slate-800 rounded-xl">
+            <p className="text-xs sm:text-sm text-slate-400">Nessun dispositivo biometrico registrato.</p>
             <p className="text-xs text-slate-400 mt-1">
               Registra lo smartphone o tablet con il pulsante sopra per abilitare l'accesso rapido con PIN o impronta.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+          <div className="divide-y divide-slate-800 border border-slate-800 rounded-xl overflow-hidden">
             {devices.map((dev) => {
               const isRevoked = dev.status === "REVOKED";
               return (
                 <div
                   key={dev.id}
                   className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
-                    isRevoked ? "bg-slate-50 opacity-60" : "bg-white hover:bg-slate-50/60"
+                    isRevoked ? "bg-slate-950/60 opacity-60" : "bg-slate-900 hover:bg-slate-800/60"
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        isRevoked ? "bg-slate-200 text-slate-500" : "bg-amber-100 text-amber-700"
+                        isRevoked ? "bg-slate-700 text-slate-400" : "bg-amber-500/20 text-amber-300"
                       }`}
                     >
                       {getDeviceIcon(dev)}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900">{dev.deviceName}</span>
+                        <span className="text-xs sm:text-sm font-bold text-white">{dev.deviceName}</span>
                         {isRevoked ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
                             Scollegato da Remoto
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                             Attivo
                           </span>
                         )}
@@ -279,7 +279,7 @@ export default function RegisteredDevicesCard() {
                             Ultimo uso: {new Date(dev.lastUsedAt).toLocaleString("it-IT", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}
                           </span>
                         )}
-                        {dev.lastIp && <span className="font-mono text-slate-500">IP: {dev.lastIp}</span>}
+                        {dev.lastIp && <span className="font-mono text-slate-400">IP: {dev.lastIp}</span>}
                       </div>
                     </div>
                   </div>
@@ -290,7 +290,7 @@ export default function RegisteredDevicesCard() {
                         type="button"
                         onClick={() => handleRevokeDevice(dev.id, dev.deviceName)}
                         disabled={revokingId === dev.id}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 active:scale-95 transition cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 active:scale-95 transition cursor-pointer disabled:opacity-50"
                         title="Revoca l'autorizzazione di questo dispositivo da remoto"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
