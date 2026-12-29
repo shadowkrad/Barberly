@@ -1,5 +1,9 @@
 ﻿# 💈 Barberly — Release Notes
 
+## Novità della Versione 1.3.7 (Patch)
+
+- **«Blocca orario» più chiaro**: dopo aver premuto «Blocca» la finestra si chiude da sola e il blocco compare subito nel calendario come fascia a righe grigie, sia sul tablet (vista settimana) sia sul telefono (vista giorno). Toccando la fascia si può cambiare giorno, orari e motivo oppure toglierla. L'elenco sotto il tasto non c'è più, e le ore bloccate non vengono più proposte come spazi liberi.
+
 ## Novità della Versione 1.3.5 (Patch)
 
 - **Statistiche visite più veloci**: la pagina delle visite ricorda gli ultimi numeri per qualche minuto, quindi dopo la prima apertura si carica subito. Se il server delle statistiche è lento, mostra gli ultimi dati disponibili invece di dare errore.
