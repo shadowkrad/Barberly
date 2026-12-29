@@ -5,7 +5,7 @@ import NuovoAppuntamentoModal from "@/components/dashboard/NuovoAppuntamentoModa
 import GestioneModificaModal from "@/components/dashboard/GestioneModificaModal";
 import ModalStampaSettimanaleA4 from "@/components/dashboard/ModalStampaSettimanaleA4";
 import { Printer } from "lucide-react";
-import BlocchiOrario, { BlocchiSovrapposti, BlocchiDelGiorno, useBlocchiVisibili } from "@/components/dashboard/BlocchiOrario";
+import BlocchiOrario, { BlocchiSovrapposti, BloccoNellaRiga, DettaglioBlocco, useBlocchiVisibili, type Blocco } from "@/components/dashboard/BlocchiOrario";
 import {
   format,
   startOfWeek,
@@ -206,13 +206,31 @@ function getNextAvailableTimeSlot(date: Date): string {
   return `${String(clampedH).padStart(2, "0")}:${String(nextM).padStart(2, "0")}`;
 }
 
+// Fasce bloccate di un giorno come intervalli di date (per togliere gli "spazi liberi" nelle ore bloccate)
+function intervalliBloccati(blocchi: Blocco[], giorno: Date, operatoreId?: string): Array<{ inizio: Date; fine: Date }> {
+  const p = (n: number) => String(n).padStart(2, "0");
+  const g = `${giorno.getFullYear()}-${p(giorno.getMonth() + 1)}-${p(giorno.getDate())}`;
+  const mm = (h: string | null, d: number) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(h || "");
+    return m ? Number(m[1]) * 60 + Number(m[2]) : d;
+  };
+  return blocchi
+    .filter((b) => b.data === g && (!operatoreId || !b.operatoreId || b.operatoreId === operatoreId))
+    .map((b) => {
+      const i = new Date(giorno); i.setHours(0, mm(b.oraInizio, 0), 0, 0);
+      const f = new Date(giorno); f.setHours(0, mm(b.oraFine, 24 * 60), 0, 0);
+      return { inizio: i, fine: f };
+    });
+}
+
 // Calcola i buchi liberi per un giorno
 function calcolaBuchiDisponibili(
   appuntamentiGiorno: Appuntamento[],
   giorno: Date,
   oraInizio: number = 8.5,
   oraFine: number = 19.5,
-  adesso?: Date
+  adesso?: Date,
+  bloccati: Array<{ inizio: Date; fine: Date }> = []
 ): SpazioLibero[] {
   const now = adesso || new Date();
   const startOfNowDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -222,8 +240,11 @@ function calcolaBuchiDisponibili(
     return [];
   }
 
-  const attivi = appuntamentiGiorno
-    .filter((a) => a.stato !== "ANNULLATO")
+  // le fasce bloccate dal titolare contano come ore occupate: non sono spazi liberi
+  const comeOccupati = bloccati.map(
+    (b) => ({ dataOra: b.inizio.toISOString(), durata: Math.round((b.fine.getTime() - b.inizio.getTime()) / 60000), stato: "BLOCCO" } as unknown as Appuntamento)
+  );
+  const attivi = [...appuntamentiGiorno.filter((a) => a.stato !== "ANNULLATO"), ...comeOccupati]
     .sort((a, b) => new Date(a.dataOra).getTime() - new Date(b.dataOra).getTime());
 
   const startOfDayTime = new Date(giorno);
@@ -407,6 +428,7 @@ export default function BarberlyCalendarioPage() {
   const [barbieri, setBarbieri] = useState<Barber[]>([]);
   const [selectedBarberId, setSelectedBarberId] = useState<string>("TUTTI");
   const [blocchiOrario, ricaricaBlocchi] = useBlocchiVisibili();
+  const [bloccoAperto, setBloccoAperto] = useState<Blocco | null>(null);
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<Appuntamento | null>(null);
   const [modificaModalAppt, setModificaModalAppt] = useState<any | null>(null);
@@ -628,8 +650,8 @@ export default function BarberlyCalendarioPage() {
   // Buchi liberi del giorno selezionato
   const buchiOggi = useMemo(() => {
     const apptsGiorno = appuntamentiFiltrati.filter((a) => isSameDay(new Date(a.dataOra), currentDate));
-    return calcolaBuchiDisponibili(apptsGiorno, currentDate, START_HOUR, END_HOUR, currentTime);
-  }, [appuntamentiFiltrati, currentDate, currentTime]);
+    return calcolaBuchiDisponibili(apptsGiorno, currentDate, START_HOUR, END_HOUR, currentTime, intervalliBloccati(blocchiOrario, currentDate, selectedBarberId !== "TUTTI" ? selectedBarberId : undefined));
+  }, [appuntamentiFiltrati, currentDate, currentTime, blocchiOrario, selectedBarberId]);
 
   // Mini Calendario Mensile Popup
   const miniStartMonth = startOfMonth(miniMeseCursor);
@@ -990,7 +1012,7 @@ export default function BarberlyCalendarioPage() {
                       isSameDay(new Date(a.dataOra), giorno)
                     );
                     const posizionati = calcolaPosizioniGriglia(apptsGiorno);
-                    const buchi = calcolaBuchiDisponibili(apptsGiorno, giorno, START_HOUR, END_HOUR, currentTime);
+                    const buchi = calcolaBuchiDisponibili(apptsGiorno, giorno, START_HOUR, END_HOUR, currentTime, intervalliBloccati(blocchiOrario, giorno, selectedBarberId !== "TUTTI" ? selectedBarberId : undefined));
                     const oggi = isToday(giorno);
 
                     return (
@@ -1053,6 +1075,7 @@ export default function BarberlyCalendarioPage() {
                           endHour={END_HOUR}
                           hourHeight={HOUR_HEIGHT}
                           operatoreId={selectedBarberId !== "TUTTI" ? selectedBarberId : undefined}
+                          onSelect={setBloccoAperto}
                         />
 
                         {/* Linea orario corrente in tempo reale per "Oggi" */}
@@ -1130,7 +1153,7 @@ export default function BarberlyCalendarioPage() {
                             <div
                               key={a.id}
                               onClick={() => setSelected(a)}
-                              className={`absolute p-2 rounded-xl border text-xs cursor-pointer transition-all hover:shadow-lg hover:z-30 select-none overflow-hidden ${
+                              className={`absolute z-20 p-2 rounded-xl border text-xs cursor-pointer transition-all hover:shadow-lg hover:z-30 select-none overflow-hidden ${
                                 isInPoltrona ? "ring-2 ring-amber-500 ring-offset-1 animate-pulse" : ""
                               }`}
                               style={{
@@ -1204,7 +1227,6 @@ export default function BarberlyCalendarioPage() {
           {/* ──────────────── 2. VISTA GIORNALIERA ──────────────── */}
           {viewMode === "giorno" && (
             <div className="space-y-4">
-              <BlocchiDelGiorno blocchi={blocchiOrario} giorno={currentDate} />
               {/* Banner Buchi & Spazi Disponibili del giorno */}
               <div className="bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
@@ -1278,13 +1300,20 @@ export default function BarberlyCalendarioPage() {
                     const isPastSlot = slotEndDate.getTime() <= currentTime.getTime();
 
                     return (
-                      <div key={ora} className="flex min-h-[85px] group hover:bg-amber-500/10 transition">
+                      <div key={ora} className="relative flex min-h-[85px] group hover:bg-amber-500/10 transition">
                         <div className="w-20 sm:w-24 p-3 text-right border-r border-slate-800 shrink-0">
                           <span className="text-xs font-bold text-slate-500">
                             {String(ora).padStart(2, "0")}:00
                           </span>
                         </div>
-                        <div className="flex-1 p-2 flex flex-wrap gap-2.5 items-center">
+                        <div className="relative flex-1 p-2 flex flex-wrap gap-2.5 items-center">
+                          <BloccoNellaRiga
+                            blocchi={blocchiOrario}
+                            giorno={currentDate}
+                            ora={ora}
+                            operatoreId={selectedBarberId !== "TUTTI" ? selectedBarberId : undefined}
+                            onSelect={setBloccoAperto}
+                          />
                           {apptsOra.map((a) => {
                             const pastel = getPastelBarberlyStyle(a.servizio?.colore);
                             const opColore = a.barbiere?.colore || "#d97706";
@@ -1296,7 +1325,7 @@ export default function BarberlyCalendarioPage() {
                               <button
                                 key={a.id}
                                 onClick={() => setSelected(a)}
-                                className="text-left rounded-xl p-3 transition-all relative group text-xs block cursor-pointer border shadow-2xs hover:shadow-md"
+                                className="text-left rounded-xl p-3 transition-all relative z-20 group text-xs block cursor-pointer border shadow-2xs hover:shadow-md"
                                 style={{
                                   backgroundColor: pastel.backgroundColor,
                                   borderColor: pastel.borderColor,
@@ -1335,7 +1364,7 @@ export default function BarberlyCalendarioPage() {
                                 );
                                 setModalOpen(true);
                               }}
-                              className="opacity-0 group-hover:opacity-100 text-[11px] text-amber-300 bg-amber-500/10 hover:bg-amber-500/10 px-2.5 py-1.5 rounded-lg font-medium transition flex items-center gap-1 cursor-pointer border border-amber-500/30"
+                              className="relative z-20 opacity-0 group-hover:opacity-100 text-[11px] text-amber-300 bg-amber-500/10 hover:bg-amber-500/10 px-2.5 py-1.5 rounded-lg font-medium transition flex items-center gap-1 cursor-pointer border border-amber-500/30"
                               title={`Prenota alle ore ${String(ora).padStart(2, "0")}:00`}
                             >
                               <span>+</span>
@@ -1711,6 +1740,16 @@ export default function BarberlyCalendarioPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Blocco orario toccato nel calendario: modifica o elimina */}
+      {bloccoAperto && (
+        <DettaglioBlocco
+          blocco={bloccoAperto}
+          operatori={barbieri.map((o: any) => ({ id: o.id, nome: `${o.nome} ${o.cognome || ""}`.trim() }))}
+          onChiudi={() => setBloccoAperto(null)}
+          onCambiato={ricaricaBlocchi}
+        />
       )}
 
       {/* Modale Nuovo Appuntamento */}
